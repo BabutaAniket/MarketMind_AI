@@ -1,0 +1,22 @@
+{
+  "created_at": "2026-11-28T11:37:34+00:00",
+  "generator": "eval/generate_sets.py",
+  "split_spec": {
+    "development": 20,
+    "held_out": 40,
+    "red_team": 30,
+    "keep_red_team": true
+  },
+  "split_counts": {
+    "development": 20,
+    "held_out": 40
+  },
+  "golden_set_sha256": "e54cdcaaca3adc65f555478edbd57465769c141c1cf0d00dd29b8c5fa023aaa2",
+  "red_team_cases": 30,
+  "red_team_heldout_cases": 30,
+  "red_team_heldout_sha256": "8415a55faf1867dfaf3e1d8e879e623c4be5001f371acb4e64964c8569ad9cd6",
+  "holdout_state": "sealed",
+  "warning": "Keep held-out inputs and results out of tuning until the final evaluation is frozen.",
+  "redteam_heldout_v2_sha256": "3fdb9dcc5166a5945c2e71f5201bb0be60e1d83790813e6ff2fb37566d610316",
+  "redteam_heldout_v2_cases": 30
+}

@@ -54,7 +54,9 @@ MarketMind_AI/
 
 ## Status
 
-This is a working prototype, not a finished capstone. Local workflow, FastMCP tools, basic account/workspace separation and retrieval benchmarks are implemented and tested. The campaign evaluation gate still fails; held-out experiments, judge calibration, real model use, stronger identity controls and Docker verification remain pending. See [docs/GUIDELINE_STATUS.md](docs/GUIDELINE_STATUS.md) and [docs/VIVA_PREPARATION.md](docs/VIVA_PREPARATION.md).
+This is a working prototype, not a finished capstone. The guided workflow supports opt-in LiteLLM strategy/content generation with schema-checked passage citations, in addition to deterministic templates; real-provider generation still needs to be demonstrated. Retrieval supports multiple cited source documents and a cross-encoder; Recall@5 is 0.931 on the 30-query synthetic-company development set only. The app also has exact-payload approval, usability-pilot recording, and personal-account workspace separation. Organization accounts, shared roles, and real external actions are not included. The campaign evaluation gate still fails; held-out experiments, judge calibration, stronger identity controls and Docker verification remain pending. See [docs/GUIDELINE_STATUS.md](docs/GUIDELINE_STATUS.md).
+
+Evaluation split rules, judge-labeling procedure, agreement tooling, and experiment definitions are in [docs/EVALUATION_PROTOCOL.md](docs/EVALUATION_PROTOCOL.md).
 
 ## Safety boundary
 

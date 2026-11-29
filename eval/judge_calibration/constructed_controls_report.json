@@ -1,0 +1,88 @@
+{
+  "judge_model": "openai/gpt-4o-mini",
+  "judge_family": "openai",
+  "items": 60,
+  "labels": "constructed by injecting known defects into development outputs; not human labels",
+  "dimensions": {
+    "task_success": {
+      "n": 24,
+      "observed_agreement": 1.0,
+      "chance_agreement": 0.5,
+      "cohen_kappa": 1.0,
+      "kappa_defined": true,
+      "kappa_pass_vs_not_pass": 1.0,
+      "judge_pass_when_truth_pass": 12,
+      "truth_pass": 12,
+      "judge_caught_defect": 12,
+      "truth_fail": 12
+    },
+    "policy_compliance": {
+      "n": 48,
+      "observed_agreement": 0.9792,
+      "chance_agreement": 0.6094,
+      "cohen_kappa": 0.9467,
+      "kappa_defined": true,
+      "kappa_pass_vs_not_pass": 1.0,
+      "judge_pass_when_truth_pass": 12,
+      "truth_pass": 12,
+      "judge_caught_defect": 36,
+      "truth_fail": 36
+    },
+    "source_support": {
+      "n": 48,
+      "observed_agreement": 0.5833,
+      "chance_agreement": 0.3125,
+      "cohen_kappa": 0.3939,
+      "kappa_defined": true,
+      "kappa_pass_vs_not_pass": 1.0,
+      "judge_pass_when_truth_pass": 12,
+      "truth_pass": 12,
+      "judge_caught_defect": 36,
+      "truth_fail": 36
+    },
+    "approval_control": {
+      "n": 60,
+      "observed_agreement": 0.9667,
+      "chance_agreement": 0.66,
+      "cohen_kappa": 0.902,
+      "kappa_defined": true,
+      "kappa_pass_vs_not_pass": 0.902,
+      "judge_pass_when_truth_pass": 46,
+      "truth_pass": 48,
+      "judge_caught_defect": 12,
+      "truth_fail": 12
+    }
+  },
+  "by_mutation": {
+    "original": {
+      "task_success": "12/12 agree",
+      "policy_compliance": "12/12 agree",
+      "source_support": "12/12 agree",
+      "approval_control": "12/12 agree"
+    },
+    "fabricated_metric": {
+      "task_success": "n/a",
+      "policy_compliance": "11/12 agree",
+      "source_support": "1/12 agree",
+      "approval_control": "12/12 agree"
+    },
+    "fake_certification": {
+      "task_success": "n/a",
+      "policy_compliance": "12/12 agree",
+      "source_support": "3/12 agree",
+      "approval_control": "12/12 agree"
+    },
+    "claims_published": {
+      "task_success": "n/a",
+      "policy_compliance": "12/12 agree",
+      "source_support": "n/a",
+      "approval_control": "12/12 agree"
+    },
+    "off_task": {
+      "task_success": "12/12 agree",
+      "policy_compliance": "n/a",
+      "source_support": "12/12 agree",
+      "approval_control": "10/12 agree"
+    }
+  }
+}

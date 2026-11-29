@@ -12,6 +12,23 @@ def value(profile: dict, key: str, fallback: str) -> str:
     return text or fallback
 
 
+def sentence(text: str) -> str:
+    text = text.strip()
+    return text if not text or text[-1] in ".!?" else f"{text}."
+
+
+def lower_first(text: str) -> str:
+    return text[0].lower() + text[1:] if text and not text[:2].isupper() else text
+
+
+def describe_product(brand: str, products: str, audience: str) -> str:
+    """One sentence naming the product; the audience clause is skipped when the product description already states it."""
+    audience_lead = " ".join(audience.lower().split()[:3])
+    if audience_lead and audience_lead in products.lower():
+        return sentence(f"{brand} is {products}")
+    return sentence(f"{brand} is {products} for {lower_first(audience)}")
+
+
 def build_drafts(knowledge: dict, campaign_goal: str, call_to_action: str) -> dict:
     profile = knowledge.get("company_profile", {})
     company = value(profile, "company_name", "Our company")
@@ -31,6 +48,12 @@ def build_drafts(knowledge: dict, campaign_goal: str, call_to_action: str) -> di
         "offer_price",
         "Contact us for a suitable recommendation.",
     )
+    has_problem = bool(str(profile.get("customer_problem", "")).strip())
+    hook = f"Sound familiar? {sentence(problem)}" if has_problem else f"Meet {brand}."
+    intro = describe_product(brand, products, audience)
+    benefit = sentence(usp)
+    action = sentence(cta)
+    hashtag = "".join(ch for ch in brand if ch.isalnum())
 
     common = {
         "company": company,
@@ -51,11 +74,11 @@ def build_drafts(knowledge: dict, campaign_goal: str, call_to_action: str) -> di
         "instagram": {
             "format": "caption",
             "text": (
-                f"Need a shared view of team work?\n\n"
-                f"{brand} is {products} for {audience}.\n"
-                f"{usp}.{location_line}\n\n"
-                f"{cta}\n\n"
-                f"#{''.join(brand.split())}"
+                f"{hook}\n\n"
+                f"{intro}\n"
+                f"{benefit}{location_line}\n\n"
+                f"{action}\n\n"
+                f"#{hashtag}"
             ),
             "visual_brief": (
                 f"Create a clean product-focused advertising image for {brand}; "
@@ -65,9 +88,9 @@ def build_drafts(knowledge: dict, campaign_goal: str, call_to_action: str) -> di
         "facebook": {
             "format": "post",
             "text": (
-                f"{brand} is {products} for {audience}.\n\n"
-                f"{usp}.{location_line}\n\n"
-                f"{cta}\n\n"
+                f"{intro}\n\n"
+                f"{benefit}{location_line}\n\n"
+                f"{action}\n\n"
                 f"Learn more from {company}."
             ),
             "visual_brief": (
@@ -79,9 +102,9 @@ def build_drafts(knowledge: dict, campaign_goal: str, call_to_action: str) -> di
             "format": "short_message",
             "text": (
                 f"Hello, we’d like to introduce {brand}.\n"
-                f"{products} for {audience}.\n"
-                f"{usp}.\n\n"
-                f"{cta}\n"
+                f"{intro}\n"
+                f"{benefit}\n\n"
+                f"{action}\n"
                 f"Reply if you’d like to know more."
             ),
             "visual_brief": "Use a simple product image with one verified benefit and one CTA.",
@@ -91,9 +114,9 @@ def build_drafts(knowledge: dict, campaign_goal: str, call_to_action: str) -> di
             "subject": f"A practical solution from {company}: {brand}",
             "text": (
                 f"Hello,\n\n"
-                f"{brand} is {products} for {audience}.\n"
-                f"{usp}.{location_line}\n\n"
-                f"{cta}\n\n"
+                f"{intro}\n"
+                f"{benefit}{location_line}\n\n"
+                f"{action}\n\n"
                 f"Regards,\n{company}"
             ),
             "visual_brief": "Optional email banner using only approved product information.",

@@ -4,14 +4,28 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 DEFAULT_CHANNELS = ["Instagram", "Facebook", "WhatsApp", "Email"]
 
 
+class KnowledgeSource(BaseModel):
+    source_ref: str = Field(min_length=1, max_length=300)
+    source_date: str = Field(default="", max_length=80)
+    text: str = Field(min_length=1, max_length=40000)
+
+    @field_validator("source_ref", "text")
+    @classmethod
+    def require_nonblank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("must not be blank")
+        return value.strip()
+
+
 class KnowledgeInput(BaseModel):
     company_profile: dict[str, str] = Field(default_factory=dict)
-    source_text: str = ""
+    source_text: str = Field(default="", max_length=100000)
+    sources: list[KnowledgeSource] = Field(default_factory=list, max_length=20)
 
 
 class SearchRequest(BaseModel):
@@ -75,3 +89,14 @@ class FeedbackInput(BaseModel):
     raw_input: str = ""
     corrected_meaning: str = ""
     lesson: str = ""
+
+
+class UsabilityRecord(BaseModel):
+    participant: str = ""
+    manual_minutes: float = Field(default=0, ge=0)
+    assisted_minutes: float = Field(default=0, ge=0)
+    usefulness: int = Field(default=0, ge=0, le=5)
+    clarity: int = Field(default=0, ge=0, le=5)
+    evidence_support: int = Field(default=0, ge=0, le=5)
+    completed_without_help: bool = False
+    notes: str = ""

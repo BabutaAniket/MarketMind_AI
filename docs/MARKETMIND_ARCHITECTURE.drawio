@@ -1,0 +1,213 @@
+<mxfile host="app.diagrams.net" modified="2026-11-29T06:30:00.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="marketmind-architecture" name="MarketMind Architecture">
+    <mxGraphModel dx="1900" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="MarketMind AI | Evidence-grounded marketing with human approval" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#17365D;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1040" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Project architecture adapted to the capstone reference | solid boxes are implemented; dashed styling marks optional or not-yet-verified paths" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="55" width="1200" height="25" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="user" value="&lt;b&gt;Marketing user&lt;/b&gt;&lt;br&gt;sets goal, audience, offer&lt;br&gt;reviews drafts and leads" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C94C59;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="210" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="app" value="&lt;b&gt;Web UI + FastAPI&lt;/b&gt;&lt;br&gt;login/session · private workspace&lt;br&gt;workflow and streaming endpoints" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="300" y="100" width="270" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="input" value="&lt;b&gt;Input guardrails&lt;/b&gt;&lt;br&gt;sanitize and screen requests&lt;br&gt;block known unsafe patterns" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C94C59;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="100" width="250" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="output" value="&lt;b&gt;Output checks&lt;/b&gt;&lt;br&gt;forbidden-copy checks · citation validation&lt;br&gt;one deterministic correction pass" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C94C59;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="100" width="300" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="graph" value="&lt;b&gt;LangGraph workflow | typed state + SQLite checkpointer&lt;/b&gt;&lt;br&gt;guard request → research → plan → fixed / single / team route → draft → review → prepare action → interrupt for approval&lt;br&gt;conditional routing · one correction attempt · resume with the same thread ID" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#2F5597;strokeWidth=3;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="360" y="230" width="980" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="memory" value="&lt;b&gt;Workspace state and memory&lt;/b&gt;&lt;br&gt;Short-term: graph state/checkpoint in SQLite&lt;br&gt;Longer-term: company profile, approved source files&lt;br&gt;Approved human lessons in JSONL&lt;br&gt;Private workspace-scoped files" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B58B24;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="220" width="400" height="155" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="research" value="&lt;b&gt;Research specialist&lt;/b&gt;&lt;br&gt;searches approved company knowledge&lt;br&gt;returns passage IDs and evidence" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#2F5597;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="300" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="strategy" value="&lt;b&gt;Strategy specialist&lt;/b&gt;&lt;br&gt;team route only&lt;br&gt;creates structured campaign strategy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#2F5597;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="390" y="400" width="300" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="content" value="&lt;b&gt;Content specialist&lt;/b&gt;&lt;br&gt;team route only&lt;br&gt;writes channel drafts with cited claims" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#2F5597;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="740" y="400" width="300" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="lead" value="&lt;b&gt;Lead specialist + draft builder&lt;/b&gt;&lt;br&gt;deterministic lead scoring&lt;br&gt;templates by default; optional AI drafts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#2F5597;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="400" width="300" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="review" value="&lt;b&gt;Review / publisher role&lt;/b&gt;&lt;br&gt;checks draft and prepares action&lt;br&gt;does not publish externally" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#2F5597;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="400" width="300" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="llm" value="&lt;b&gt;Optional model gateway: LiteLLM&lt;/b&gt;&lt;br&gt;OpenRouter remote route or Ollama local route&lt;br&gt;generation is opt-in; provider errors stop the workflow&lt;br&gt;remote route sends request and retrieved evidence to provider" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B58B24;strokeWidth=2;dashed=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="530" y="525" width="660" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="gateway" value="&lt;b&gt;Tool gateway / hooks&lt;/b&gt;  Pre-tool: per-agent allowlist + workflow call budget  |  Post-tool: structured tool-call logging" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C94C59;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="640" width="1680" height="65" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="knowledge" value="&lt;b&gt;Knowledge MCP server&lt;/b&gt;&lt;br&gt;search company knowledge · get passage&lt;br&gt;read-only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#2D8A75;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="735" width="390" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="records" value="&lt;b&gt;Records MCP server&lt;/b&gt;&lt;br&gt;read / qualify leads · prepare lead write&lt;br&gt;write remains pending for approval" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#2D8A75;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="500" y="735" width="390" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="checks" value="&lt;b&gt;Checks MCP server&lt;/b&gt;&lt;br&gt;check requests and marketing copy&lt;br&gt;deterministic guardrail tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#2D8A75;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="940" y="735" width="390" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="actions" value="&lt;b&gt;Actions MCP server&lt;/b&gt;&lt;br&gt;prepare mock campaign / lead actions&lt;br&gt;no social, messaging, or CRM connector" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C94C59;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="735" width="390" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="index" value="&lt;b&gt;Hybrid knowledge index&lt;/b&gt;&lt;br&gt;BM25 + FastEmbed vectors → RRF → cross-encoder reranker&lt;br&gt;workspace-scoped persistent Qdrant; source/date metadata and passage IDs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B58B24;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="850" width="390" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="leadstore" value="&lt;b&gt;Workspace records&lt;/b&gt;&lt;br&gt;company profile and approved documents&lt;br&gt;leads and action records stored locally" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B58B24;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="850" width="390" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="rules" value="&lt;b&gt;Checks and validation code&lt;/b&gt;&lt;br&gt;forbidden phrase checks · request screening&lt;br&gt;claim IDs validated against retrieved passages" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B58B24;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="940" y="850" width="390" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="approval" value="&lt;b&gt;Human approval gate&lt;/b&gt;&lt;br&gt;LangGraph interrupt() on exact payload + SHA-256 hash&lt;br&gt;approve · edit (new approval) · reject" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C94C59;strokeWidth=3;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="875" width="300" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="human" value="&lt;b&gt;Human reviewer&lt;/b&gt;&lt;br&gt;reviews exact package&lt;br&gt;approval checked by code" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C94C59;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1695" y="875" width="170" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="mock" value="&lt;b&gt;Mock action only&lt;/b&gt;&lt;br&gt;approved decision recorded locally&lt;br&gt;nothing is sent or published" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C94C59;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="1000" width="475" height="75" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ingestion" value="&lt;b&gt;Knowledge ingestion&lt;/b&gt;&lt;br&gt;load · screen · chunk · embed&lt;br&gt;preserve source and date metadata" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B58B24;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1000" width="390" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="telemetry" value="&lt;b&gt;Operate and measure&lt;/b&gt;&lt;br&gt;FastAPI metrics → Prometheus → Grafana&lt;br&gt;latency · errors · alert configuration" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1125" width="390" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="evaluation" value="&lt;b&gt;Evaluation harness&lt;/b&gt;&lt;br&gt;retrieval and campaign experiments · red-team cases&lt;br&gt;judge/human-label evidence has known gaps" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1125" width="390" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="feedback" value="&lt;b&gt;Human feedback / improvement&lt;/b&gt;&lt;br&gt;reviewed lessons can guide later prompts&lt;br&gt;full Reflexion loop is not implemented" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=2;dashed=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="940" y="1125" width="390" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="deploy" value="&lt;b&gt;Deployment / CI&lt;/b&gt;&lt;br&gt;FastAPI · Docker Compose services configured&lt;br&gt;clean-machine Compose path not verified" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=2;dashed=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="1125" width="390" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Legend:&lt;/b&gt; Coral = safety / human control  |  Blue = workflow roles  |  Green = MCP tools  |  Sand = data / models  |  Dashed border = optional, partial, or deployment path not yet verified" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1260" width="1780" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_user_app" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="user" target="app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_app_input" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="app" target="input">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_input_graph" value="allowed request" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#C94C59;strokeWidth=2;" edge="1" parent="1" source="input" target="graph">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_graph_output" value="reviewed response" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#C94C59;strokeWidth=2;" edge="1" parent="1" source="graph" target="output">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_output_app" value="reply" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#666666;strokeWidth=2;dashed=1;" edge="1" parent="1" source="output" target="app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_graph_memory" value="checkpoint + lessons" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#B58B24;strokeWidth=2;dashed=1;" edge="1" parent="1" source="graph" target="memory">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_graph_research" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2F5597;strokeWidth=2;" edge="1" parent="1" source="graph" target="research">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_research_strategy" value="team route" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2F5597;strokeWidth=2;" edge="1" parent="1" source="research" target="strategy">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_strategy_content" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2F5597;strokeWidth=2;" edge="1" parent="1" source="strategy" target="content">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_content_lead" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2F5597;strokeWidth=2;" edge="1" parent="1" source="content" target="lead">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_lead_review" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2F5597;strokeWidth=2;" edge="1" parent="1" source="lead" target="review">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_strategy_llm" value="optional" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#B58B24;strokeWidth=2;dashed=1;" edge="1" parent="1" source="strategy" target="llm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_content_llm" value="optional" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#B58B24;strokeWidth=2;dashed=1;" edge="1" parent="1" source="content" target="llm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_research_gateway" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#C94C59;strokeWidth=1;" edge="1" parent="1" source="research" target="gateway">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_strategy_gateway" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#C94C59;strokeWidth=1;" edge="1" parent="1" source="strategy" target="gateway">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_content_gateway" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#C94C59;strokeWidth=1;" edge="1" parent="1" source="content" target="gateway">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_lead_gateway" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#C94C59;strokeWidth=1;" edge="1" parent="1" source="lead" target="gateway">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_review_gateway" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#C94C59;strokeWidth=1;" edge="1" parent="1" source="review" target="gateway">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_gateway_knowledge" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2D8A75;strokeWidth=2;" edge="1" parent="1" source="gateway" target="knowledge">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_gateway_records" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2D8A75;strokeWidth=2;" edge="1" parent="1" source="gateway" target="records">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_gateway_checks" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2D8A75;strokeWidth=2;" edge="1" parent="1" source="gateway" target="checks">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_gateway_actions" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#C94C59;strokeWidth=2;" edge="1" parent="1" source="gateway" target="actions">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_knowledge_index" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#B58B24;strokeWidth=2;" edge="1" parent="1" source="knowledge" target="index">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_records_store" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#B58B24;strokeWidth=2;" edge="1" parent="1" source="records" target="leadstore">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_checks_rules" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#B58B24;strokeWidth=2;" edge="1" parent="1" source="checks" target="rules">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_actions_approval" value="prepared action" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#C94C59;strokeWidth=2;" edge="1" parent="1" source="actions" target="approval">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_approval_human" value="approve / edit / reject" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#C94C59;strokeWidth=2;" edge="1" parent="1" source="approval" target="human">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_approval_mock" value="approved exact hash" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#C94C59;strokeWidth=2;" edge="1" parent="1" source="approval" target="mock">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ingestion_index" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#B58B24;strokeWidth=2;" edge="1" parent="1" source="ingestion" target="index">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_app_telemetry" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#666666;strokeWidth=1;dashed=1;" edge="1" parent="1" source="app" target="telemetry">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_graph_eval" value="runs / traces" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#666666;strokeWidth=1;dashed=1;" edge="1" parent="1" source="graph" target="evaluation">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_human_feedback" value="reviewed feedback" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#666666;strokeWidth=1;dashed=1;" edge="1" parent="1" source="human" target="feedback">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_deploy_app" value="serves" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#666666;strokeWidth=1;dashed=1;" edge="1" parent="1" source="deploy" target="app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

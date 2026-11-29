@@ -131,8 +131,10 @@ def extract_words(text: str, limit: int = 30) -> list[dict[str, int | str]]:
     return [{"word": word, "count": count} for word, count in counts.most_common(limit)]
 
 
-def build_record(values: dict[str, str], raw_text: str) -> dict:
+def build_record(values: dict[str, str], raw_text: str, sources: list[dict] | None = None) -> dict:
     now = datetime.now().astimezone().isoformat(timespec="seconds")
+    documents = sources or []
+    extracted_text = "\n".join([raw_text.strip(), *(item["text"].strip() for item in documents)]).strip()
     return {
         "schema_version": "knowledge-1.0",
         "saved_at": now,
@@ -140,10 +142,11 @@ def build_record(values: dict[str, str], raw_text: str) -> dict:
         "mode": "dry_run",
         "company_profile": values,
         "source_text": raw_text.strip(),
+        "sources": documents,
         "extraction": {
-            "character_count": len(raw_text),
-            "word_count": len(re.findall(r"\S+", raw_text)),
-            "keywords": extract_words(raw_text),
+            "character_count": len(extracted_text),
+            "word_count": len(re.findall(r"\S+", extracted_text)),
+            "keywords": extract_words(extracted_text),
         },
     }
 

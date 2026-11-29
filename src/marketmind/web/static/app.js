@@ -108,13 +108,23 @@ async function refreshStatus() {
   const box = $("status");
   try {
     const s = await api("/api/status");
-    const pill = (text, cls = "") => el("span", { class: `pill ${cls}`, text });
+    const pill = (text, cls = "", target = "", title = "") => (target
+      ? el("button", { type: "button", class: `pill pill-link ${cls}`, text, title, onclick: () => window.openTab(target) })
+      : el("span", { class: `pill ${cls}`, text }));
+    let model;
+    if (s.llm.provider === "openrouter") {
+      if (s.llm.configured) model = `AI model connected: ${s.llm.model}`;
+      else model = `AI model unavailable: ${s.llm.connection_detail || "API key or model id missing"}`;
+    } else {
+      model = s.llm.configured ? `Local model ready: ${s.llm.model}` : `Local model unavailable: ${s.llm.model}`;
+    }
     box.replaceChildren(
-      pill(s.llm.reachable ? (s.llm.model_installed ? `Local model ready: ${s.llm.model}` : `Model not installed: ${s.llm.model}`) : "Local model offline", s.llm.model_installed ? "ok" : "bad"),
+      pill(model, s.llm.configured ? "ok" : "bad"),
       pill(s.knowledge_saved ? `Knowledge: ${s.company || "saved"}` : "No knowledge saved", s.knowledge_saved ? "ok" : "bad"),
-      pill(`Pending approvals: ${s.pending_actions}`),
-      pill(`Leads: ${s.leads}`),
-      pill(`Lessons: ${s.approved_lessons}`),
+      pill(`Pending approvals: ${s.pending_actions}`, "", "approvals", "Open the approval queue"),
+      pill(`Saved leads: ${s.leads}`, "", "leads", "Open lead qualification and saved leads"),
+      pill(`Approved lessons: ${s.approved_lessons}`, "", "feedback", "Open human feedback; approved lessons guide future AI drafts"),
+      pill(s.organization_support ? "Organization workspace" : "Personal workspace"),
     );
   } catch {
     box.replaceChildren(el("span", { class: "pill bad", text: "API unreachable" }));
@@ -124,6 +134,7 @@ async function refreshStatus() {
 async function setupCompany() {
   const info = await api("/api/knowledge");
   const form = $("company-form");
+  const sourceDocuments = $("source-documents");
   form.className = "grid";
   savedProfile = info.company_profile || {};
   knowledgeSaved = Boolean(info.saved);
@@ -131,6 +142,27 @@ async function setupCompany() {
     form.append(el("label", { text: label }, [el("input", { name: key, value: (info.company_profile || {})[key] || "" })]));
   });
   $("source-text").value = info.source_text || "";
+  const addSource = (source = {}) => {
+    const row = el("fieldset", { class: "source-row" });
+    const ref = el("input", { class: "source-ref", maxlength: "300", value: source.source_ref || "" });
+    const date = el("input", { class: "source-date", maxlength: "80", value: source.source_date || "", placeholder: "YYYY-MM-DD" });
+    const text = el("textarea", { class: "source-content", rows: "5", maxlength: "40000" });
+    text.value = source.text || "";
+    row.append(
+      el("legend", { text: "Approved evidence document" }),
+      el("label", { text: "Source title or URL" }, [ref]),
+      el("label", { text: "Source date" }, [date]),
+      el("label", { text: "Approved source text" }, [text]),
+      el("button", { class: "secondary", type: "button", text: "Remove document", onclick: () => row.remove() }),
+    );
+    sourceDocuments.append(row);
+  };
+  const showSources = (sources) => {
+    sourceDocuments.replaceChildren();
+    (sources || []).forEach(addSource);
+  };
+  showSources(info.sources);
+  $("add-source").onclick = () => addSource();
   updateCampaignDefaults(savedProfile);
 
   const fill = (data) => {
@@ -140,6 +172,7 @@ async function setupCompany() {
     savedProfile = data.company_profile || {};
     updateCampaignDefaults(savedProfile);
     if (data.source_text !== undefined) $("source-text").value = data.source_text;
+    showSources(data.sources || []);
   };
   $("load-sample").onclick = async () => fill(await api("/api/sample"));
   $("import-file").onchange = async (event) => {
@@ -153,7 +186,19 @@ async function setupCompany() {
   };
   $("save-company").onclick = (event) => guarded(event.target, $("company-out"), async () => {
     const profile = Object.fromEntries(new FormData(form).entries());
-    const result = await api("/api/knowledge", { company_profile: profile, source_text: $("source-text").value });
+    const sources = [...sourceDocuments.querySelectorAll(".source-row")].map((row) => ({
+      source_ref: row.querySelector(".source-ref").value.trim(),
+      source_date: row.querySelector(".source-date").value.trim(),
+      text: row.querySelector(".source-content").value.trim(),
+    }));
+    if (sources.some((source) => !source.source_ref || !source.text)) {
+      throw new Error("Complete the title or URL and approved text for each additional source document.");
+    }
+    const result = await api("/api/knowledge", {
+      company_profile: profile,
+      source_text: $("source-text").value,
+      sources,
+    });
     savedProfile = profile;
     knowledgeSaved = true;
     updateCampaignDefaults(profile);
@@ -191,7 +236,7 @@ function updateAudienceWarning() {
 function resultCard(item, index) {
   return el("div", { class: "card" }, [
     el("h4", { text: `${index + 1}. ${item.chunk_id}` }),
-    el("div", { class: "meta", text: `${item.source_ref} | ${item.source_date} | RRF ${item.rrf_score} | BM25 rank ${item.bm25_rank}, vector rank ${item.vector_rank}` }),
+    el("div", { class: "meta", text: `${item.source_ref} | ${item.source_date} | RRF ${item.rrf_score} | cross-encoder ${item.reranker_score} | BM25 rank ${item.bm25_rank}, vector rank ${item.vector_rank}` }),
     el("div", { class: "text", text: item.text }),
   ]);
 }
@@ -205,6 +250,31 @@ function setupSearch() {
 }
 
 function setupCampaign() {
+  const updatePreview = () => {
+    const form = $("campaign-form");
+    const objective = form.elements.objective.value.trim();
+    const audience = form.elements.audience.value.trim();
+    const offer = form.elements.offer.value.trim();
+    const channels = form.elements.channels.value.trim();
+    $("preview-headline").textContent = objective || "Campaign ready to shape";
+    $("preview-summary").textContent = [
+      audience ? `Audience: ${audience}` : "",
+      offer ? `Offer: ${offer}` : "",
+      channels ? `Channels: ${channels}` : "",
+    ].filter(Boolean).join("  |  ");
+  };
+  [...$("campaign-form").elements].forEach((field) => {
+    field.addEventListener("input", updatePreview);
+  });
+  const design = $("campaign-options").elements.design;
+  const modelToggle = $("workflow-use-llm");
+  const updateModelControl = () => {
+    modelToggle.disabled = design.value === "fixed";
+    if (modelToggle.disabled) modelToggle.checked = false;
+  };
+  design.addEventListener("change", updateModelControl);
+  updateModelControl();
+  updatePreview();
   $("run-plan").onclick = (event) => guarded(event.target, $("plan-out"), async () => {
     const values = Object.fromEntries(new FormData($("campaign-form")).entries());
     values.channels = values.channels.split(",").map((c) => c.trim()).filter(Boolean);
@@ -243,7 +313,18 @@ function setupCampaign() {
     const campaign = Object.fromEntries(new FormData($("campaign-form")).entries());
     campaign.channels = campaign.channels.split(",").map((channel) => channel.trim()).filter(Boolean);
     campaign.design = new FormData($("campaign-options")).get("design") || "team";
-    const result = await api("/api/workflow/start", { campaign });
+    campaign.use_llm = modelToggle.checked;
+    const progress = $("workflow-progress");
+    progress.hidden = false;
+    progress.textContent = campaign.use_llm
+      ? "Finding company evidence and writing drafts with the AI model. This usually takes 20 to 60 seconds; please keep this page open…"
+      : "Preparing template drafts…";
+    let result;
+    try {
+      result = await api("/api/workflow/start", { campaign });
+    } finally {
+      progress.hidden = true;
+    }
     sessionStorage.setItem("marketmind.workflow", result.thread_id);
     renderWorkflow(result);
     if (result.plan && result.status === "awaiting_approval") window.openTab("drafts");
@@ -265,6 +346,17 @@ async function restoreWorkflow() {
   }
 }
 
+function evidencePanel(title, sources) {
+  return el("details", { open: "" }, [
+    el("summary", { text: `${title} (${sources.length} passage${sources.length === 1 ? "" : "s"}, most relevant first)` }),
+    el("ul", { class: "evidence-list" }, sources.map((source, index) => el("li", {}, [
+      el("strong", { text: source.chunk_id }),
+      el("span", { class: "meta", text: ` — relevance rank ${index + 1} · ${source.source_ref}` }),
+      el("div", { text: source.evidence_text }),
+    ]))),
+  ]);
+}
+
 function renderWorkflow(result) {
   activeWorkflow = result;
   const out = $("workflow-out");
@@ -273,26 +365,47 @@ function renderWorkflow(result) {
     show(out, result.errors.join(" "), true);
     return;
   }
+  const generation = result.generation || { status: "template_generated", model: null };
+  const generationText = generation.status === "ai_generated"
+    ? `AI-generated strategy and drafts (${generation.model}). Verify every cited claim against the evidence before approval.`
+    : "Template-generated suggestions based on your saved company profile.";
+  $("drafts-intro").textContent = generation.status === "ai_generated"
+    ? `These drafts were written by ${generation.model} from your saved company facts. Each factual claim cites the evidence below; check the wording and the citations before proceeding.`
+    : "These drafts are template-generated from your saved profile, not generated by a language model. Check the wording and evidence before proceeding.";
   out.append(el("div", {
     class: `msg ${result.review?.passed ? "safe-banner" : ""}`,
-    text: result.review?.passed
-      ? "Draft checks completed. These are template-generated suggestions based on your saved company profile."
-      : "The workflow prepared a draft for human review.",
+    text: `${result.review?.passed ? "Draft checks completed. " : "The workflow prepared a draft for human review. "}${generationText}`,
   }));
+  const evidenceById = new Map((result.plan?.source_references || []).map((source) => [source.chunk_id, source]));
   const draftList = Object.entries(result.drafts || {}).map(([channel, draft]) => {
+    const editor = el("textarea", { class: "draft-editor", rows: "7" });
+    editor.value = draft.text || "";
     const card = el("article", { class: "card" }, [
       el("h4", { text: channel }),
-      el("p", { class: "text", text: draft.text || "" }),
+      editor,
     ]);
     if (draft.subject) card.append(el("div", { class: "meta", text: `Email subject: ${draft.subject}` }));
+    if (draft.claims_review_required) {
+      card.append(el("div", { class: "msg warning", text: "Automated text correction changed this draft. Recheck factual claims against the evidence." }));
+    }
+    if (draft.claims?.length) {
+      card.append(el("details", {}, [
+        el("summary", { text: "Factual claims and cited evidence" }),
+        el("ul", {}, draft.claims.map((claim) => el("li", {
+          text: `${claim.claim} — ${claim.source_ids.map((id) => {
+            const source = evidenceById.get(id);
+            return source ? `${id} (${source.source_ref}, ${source.source_date})` : `${id} (not in retrieved evidence)`;
+          }).join(", ")}`,
+        }))),
+      ]));
+    }
+    card.append(el("button", { class: "secondary", text: "Copy edited draft", onclick: async (event) => {
+      await navigator.clipboard.writeText(editor.value);
+      event.currentTarget.textContent = "Copied";
+    } }));
     return card;
   });
-  const sourceDetails = el("details", {}, [
-    el("summary", { text: "Company facts used as evidence" }),
-    el("ul", {}, (result.plan?.source_references || []).map((source) => el("li", {
-      text: `${source.source_ref} (${source.source_date}): ${source.evidence_text}`,
-    }))),
-  ]);
+  const sourceDetails = evidencePanel("Company facts used as evidence", result.plan?.source_references || []);
   $("drafts-out").replaceChildren(...draftList, sourceDetails);
   const technical = el("details", {}, [
     el("summary", { text: "Workflow details" }),
@@ -375,14 +488,20 @@ function renderApproval(result) {
       el("p", { class: "text", text: (typeof draft === "string" ? draft : draft.text) || "" }),
     );
     if (draft.subject) card.append(el("div", { class: "meta", text: `Subject: ${draft.subject}` }));
+    if (draft.claims_review_required) {
+      card.append(el("div", { class: "msg warning", text: "This edited draft's previous claim citations were cleared. Recheck factual claims against the evidence." }));
+    }
+    if (draft.claims?.length) {
+      card.append(el("details", {}, [
+        el("summary", { text: "Claims and cited evidence" }),
+        el("ul", {}, draft.claims.map((claim) => el("li", {
+          text: `${claim.claim} — ${claim.source_ids.join(", ")}`,
+        }))),
+      ]));
+    }
   });
   if (payload.sources?.length) {
-    card.append(el("details", {}, [
-      el("summary", { text: "Evidence used" }),
-      el("ul", {}, payload.sources.map((source) => el("li", {
-        text: `${source.source_ref}: ${source.evidence_text}`,
-      }))),
-    ]));
+    card.append(evidencePanel("Evidence used", payload.sources));
   }
   const editorLabel = el("label", { text: "Edit one channel draft" });
   const channelSelect = el("select", { class: "review-channel" }, draftEntries.map(([channel]) => el("option", { value: channel, text: channel })));
@@ -422,7 +541,13 @@ function renderApproval(result) {
       const edited = JSON.parse(JSON.stringify(payload));
       const draft = edited.drafts[channelSelect.value];
       if (typeof draft === "string") edited.drafts[channelSelect.value] = editor.value;
-      else draft.text = editor.value;
+      else {
+        draft.text = editor.value;
+        if (draft.claims?.length) {
+          draft.claims = [];
+          draft.claims_review_required = true;
+        }
+      }
       return send(event.currentTarget, "edit", edited);
     } }),
     el("button", { class: "secondary", text: "Reject campaign", onclick: (event) => send(event.currentTarget, "reject") }),
@@ -438,18 +563,32 @@ function renderApproval(result) {
 
 function draftCard(channel, draft) {
   const ok = draft.compliance.allowed;
-  return el("div", { class: "card" }, [
+  const editor = el("textarea", { class: "draft-editor", rows: "8" });
+  editor.value = draft.text;
+  const count = el("div", { class: "meta", text: `${draft.text.length} characters` });
+  editor.addEventListener("input", () => {
+    count.textContent = `${editor.value.length} characters`;
+  });
+  const card = el("div", { class: "card" }, [
     el("h4", { text: `${channel} ` }, [el("span", { class: `tag ${ok ? "ok" : "bad"}`, text: ok ? "claims check passed" : `flagged: ${draft.compliance.claim_or_safety_hits.join(", ")}` })]),
     draft.subject ? el("div", { class: "meta", text: `Subject: ${draft.subject}` }) : "",
-    el("div", { class: "text", text: draft.text }),
+    editor,
+    count,
     el("div", { class: "meta", text: `Visual brief: ${draft.visual_brief}` }),
+  ]);
+  card.append(
+    el("button", { class: "secondary", text: "Copy draft", onclick: async (event) => {
+      await navigator.clipboard.writeText(editor.value);
+      event.currentTarget.textContent = "Copied";
+    } }),
     el("button", { class: "secondary", text: "Send to approval (mock publish)", onclick: async (event) => {
       await guarded(event.target, $("drafts-out"), async () => {
-        await api("/api/actions/prepare", { action_type: "publish_draft", payload: { channel, text: draft.text, subject: draft.subject || null } });
+        await api("/api/actions/prepare", { action_type: "publish_draft", payload: { channel, text: editor.value, subject: draft.subject || null } });
         window.openTab("approvals");
       });
     } }),
-  ]);
+  );
+  return card;
 }
 
 function setupDrafts() {
@@ -467,7 +606,12 @@ function leadValues() {
 
 async function loadLeads() {
   const data = await api("/api/leads");
-  $("lead-list").replaceChildren(data.leads.length ? json(data.leads) : el("div", { class: "msg", text: "No saved leads." }));
+  const cards = data.leads.length ? data.leads.map((lead, index) => el("article", { class: "card" }, [
+    el("h4", { text: lead.name || `Lead ${index + 1}` }),
+    el("div", { class: "text", text: `${lead.company || "Company not provided"}\n${lead.requirement || "No requirement provided"}\n${lead.timeline || "Timeline not provided"}` }),
+    el("div", { class: "meta", text: lead.contact || "No contact provided" }),
+  ])) : [el("div", { class: "msg", text: "No saved leads." })];
+  $("lead-list").replaceChildren(...cards);
 }
 
 function setupLeads() {
@@ -521,11 +665,33 @@ async function loadActions() {
 function setupFeedback() {
   const send = (decision) => (event) => guarded(event.target, $("fb-out"), async () => {
     const result = await api("/api/feedback", { decision, raw_input: $("fb-raw").value, corrected_meaning: $("fb-corrected").value, lesson: $("fb-lesson").value });
-    show($("fb-out"), result.used_for_future_prompts ? "Approved lesson saved; it will guide the next local-model generation." : "Rejected draft saved for audit only.");
+    show($("fb-out"), result.used_for_future_prompts ? "Approved lesson saved; it will guide the next AI-generated drafts." : "Rejected draft saved for audit only.");
   });
   $("fb-approve").onclick = send("approved");
   $("fb-reject").onclick = send("rejected");
   $("refresh-actions").onclick = loadActions;
+  $("pilot-save").onclick = (event) => guarded(event.target, $("pilot-out"), async () => {
+    const record = await api("/api/usability", {
+      participant: $("pilot-participant").value,
+      manual_minutes: Number($("pilot-manual").value || 0),
+      assisted_minutes: Number($("pilot-assisted").value || 0),
+      usefulness: Number($("pilot-usefulness").value || 0),
+      clarity: Number($("pilot-clarity").value || 0),
+      evidence_support: Number($("pilot-evidence").value || 0),
+      completed_without_help: $("pilot-help").checked,
+      notes: $("pilot-notes").value,
+    });
+    if (!record.saved) throw new Error("The usability record was not saved.");
+    const summary = await api("/api/usability");
+    const savedMinutes = summary.median_manual_minutes && summary.median_assisted_minutes
+      ? `${summary.median_manual_minutes} min manual vs ${summary.median_assisted_minutes} min assisted`
+      : "Timing comparison not yet available";
+    show($("pilot-out"), el("div", { class: "card" }, [
+      el("h4", { text: `Usability pilot: ${summary.participant_count} recorded` }),
+      el("div", { class: "text", text: `${savedMinutes}\nUsefulness: ${summary.usefulness}/5 | Clarity: ${summary.clarity}/5 | Evidence: ${summary.evidence_support}/5\nWithout help: ${summary.completed_without_help}/${summary.participant_count}` }),
+      el("div", { class: "meta", text: summary.scope }),
+    ]));
+  });
 }
 
 function setupEvaluation() {

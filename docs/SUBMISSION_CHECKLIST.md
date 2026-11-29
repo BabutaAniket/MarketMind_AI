@@ -14,6 +14,7 @@ Tick only what exists and has been checked.
 ## Documents
 
 - [x] Architecture diagram and numbered walkthrough (draft: [ARCHITECTURE.md](ARCHITECTURE.md)); redraw by hand
+- [x] Evaluation protocol and blind judge-agreement tooling ([EVALUATION_PROTOCOL.md](EVALUATION_PROTOCOL.md)); final evidence is still pending
 - [x] FastMCP tool catalog ([TOOL_CATALOG.md](TOOL_CATALOG.md))
 - [x] Threat model ([THREAT_MODEL.md](THREAT_MODEL.md))
 - [x] Memory policy ([MEMORY_POLICY.md](MEMORY_POLICY.md))
@@ -32,7 +33,7 @@ Tick only what exists and has been checked.
 - [ ] Trace showing a replan
 - [ ] Single agent vs team comparison
 - [ ] Held-out results before and after the playbook, plus one rejected lesson
-- [ ] Golden set (about 20 dev / 40+ held-out), judge agreement (kappa), Grafana dashboard
+- [ ] Regenerated golden set (about 20 dev / 40+ held-out), completed judge agreement (kappa), Grafana dashboard
 - [ ] Record a live demo of edit invalidation and resume (API tests prove edit invalidation, stale-hash refusal and mock-only approval)
 - [ ] Full-workflow attack success with defences off/on; input-guardrail-only comparison is measured and fails
 - [ ] Clean-machine install and one failed CI run with an explanation (the gate fails today; capture it)

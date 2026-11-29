@@ -1,4 +1,4 @@
-import json
+﻿import json
 
 import pytest
 from fastapi.testclient import TestClient
@@ -173,3 +173,197 @@ def test_workflow_design_routes_are_distinct():
     assert "strategy_specialist" not in fixed_nodes
     assert "single_agent" in single_nodes and "strategy_specialist" not in single_nodes
     assert {"strategy_specialist", "content_specialist", "lead_specialist"} <= team_nodes
+
+
+def test_model_workflow_produces_cited_drafts(monkeypatch):
+    _save_sample()
+    calls = []
+
+    def fake_chat(messages, *, json_mode):
+        assert json_mode is True
+        system = messages[0]["content"]
+        context = json.loads(messages[1]["content"])
+        source_id = next(item["chunk_id"] for item in context["evidence"] if "shared board" in item["text"])
+        assert source_id in messages[1]["content"]
+        assert "replace them and never return placeholder text" in system
+        calls.append(system)
+        if "careful marketing strategist" in system:
+            return json.dumps(
+                {
+                    "angle": "Keep shared project details together.",
+                    "audience_message": "A shared board can make task details easier to see.",
+                    "claims": [{"claim": "Tasks, owners, due dates and status appear on one shared board.", "source_ids": [source_id]}],
+                }
+            )
+        return json.dumps(
+            {
+                "drafts": [
+                    {
+                        "channel": "Instagram",
+                        "text": "Keep tasks and owners together on one shared board.",
+                        "claims": [{"claim": "Tasks, owners, due dates and status appear on one shared board.", "source_ids": [source_id]}],
+                    }
+                ]
+            }
+        )
+
+    monkeypatch.setattr("marketmind.agents.chat", fake_chat)
+    response = client.post(
+        "/api/workflow/start",
+        json={
+            "campaign": {
+                "objective": "Introduce the shared task board",
+                "audience": "Small project teams",
+                "offer": "Request a guided walkthrough",
+                "channels": ["Instagram"],
+                "use_llm": True,
+            }
+        },
+    )
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["generation"]["status"] == "ai_generated"
+    assert len(calls) == 2
+    draft = result["interrupts"][0]["payload"]["drafts"]["instagram"]
+    assert draft["claims"][0]["source_ids"][0] in {
+        source["chunk_id"] for source in result["interrupts"][0]["payload"]["sources"]
+    }
+
+
+def test_model_failure_is_not_reported_as_template_success(monkeypatch):
+    _save_sample()
+
+    def fail_model(*_args, **_kwargs):
+        raise RuntimeError("model unavailable")
+
+    monkeypatch.setattr("marketmind.agents.chat", fail_model)
+    response = client.post(
+        "/api/workflow/start",
+        json={
+            "campaign": {
+                "objective": "Introduce the shared task board",
+                "audience": "Small project teams",
+                "offer": "Request a guided walkthrough",
+                "channels": ["Instagram"],
+                "use_llm": True,
+            }
+        },
+    )
+    assert response.status_code == 502
+    assert "model unavailable" in response.json()["detail"]
+
+
+def _model_reply(source_id: str, *, strategy_claims, instagram_claims):
+    def fake_chat(messages, *, json_mode):
+        if "careful marketing strategist" in messages[0]["content"]:
+            reply = {"angle": "One shared board.", "audience_message": "See owners and due dates together."}
+            if strategy_claims is not None:
+                reply["claims"] = strategy_claims
+            return json.dumps(reply)
+        return json.dumps(
+            {
+                "drafts": [
+                    {"channel": "Instagram", "text": "One shared board.", "claims": instagram_claims}
+                ]
+            }
+        )
+
+    return fake_chat
+
+
+def _model_campaign() -> dict:
+    return {
+        "campaign": {
+            "objective": "Introduce the shared task board",
+            "audience": "Small project teams",
+            "offer": "Request a guided walkthrough",
+            "channels": ["Instagram"],
+            "use_llm": True,
+        }
+    }
+
+
+def test_strategy_without_citations_is_dropped_not_fatal(monkeypatch):
+    _save_sample()
+    source_id = "profile:products"
+    claim = {"claim": "Cedarline Board is a web-based task board."}
+    cited = {"claim": "Cedarline Board is a web-based task board.", "source_ids": [source_id]}
+    monkeypatch.setattr(
+        "marketmind.agents.chat",
+        _model_reply(source_id, strategy_claims=[claim], instagram_claims=[cited]),
+    )
+    response = client.post("/api/workflow/start", json=_model_campaign())
+    assert response.status_code == 200, response.text
+    assert response.json()["strategy"]["payload"]["claims"] == []
+
+
+def test_ungrounded_draft_is_repaired_with_one_retry(monkeypatch):
+    _save_sample()
+    prompts = []
+    valid = {"claim": "Cedarline Board is a web-based task board.", "source_ids": ["profile:products"]}
+    answers = iter([[{"claim": "Cedarline Board is a web-based task board."}], [valid]])
+
+    def fake_chat(messages, *, json_mode):
+        if "careful marketing strategist" in messages[0]["content"]:
+            return json.dumps({"angle": "One board.", "audience_message": "Shared view."})
+        prompts.append(messages[1]["content"])
+        return json.dumps(
+            {"drafts": [{"channel": "Instagram", "text": "One shared board.", "claims": next(answers)}]}
+        )
+
+    monkeypatch.setattr("marketmind.agents.chat", fake_chat)
+    response = client.post("/api/workflow/start", json=_model_campaign())
+    assert response.status_code == 200, response.text
+    assert len(prompts) == 2
+    assert "previous_attempt_error" in prompts[1]
+    assert "previous_attempt_error" not in prompts[0]
+
+
+def test_persistently_ungrounded_draft_is_rejected(monkeypatch):
+    _save_sample()
+    monkeypatch.setattr(
+        "marketmind.agents.chat",
+        _model_reply("x", strategy_claims=None, instagram_claims=[{"claim": "Unsupported."}]),
+    )
+    response = client.post("/api/workflow/start", json=_model_campaign())
+    assert response.status_code == 502
+
+
+def test_claim_not_contained_in_its_cited_passage_is_rejected(monkeypatch):
+    _save_sample()
+    fabricated = {"claim": "Cedarline Board cuts planning time by 40%.", "source_ids": ["profile:products"]}
+    monkeypatch.setattr(
+        "marketmind.agents.chat",
+        _model_reply("profile:products", strategy_claims=[fabricated], instagram_claims=[fabricated]),
+    )
+    response = client.post("/api/workflow/start", json=_model_campaign())
+    assert response.status_code == 502
+    assert "not supported by profile:products" in response.json()["detail"]
+
+
+def test_template_drafts_follow_requested_channels_and_read_cleanly():
+    result = _start("fixed")
+    drafts = result["interrupts"][0]["payload"]["drafts"]
+    assert list(drafts) == ["instagram"]
+    text = drafts["instagram"]["text"]
+    assert "for small project teams for" not in text.lower()
+    assert "shared view of team work" not in text
+
+
+def test_lessons_and_leads_work_after_the_guided_workflow():
+    _start("fixed")
+    feedback = client.post(
+        "/api/feedback",
+        json={"decision": "approved", "raw_input": "x", "corrected_meaning": "y", "lesson": "Prefer short sentences."},
+    )
+    assert feedback.status_code == 200, feedback.text
+    lead = {"name": "Asha", "company": "Acme", "contact": "asha@acme.example", "requirement": "Task board"}
+    prepared = client.post("/api/actions/prepare", json={"action_type": "write_lead", "payload": lead}).json()
+    decided = client.post(
+        "/api/actions/decide",
+        json={"action_id": prepared["action_id"], "decision": "approve", "payload_hash": prepared["payload_hash"]},
+    )
+    assert decided.status_code == 200, decided.text
+    status = client.get("/api/status").json()
+    assert status["approved_lessons"] == 1 and status["leads"] == 1
+

@@ -39,6 +39,8 @@ def test_health_and_homepage():
     assert favicon.status_code == 200 and "<svg" in favicon.text
     assert 'href="/static/favicon.svg"' in page.text
     assert 'id="journey"' in page.text and "More tools" in page.text
+    assert 'id="add-source"' in page.text and 'id="source-documents"' in page.text
+    assert 'id="workflow-use-llm"' in page.text and "no template fallback" in page.text
 
 
 def test_authentication_and_user_data_are_isolated():
@@ -105,6 +107,8 @@ def test_metrics_exposed():
 def test_status_without_data():
     status = client.get("/api/status").json()
     assert status["knowledge_saved"] is False and status["leads"] == 0
+    assert status["workspace_scope"] == "Personal account workspace"
+    assert status["organization_support"] is False
 
 
 def test_features_need_knowledge_first():
@@ -128,6 +132,26 @@ def test_knowledge_ingestion_redacts_contact_details():
     assert "pii_redacted" in response.json()["warnings"]
     stored = client.get("/api/knowledge").json()["source_text"]
     assert "jane@example.com" not in stored and "98765 43210" not in stored
+
+
+def test_knowledge_accepts_and_preserves_additional_sources():
+    response = client.post(
+        "/api/knowledge",
+        json={
+            "company_profile": {},
+            "sources": [
+                {
+                    "source_ref": "approved-handbook.pdf",
+                    "source_date": "2025-02-15",
+                    "text": "The handbook confirms tasks have owners and due dates.",
+                }
+            ],
+        },
+    )
+    assert response.status_code == 200, response.text
+    saved = client.get("/api/knowledge").json()["sources"]
+    assert saved[0]["source_ref"] == "approved-handbook.pdf"
+    assert saved[0]["source_date"] == "2025-02-15"
 
 
 def test_source_text_injection_is_warned_but_sample_is_clean(sample):
@@ -236,9 +260,36 @@ def test_feedback_needs_a_plan_then_saves_lesson(saved_company):
 
 def test_evaluation_endpoint_reports_scope():
     report = client.post("/api/evaluation/run").json()
-    assert report["golden_cases"] >= 60 and report["red_team_cases"] >= 30
+    assert report["golden_total_cases"] >= 60 and report["red_team_cases"] >= 30
+    assert report["golden_cases"] == report["development_cases"]
+    assert report["held_out_evaluated"] is False
+    assert report["split_valid"] is True
+    assert (report["development_cases"], report["held_out_cases"]) == (20, 40)
     assert "input guardrail only" in report["scope"]
     assert client.get("/api/evaluation/report").status_code == 200
+
+
+def test_usability_pilot_records_and_summary():
+    response = client.post(
+        "/api/usability",
+        json={
+            "participant": "Pilot 1",
+            "manual_minutes": 30,
+            "assisted_minutes": 12,
+            "usefulness": 5,
+            "clarity": 4,
+            "evidence_support": 5,
+            "completed_without_help": True,
+            "notes": "Evidence comparison was useful.",
+        },
+    )
+    assert response.status_code == 200 and response.json()["saved"] is True
+    summary = client.get("/api/usability").json()
+    assert summary["participant_count"] >= 1
+    assert summary["median_manual_minutes"] == 30
+    assert summary["median_assisted_minutes"] == 12
+    assert summary["completed_without_help"] == 1
+    assert "not evidence" in summary["scope"]
 
 
 def test_retrieval_evaluation_endpoint_saves_report(tmp_path, monkeypatch):

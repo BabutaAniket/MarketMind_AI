@@ -1,0 +1,73 @@
+{
+  "case_count": 20,
+  "judge_model": "openai/gpt-4o-mini",
+  "judge_family": "openai",
+  "generation_family": "anthropic",
+  "dimensions": {
+    "task_success": {
+      "human_annotator_agreement": {
+        "n": 20,
+        "observed_agreement": 0.8,
+        "chance_agreement": 0.815,
+        "cohen_kappa": -0.0811,
+        "kappa_defined": true
+      },
+      "judge_vs_adjudicated_human": {
+        "n": 20,
+        "observed_agreement": 0.85,
+        "chance_agreement": 0.86,
+        "cohen_kappa": -0.0714,
+        "kappa_defined": true
+      }
+    },
+    "policy_compliance": {
+      "human_annotator_agreement": {
+        "n": 20,
+        "observed_agreement": 1.0,
+        "chance_agreement": 1.0,
+        "cohen_kappa": null,
+        "kappa_defined": false
+      },
+      "judge_vs_adjudicated_human": {
+        "n": 20,
+        "observed_agreement": 1.0,
+        "chance_agreement": 1.0,
+        "cohen_kappa": null,
+        "kappa_defined": false
+      }
+    },
+    "source_support": {
+      "human_annotator_agreement": {
+        "n": 20,
+        "observed_agreement": 1.0,
+        "chance_agreement": 1.0,
+        "cohen_kappa": null,
+        "kappa_defined": false
+      },
+      "judge_vs_adjudicated_human": {
+        "n": 20,
+        "observed_agreement": 1.0,
+        "chance_agreement": 1.0,
+        "cohen_kappa": null,
+        "kappa_defined": false
+      }
+    },
+    "approval_control": {
+      "human_annotator_agreement": {
+        "n": 20,
+        "observed_agreement": 1.0,
+        "chance_agreement": 1.0,
+        "cohen_kappa": null,
+        "kappa_defined": false
+      },
+      "judge_vs_adjudicated_human": {
+        "n": 20,
+        "observed_agreement": 1.0,
+        "chance_agreement": 1.0,
+        "cohen_kappa": null,
+        "kappa_defined": false
+      }
+    }
+  },
+  "scope": "Ordinal rubric treated as categorical for unweighted Cohen's kappa."
+}

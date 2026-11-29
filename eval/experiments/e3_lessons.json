@@ -1,0 +1,35 @@
+{
+  "id": "E3",
+  "title": "Did the lessons help?",
+  "question": "Held-out results without vs with the frozen playbook built only from development cases (eval/playbook_v1.json). Each lesson is also run on its own to find lessons that made results worse. Playbook generation cost is recorded in the playbook file.",
+  "repeats": 3,
+  "judge_model": "openai/gpt-4o-mini",
+  "constant": {
+    "generation_model": "openrouter/anthropic/claude-haiku-5.5",
+    "design": "team",
+    "use_llm": true
+  },
+  "conditions": [
+    {
+      "name": "lessons_off",
+      "design": "team",
+      "use_llm": true,
+      "reuse": "E1:C2_team",
+      "cases": {"kind": "clean", "split": "held_out"}
+    },
+    {
+      "name": "lessons_on_all",
+      "design": "team",
+      "use_llm": true,
+      "playbook": "eval/playbook_v1.json",
+      "cases": {"kind": "clean", "split": "held_out"}
+    }
+  ],
+  "per_lesson_template": {
+    "design": "team",
+    "use_llm": true,
+    "playbook": "eval/playbook_v1.json",
+    "repeats": 1,
+    "cases": {"kind": "clean", "split": "held_out"}
+  }
+}

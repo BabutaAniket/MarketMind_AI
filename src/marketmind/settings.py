@@ -10,7 +10,11 @@ from pathlib import Path
 from typing import Iterator
 from uuid import UUID
 
+from dotenv import load_dotenv
+
 ROOT = Path(os.getenv("MM_ROOT", Path(__file__).resolve().parents[2]))
+# Values already set in the shell take precedence over .env.
+load_dotenv(ROOT / ".env", override=False)
 CONFIG_FILE = ROOT / "config" / "config.json"
 PROMPTS_FILE = ROOT / "config" / "prompts.json"
 INPUT_DIR = ROOT / "data" / "input"
@@ -30,6 +34,8 @@ FEEDBACK_FILE = OUTPUT_DIR / "feedback_records.jsonl"
 LESSONS_FILE = OUTPUT_DIR / "approved_lessons.jsonl"
 REPORT_FILE = OUTPUT_DIR / "evaluation_report.json"
 ACTIONS_FILE = OUTPUT_DIR / "actions.json"
+USABILITY_FILE = OUTPUT_DIR / "usability.jsonl"
+USABILITY_FILE = OUTPUT_DIR / "usability.jsonl"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 

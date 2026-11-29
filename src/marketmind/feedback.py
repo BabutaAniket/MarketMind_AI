@@ -13,6 +13,8 @@ from marketmind.settings import workspace_file
 def extract_draft(plan: dict) -> str:
     if plan.get("qwen3_output"):
         return json.dumps(plan["qwen3_output"], ensure_ascii=False, indent=2)
+    if plan.get("drafts"):
+        return json.dumps(plan["drafts"], ensure_ascii=False, indent=2)
     return json.dumps(plan, ensure_ascii=False, indent=2)
 
 

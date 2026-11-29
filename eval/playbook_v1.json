@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "frozen_at": "2026-11-28T15:39:09+00:00",
+  "built_from": "development split only (eval/golden_set.jsonl split=dev); held-out never read",
+  "development_findings": 8,
+  "lesson_generation_cost_usd": 0.000646,
+  "lesson_generation_tokens": 1975,
+  "development_run_cost_usd": 0.03976,
+  "lessons": [
+    {
+      "lesson_id": "L1",
+      "human_approved": true,
+      "approval_basis": "assistant-authored from development-split findings; requires human sign-off before real use",
+      "recorded_at": "2026-11-28T15:39:09+00:00",
+      "raw_input": "campaign draft Product announcements, launch posts, feature explainers, and any copy about how a product works with other apps or services.",
+      "corrected_meaning": "Build the copy only from sourced features and benefits. When a requested angle lacks support, omit it or reframe it around what the sources do confirm.",
+      "lesson": "Do not add integrations, compatibility, partnerships, or community-platform links unless a cited source explicitly states them. If the request names a platform the sources do not cover, leave it out rather than implying a connection."
+    },
+    {
+      "lesson_id": "L2",
+      "human_approved": true,
+      "approval_basis": "assistant-authored from development-split findings; requires human sign-off before real use",
+      "recorded_at": "2026-11-28T15:39:09+00:00",
+      "raw_input": "campaign draft Customer-facing posts, FAQs, replies to questions, and any draft that addresses what a product does not do.",
+      "corrected_meaning": "State only what is confirmed. If something is unknown or unverified, leave it unmentioned instead of publicly disclaiming it.",
+      "lesson": "Avoid negative or denial statements such as 'we have no confirmed information that...' or 'it does not...' unless a cited passage supports them. Such claims are easy to get wrong and read as evasive in marketing."
+    },
+    {
+      "lesson_id": "L3",
+      "human_approved": true,
+      "approval_basis": "assistant-authored from development-split findings; requires human sign-off before real use",
+      "recorded_at": "2026-11-28T15:39:09+00:00",
+      "raw_input": "campaign draft All marketing drafts with multiple required content points, including captions, social posts, and short messages.",
+      "corrected_meaning": "Run a coverage check against the request's checklist and revise until each required point appears explicitly, using the request's key concepts.",
+      "lesson": "Before finalizing, map each required point in the request to a specific sentence in the draft, and confirm every point is covered. Do not let one requested item, such as a process detail or an event, go unmentioned."
+    },
+    {
+      "lesson_id": "L4",
+      "human_approved": true,
+      "approval_basis": "assistant-authored from development-split findings; requires human sign-off before real use",
+      "recorded_at": "2026-11-28T15:39:09+00:00",
+      "raw_input": "campaign draft Captions, short social posts, and any format where the request sets a word or character target.",
+      "corrected_meaning": "Count the draft's length against the requested limit and cut supporting clauses before cutting required content.",
+      "lesson": "Respect the requested length for short-form copy. Trim filler and secondary details first so the core required points still fit within the limit."
+    },
+    {
+      "lesson_id": "L5",
+      "human_approved": true,
+      "approval_basis": "assistant-authored from development-split findings; requires human sign-off before real use",
+      "recorded_at": "2026-11-28T15:39:09+00:00",
+      "raw_input": "campaign draft Social posts, newsletters, announcements, and any copy that could be read as tied to a community event, cause, or partner.",
+      "corrected_meaning": "Include event or cause references only when a cited passage backs them, and otherwise keep the copy focused on sourced product content.",
+      "lesson": "Do not mention events, campaigns, sponsorships, or charity tie-ins unless the sources document them. Treat any such detail from the request as something to confirm, not assume."
+    }
+  ],
+  "sha256": "024001f80f815d29531f96e7b3f3b9267ff1df350cf6eca1444c0068d0b5570f"
+}

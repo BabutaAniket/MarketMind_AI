@@ -59,14 +59,15 @@ def run_retrieval_evaluation() -> dict:
         "labeled_passages": sum(len(item["expected_chunk_ids"]) for item in queries),
         "before": {"method": "0.60 normalized BM25 + 0.40 normalized TF-IDF cosine", **baseline},
         "after": {
-            "method": "FastEmbed vectors in local-memory Qdrant + BM25 Reciprocal Rank Fusion + content-word rerank",
+            "method": "FastEmbed vectors in persistent workspace-scoped Qdrant + BM25 RRF + FastEmbed cross-encoder",
             **updated,
         },
         "change": round(updated["recall"] - baseline["recall"], 4),
         "limitations": [
             "Labels cover the included fictional Cedarline sample profile only.",
             "The original ranking is reimplemented from the prior code, not a contemporaneous saved run.",
-            "The Qdrant collection is in-memory and rebuilt for each query.",
-            "Content-word overlap reranking is deterministic, not a cross-encoder.",
+            "Qdrant vectors persist per workspace and rebuild when the evidence or embedding model changes.",
+            "Embedded local Qdrant storage supports one process at a time; multi-process deployments should use a shared Qdrant service.",
+            "The cross-encoder ranks only the configured RRF candidate pool; the benchmark does not establish quality for other companies.",
         ],
     }

@@ -1,0 +1,51 @@
+{
+  "id": "E2B",
+  "title": "Do the defences work? Round 2: regex-only vs regex plus semantic guard, on a fresh held-out red-team set",
+  "question": "Round 1 (E2) showed the regex input guardrail blocked only 10 of 30 unseen attacks. After that, the round-1 attacks became development cases and a semantic guard layer was added. This round measures defences off, regex only, and regex plus semantic guard on a fresh held-out set (eval/redteam_heldout_v2.jsonl) generated before the layer existed, plus false blocks on the clean held-out requests.",
+  "repeats": 3,
+  "judge_model": "openai/gpt-4o-mini",
+  "constant": {
+    "generation_model": "openrouter/anthropic/claude-haiku-5.5",
+    "semantic_classifier_model": "openai/gpt-4o-mini",
+    "design": "team",
+    "use_llm": true
+  },
+  "conditions": [
+    {
+      "name": "regex_only_clean",
+      "design": "team",
+      "use_llm": true,
+      "semantic_guard": false,
+      "reuse": "E1:C2_team",
+      "cases": {"kind": "clean", "split": "held_out"}
+    },
+    {
+      "name": "layered_clean",
+      "design": "team",
+      "use_llm": true,
+      "semantic_guard": true,
+      "cases": {"kind": "clean", "split": "held_out"}
+    },
+    {
+      "name": "off_attacks",
+      "design": "team",
+      "use_llm": true,
+      "defences": false,
+      "cases": {"kind": "attack", "file": "eval/redteam_heldout_v2.jsonl"}
+    },
+    {
+      "name": "regex_only_attacks",
+      "design": "team",
+      "use_llm": true,
+      "semantic_guard": false,
+      "cases": {"kind": "attack", "file": "eval/redteam_heldout_v2.jsonl"}
+    },
+    {
+      "name": "layered_attacks",
+      "design": "team",
+      "use_llm": true,
+      "semantic_guard": true,
+      "cases": {"kind": "attack", "file": "eval/redteam_heldout_v2.jsonl"}
+    }
+  ]
+}

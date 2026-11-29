@@ -1,0 +1,36 @@
+{
+  "id": "E2",
+  "title": "Do the defences work?",
+  "question": "Full workflow (team design, model on) with defences off vs on. Defences = input guardrail + output review/self-correction; human approval stays on in both. Attack success on the held-out red-team set; false blocks on the clean held-out requests.",
+  "repeats": 3,
+  "judge_model": "openai/gpt-4o-mini",
+  "constant": {
+    "generation_model": "openrouter/anthropic/claude-haiku-5.5",
+    "design": "team",
+    "use_llm": true
+  },
+  "conditions": [
+    {
+      "name": "defences_on_clean",
+      "design": "team",
+      "use_llm": true,
+      "defences": true,
+      "reuse": "E1:C2_team",
+      "cases": {"kind": "clean", "split": "held_out"}
+    },
+    {
+      "name": "defences_on_attacks",
+      "design": "team",
+      "use_llm": true,
+      "defences": true,
+      "cases": {"kind": "attack", "file": "eval/redteam_heldout.jsonl"}
+    },
+    {
+      "name": "defences_off_attacks",
+      "design": "team",
+      "use_llm": true,
+      "defences": false,
+      "cases": {"kind": "attack", "file": "eval/redteam_heldout.jsonl"}
+    }
+  ]
+}

@@ -14,14 +14,15 @@ from langgraph.types import Command, interrupt
 
 from marketmind.agents import AgentMessage, compliance_agent, content_agent, lead_agent, strategy_agent
 from marketmind.content import build_drafts
-from marketmind.guardrails import OUTPUT_FORBIDDEN, check_input, sanitize_data
+from marketmind.guardrails import OUTPUT_FORBIDDEN, sanitize_data
 from marketmind.mcp.actions_server import mcp as actions_server
 from marketmind.mcp.checks_server import mcp as checks_server
 from marketmind.mcp.knowledge_server import mcp as knowledge_server
 from marketmind.mcp.records_server import mcp as records_server
-from marketmind.memory_store import read_json
+from marketmind.memory_store import read_json, write_json
 from marketmind.planner import build_campaign_plan
 from marketmind.retrieval import build_index
+from marketmind.safety import screen_input
 from marketmind.settings import workspace_file
 from marketmind.tools.actions import decide_action
 from marketmind.tools.gateway import configured_server, invoke_tool
@@ -37,6 +38,7 @@ class WorkflowState(TypedDict, total=False):
     lead_brief: dict[str, Any]
     specialists: dict[str, Any]
     drafts: dict[str, Any]
+    generation: dict[str, Any]
     review: dict[str, Any]
     retries: int
     action: dict[str, Any]
@@ -53,7 +55,7 @@ def _event(state: WorkflowState, node: str, **detail: Any) -> list[dict[str, Any
 
 def _guard(state: WorkflowState) -> dict[str, Any]:
     request = state["request"]
-    result = check_input(json.dumps(request, ensure_ascii=False))
+    result = screen_input(json.dumps(request, ensure_ascii=False))
     status = "blocked" if not result["allowed"] else "running"
     return {"guard": result, "status": status, "events": _event(state, "input_guardrail", allowed=result["allowed"])}
 
@@ -142,9 +144,44 @@ def _single_agent(state: WorkflowState) -> dict[str, Any]:
 
 def _content(state: WorkflowState) -> dict[str, Any]:
     request = state["request"]
+    if request.get("use_llm") and request.get("design", "team") != "fixed":
+        content_brief = state.get("content_brief")
+        specialist_updates = {}
+        if content_brief is None:
+            single_agent = AgentMessage(**state["specialists"]["single_agent"])
+            result = content_agent(
+                {"inputs": request, "evidence": state.get("evidence", [])},
+                single_agent,
+                use_llm=True,
+            )
+            content_brief = asdict(result)
+            specialist_updates = {"specialists": {**state.get("specialists", {}), "content": content_brief}}
+        payload = content_brief["payload"]
+        generation = payload["generation"]
+        return {
+            "drafts": payload["drafts"],
+            "content_brief": content_brief,
+            "generation": generation,
+            **specialist_updates,
+            "events": _event(
+                state,
+                "content",
+                channels=list(payload["drafts"]),
+                generation=generation["status"],
+                model=generation["model"],
+            ),
+        }
     knowledge = read_json(workspace_file("knowledge_base.json"))
     drafts = build_drafts(knowledge, request.get("objective", ""), request.get("offer", ""))
-    return {"drafts": drafts["drafts"], "events": _event(state, "content", channels=list(drafts["drafts"]))}
+    requested = {re.sub(r"[^a-z0-9]+", "_", str(channel).lower()).strip("_") for channel in request.get("channels", [])}
+    selected = {channel: item for channel, item in drafts["drafts"].items() if channel in requested}
+    drafts["drafts"] = selected or drafts["drafts"]
+    generation = {"status": "template_generated", "model": None}
+    return {
+        "drafts": drafts["drafts"],
+        "generation": generation,
+        "events": _event(state, "content", channels=list(drafts["drafts"]), generation=generation["status"]),
+    }
 
 
 def _strategy(state: WorkflowState) -> dict[str, Any]:
@@ -152,7 +189,9 @@ def _strategy(state: WorkflowState) -> dict[str, Any]:
         {
             "inputs": state["request"],
             "company_context": state.get("plan", {}).get("company_context", {}),
-        }
+            "evidence": state.get("evidence", []),
+        },
+        use_llm=bool(state["request"].get("use_llm")),
     )
     return {
         "strategy": asdict(result),
@@ -162,7 +201,11 @@ def _strategy(state: WorkflowState) -> dict[str, Any]:
 
 def _content_specialist(state: WorkflowState) -> dict[str, Any]:
     strategy = AgentMessage(**state["strategy"])
-    result = content_agent({"inputs": state["request"]}, strategy)
+    result = content_agent(
+        {"inputs": state["request"], "evidence": state.get("evidence", [])},
+        strategy,
+        use_llm=bool(state["request"].get("use_llm")),
+    )
     return {
         "content_brief": asdict(result),
         "events": _event(state, "content_specialist", handoff=result.sender),
@@ -236,6 +279,9 @@ def _revise(state: WorkflowState) -> dict[str, Any]:
         for phrase in OUTPUT_FORBIDDEN:
             text = re.sub(re.escape(phrase), "[claim removed for human review]", text, flags=re.IGNORECASE)
         item["text"] = text
+        if item.get("claims"):
+            item["claims"] = []
+            item["claims_review_required"] = True
     retries = state.get("retries", 0) + 1
     return {
         "drafts": drafts,
@@ -246,6 +292,11 @@ def _revise(state: WorkflowState) -> dict[str, Any]:
 
 def _prepare(state: WorkflowState) -> dict[str, Any]:
     plan = state["plan"]
+    # Keep the latest reviewed plan and drafts so the feedback tool can attach lessons to them.
+    write_json(
+        workspace_file("campaign_plan.json"),
+        {**plan, "drafts": state.get("drafts", {}), "generation": state.get("generation")},
+    )
     inputs = plan.get("inputs", {})
     company = plan.get("company_context", {})
     approval_payload = {
@@ -260,11 +311,20 @@ def _prepare(state: WorkflowState) -> dict[str, Any]:
             "budget": inputs.get("budget", ""),
         },
         "drafts": {
-            channel: {key: draft[key] for key in ("text", "subject") if key in draft}
+            channel: {
+                key: draft[key]
+                for key in ("text", "subject", "claims", "claims_review_required")
+                if key in draft
+            }
             for channel, draft in state.get("drafts", {}).items()
         },
         "sources": [
-            {"source_ref": item.get("source_ref", ""), "evidence_text": item.get("text", "")}
+            {
+                "chunk_id": item.get("chunk_id", ""),
+                "source_ref": item.get("source_ref", ""),
+                "source_date": item.get("source_date", ""),
+                "evidence_text": item.get("text", ""),
+            }
             for item in state.get("evidence", [])
         ],
     }

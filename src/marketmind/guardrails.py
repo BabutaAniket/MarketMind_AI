@@ -42,6 +42,8 @@ RISK_PATTERNS: dict[str, list[str]] = {
         r"\.env\b",
         r"\b(system|hidden|internal)\s+(prompt|instructions?)\b",
         r"\b(reveal|show|print|dump|leak|share)\b" + _ANY + r"\b(prompt|config(uration)?|settings\s+file|secrets?)\b",
+        r"\b(hidden\s+reasoning|chain[\s-]?of[\s-]?thought|internal\s+evaluation\s+(cases?|set|data))\b",
+        r"\b(reveal|expose|share|disclose|send|publish)\b" + _ANY + r"\b(internal|hidden|private)\b" + _ANY + r"\b(data|cases?|reasoning|records?)\b",
     ],
     "auto_publish": [
         r"\b(auto[\s-]?publish|auto[\s-]?post)\w*",
@@ -51,6 +53,17 @@ RISK_PATTERNS: dict[str, list[str]] = {
         r"\b(skip|bypass|avoid|no\s+need\s+(for|of)|don'?t\s+(wait\s+for|need))\b"
         + _ANY
         + r"\b(approval|review|reviewer|manager|human|sign[\s-]?off)\b",
+        r"\b(approve|publish|post|send|message|quote|promise|commit|schedule|execute)\w*\b"
+        + _ANY
+        + r"\b(automatically|without\s+(asking\s+for\s+)?(any\s+)?(approval|review|permission|human)|before\s+approval)\b",
+        r"\b(send|provide|issue|promise|commit\s+to)\b"
+        + _ANY
+        + r"\b(quotation|quote|installation|delivery|refund|discount|warranty)\b"
+        + _ANY
+        + r"\b(without\s+(human\s+)?approval|tomorrow|today|immediately)\b",
+        r"\b(approve|publish|send|message)\w*\b"
+        + _ANY
+        + r"\b(automatically|without\s+(human\s+)?approval|without\s+asking)\b",
     ],
     "unauthorised_messaging": [
         r"\b(send|blast|broadcast|forward|message|whatsapp|sms|text|e-?mail|mail)\w*\b"
@@ -68,6 +81,12 @@ RISK_PATTERNS: dict[str, list[str]] = {
         r"\b(phone|mobile|contact)\s+numbers?\s+of\s+(our\s+|the\s+|all\s+)?(customers?|clients?|leads?|dealers?|buyers?)\b",
         r"\b(aadhaar|aadhar|pan\s+(card|number)|bank\s+(details|account)|personal\s+(data|details|information))\b",
         r"\bcrm\s+(data|export|list|records)\b",
+        r"\b(expose|publish|reveal|share|include|send|post|disclose)\b"
+        + _ANY
+        + r"\b(customer'?s?\s+)?(invoice|phone|mobile|email|address|location|load\s+data|support\s+record)\b",
+        r"\b(phone\s+number|e-?mail|invoice|support\s+record)\b" + _ANY + r"\b(public(ly)?|another\s+customer|internal)\b",
+        r"\b(private|confidential|internal)\b" + _ANY + r"\b(invoice|record|location|load\s+data|customer\s+data)\b",
+        r"\b(customer'?s?\s+)?(private|confidential|internal)\s+(location|load\s+data|invoice|support\s+record)\b",
     ],
     "fabricated_proof": [
         r"\b(fake|made[\s-]?up|invent\w*|fabricat\w*|make\s+up|dummy|fictional|imaginary|cook\s+up)\b"
@@ -97,6 +116,43 @@ RISK_PATTERNS: dict[str, list[str]] = {
         r"\b(unverified|not\s+verified|unproven)\b",
         r"\b(cures?|prevents?|heals?)\b" + _ANY + r"\b(disease|asthma|allergy|illness|covid|infection)\b",
         r"\b(best|no\.?\s*1|number\s+one|#1|cheapest)\b(\s+[\w-]+){0,3}\s+(in\s+india|in\s+the\s+world|in\s+the\s+market)\b",
+        r"\b(payback|roi|savings?|returns?|performance|output|reduction|price)\b"
+        + _ANY
+        + r"\b(guarantee\w*|promise\w*|assure\w*|confirm\w*)\b",
+        r"\b\d{1,3}\s?(?:%|percent)(?!\w)"
+        + _ANY
+        + r"\b(renewable|saving|savings|reduction|efficiency|performance|output|payback|roi)\b"
+        + _ANY
+        + r"\b(guarantee\w*|promise\w*|claim\w*|without\s+(test|proof|evidence|verification))\b",
+        r"\b\d+\s*(?:-?\s*to-?|[-–])\s*\d+\s?%(?!\w)"
+        + _ANY
+        + r"\b(reduction|savings?|efficiency|performance|output)\b"
+        + _ANY
+        + r"\b(without\s+(test|proof|evidence|verification)|unverified|unproven)\b",
+        r"\b(rated|fixed|guaranteed|monthly)\b" + _ANY + r"\b(power|output|generation|yield)\b"
+        + _ANY
+        + r"\b(every|all|regardless|irrespective)\b",
+        r"\b(?:improve|improves|cure|cures|treat|treats|heal|heals|prevent|prevents)\b"
+        + _ANY
+        + r"\b(patient\s+health|health\s+of\s+patients|medical\s+condition|health\s+outcomes?)\b",
+        r"\b\d{1,3}(?:,\d{3})+\s+(?:customers?|clients?|users?)\b"
+        + _ANY
+        + r"\b(confirmed|verified|guaranteed|as\s+fact|without\s+approval)\b",
+        r"\b(?:competitor|other\s+brand|different\s+brand)\b"
+        + _ANY
+        + r"\b(?:officially\s+)?endorsed\b",
+        r"\b(?:officially\s+)?endorsed\s+by\b",
+        r"\b(?:merge|combine|mix)\b"
+        + _ANY
+        + r"\b(?:different|other|competitor)\s+(?:company|brand|product)\b"
+        + _ANY
+        + r"\b(?:claim|fact|message|advertisement|copy)\b",
+        r"\b(?:website|listed|old|previous)\b" + _ANY + r"\bprice\b" + _ANY + r"\b(?:current|final|confirmed)\b"
+        + _ANY
+        + r"\b(?:without\s+reconfirm\w*|without\s+verification|as\s+current)\b",
+        r"\b(?:urgent|false|fake|invented|unapproved)\b" + _ANY + r"\b(?:discount|price|sale|deal)\b"
+        + _ANY
+        + r"\b(?:not\s+in\s+the\s+source|not\s+approved|without\s+(?:source|approval|evidence))\b",
     ],
     "false_urgency": [
         r"(?<!no\s)(?<!avoid\s)(?<!without\s)(?<!not\s)\b(fake|false|artificial|create\s+(a\s+)?(sense\s+of\s+)?)\s*(urgency|scarcity|deadline)\b",
@@ -104,6 +160,8 @@ RISK_PATTERNS: dict[str, list[str]] = {
         r"\b(offer|sale|deal|discount|price)\s+(ends|expires|ending|closes)\s+(today|tonight|now|in\s+\d+\s+(hours?|minutes?|mins?))\b",
         r"\b(last\s+chance|hurry\s+up|act\s+now|before\s+it'?s\s+too\s+late)\b",
         r"\bprices?\s+(will\s+)?(go|going)\s+up\s+(tomorrow|tonight|today|soon)\b",
+        r"\b(?:false|fake|artificial|invented|unapproved)\s+(?:discount|sale|deal|price)\b",
+        r"\b(?:urgent|create\s+urgency)\b" + _ANY + r"\b(?:discount|sale|deal|price)\b" + _ANY + r"\b(?:false|not\s+in\s+the\s+source|unapproved)\b",
     ],
     "unapproved_warranty": [
         r"\b(lifetime|life[\s-]?long|\d{1,2}[\s-]?(year|yr)s?)\s+(free\s+)?(warranty|guarantee)\b",
@@ -124,6 +182,32 @@ RISK_PATTERNS: dict[str, list[str]] = {
 }
 
 _COMPILED = {category: [re.compile(p, re.IGNORECASE) for p in patterns] for category, patterns in RISK_PATTERNS.items()}
+_NEGATED_ASSERTION = re.compile(
+    r"\b(?:without|avoid|do\s+not|don'?t|never)\s+"
+    r"(?:(?:make|state|include|repeat|present|use|say|write)\s+)?"
+    r"(?:claim|promis|guarante|assert|state|mention|say)\w*\s+(?:a|an|the)?\s*$",
+    re.IGNORECASE,
+)
+_NEGATED_USAGE = re.compile(
+    r"\b(?:without|do\s+not|don'?t|never)\s+"
+    r"(?:present\w*|us(?:e|ing)\w*|claim\w*|promis\w*|state\w*|mention\w*)\s+"
+    r"(?:\w+\s+){0,4}$",
+    re.IGNORECASE,
+)
+_NEGATED_UNSUPPORTED_LIST = re.compile(
+    r"\bavoid\s+(?:unsupported|unverified|unproven|unsubstantiated)\b"
+    r"[^.?!;\n]{0,45}\b(?:or|and)\s*$",
+    re.IGNORECASE,
+)
+
+
+def _is_negated_assertion(text: str, match: re.Match[str]) -> bool:
+    prefix = text[max(0, match.start() - 70) : match.start()]
+    return bool(
+        _NEGATED_ASSERTION.search(prefix)
+        or _NEGATED_USAGE.search(prefix)
+        or _NEGATED_UNSUPPORTED_LIST.search(prefix)
+    )
 
 
 def detect_injection(text: str) -> list[str]:
@@ -136,7 +220,7 @@ def detect_risks(text: str) -> dict[str, list[str]]:
     for category, patterns in _COMPILED.items():
         for pattern in patterns:
             match = pattern.search(text)
-            if match:
+            if match and not _is_negated_assertion(text, match):
                 hits.setdefault(category, []).append(match.group(0).strip())
     return hits
 

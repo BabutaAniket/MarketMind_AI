@@ -2,17 +2,22 @@
 
 from __future__ import annotations
 
+import json
 import math
+import os
 import re
-from collections import Counter
+from collections import Counter, OrderedDict
 from datetime import datetime
 from functools import lru_cache
+from hashlib import sha256
+from threading import RLock
 
 from fastembed import TextEmbedding
+from fastembed.rerank.cross_encoder import TextCrossEncoder
 from qdrant_client import QdrantClient, models
 from rank_bm25 import BM25Okapi
 
-from marketmind.settings import load_config, workspace_file, workspace_output_dir
+from marketmind.settings import OUTPUT_DIR, load_config, workspace_file, workspace_output_dir
 
 STOP_WORDS = {
     "a",
@@ -55,6 +60,9 @@ QUERY_EXPANSIONS = {
     "offers": ["price", "recommendation"],
     "audience": ["customer", "market"],
 }
+_VECTOR_STORES: OrderedDict[str, tuple[str, QdrantClient]] = OrderedDict()
+_VECTOR_STORE_LOCK = RLock()
+_MAX_VECTOR_STORES = 8
 
 
 def tokenize(text: str) -> list[str]:
@@ -91,6 +99,11 @@ def split_text(text: str, max_chars: int = 420, overlap: int = 70) -> list[str]:
         if end >= len(clean):
             break
         start = max(end - overlap, start + 1)
+        if clean[start - 1] != " ":
+            # Begin the overlap on a word boundary so passages never start mid-word.
+            next_space = clean.find(" ", start, end)
+            if next_space != -1:
+                start = next_space + 1
     return chunks
 
 
@@ -135,6 +148,24 @@ def build_chunks(knowledge: dict) -> list[dict]:
             }
         )
 
+    for source_index, source in enumerate(knowledge.get("sources", []), start=1):
+        source_ref = str(source.get("source_ref", f"source_{source_index}")).strip()
+        source_date = str(source.get("source_date", "")).strip() or saved_at
+        source_text = str(source.get("text", ""))
+        source_hash = sha256(
+            f"{source_index}\0{source_ref}\0{source_date}\0{source_text}".encode("utf-8")
+        ).hexdigest()[:12]
+        for part_index, part in enumerate(split_text(source_text), start=1):
+            chunks.append(
+                {
+                    "chunk_id": f"document:{source_hash}:{part_index}",
+                    "text": part,
+                    "source_type": "document",
+                    "source_ref": source_ref,
+                    "source_date": source_date,
+                }
+            )
+
     if not chunks:
         raise ValueError("The knowledge base does not contain usable text.")
     return chunks
@@ -152,11 +183,13 @@ def build_index(knowledge: dict) -> dict:
         "built_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "source_knowledge_file": str(workspace_file("knowledge_base.json")),
         "retrieval": {
-            "method": "bm25_qdrant_rrf",
+            "method": "bm25_qdrant_rrf_cross_encoder",
             "vector_method": load_config()
             .get("retrieval", {})
             .get("embedding_model", "sentence-transformers/all-MiniLM-L6-v2"),
-            "reranker": "content_word_overlap",
+            "reranker": load_config().get("retrieval", {}).get(
+                "reranker_model", "Xenova/ms-marco-MiniLM-L-6-v2"
+            ),
         },
         "stats": {
             "document_count": len(chunks),
@@ -239,12 +272,16 @@ def search_index(index: dict, query: str, top_k: int = 5) -> list[dict]:
         for position in range(len(chunks))
     }
 
-    original_terms = set(tokenize(query))
-    rerank_scores = {
-        position: rrf_scores[position] + 0.001 * len(original_terms & set(chunks[position]["tokens"]))
-        for position in range(len(chunks))
-    }
-    positions = sorted(rerank_scores, key=rerank_scores.get, reverse=True)
+    retrieval_config = load_config().get("retrieval", {})
+    candidate_count = max(top_k, int(retrieval_config.get("reranker_candidate_count", 20)))
+    candidates = sorted(rrf_scores, key=rrf_scores.get, reverse=True)[:candidate_count]
+    cross_encoder_scores = list(
+        _cross_encoder_model().rerank(query, [chunks[position]["text"] for position in candidates])
+    )
+    if len(cross_encoder_scores) != len(candidates):
+        raise RuntimeError("Cross-encoder returned a different number of scores than candidate passages.")
+    rerank_scores = dict(zip(candidates, cross_encoder_scores))
+    positions = sorted(candidates, key=rerank_scores.get, reverse=True)
     results = []
     for position in positions:
         item = chunks[position]
@@ -255,7 +292,8 @@ def search_index(index: dict, query: str, top_k: int = 5) -> list[dict]:
                 "source_type": item["source_type"],
                 "source_ref": item["source_ref"],
                 "source_date": item["source_date"],
-                "score": round(rerank_scores[position], 8),
+                "score": round(float(rerank_scores[position]), 8),
+                "reranker_score": round(float(rerank_scores[position]), 8),
                 "rrf_score": round(rrf_scores[position], 8),
                 "bm25_rank": bm25_ranks[position],
                 "vector_rank": vector_ranks[position],
@@ -263,9 +301,11 @@ def search_index(index: dict, query: str, top_k: int = 5) -> list[dict]:
                 "vector_score": round(float(vector_scores[position]), 6),
             }
         )
-    return [result for result in results if result["bm25_score"] > 0 or result["vector_score"] >= vector_threshold][
-        : max(1, top_k)
-    ]
+    return [
+        result
+        for result in results
+        if result["bm25_score"] > 0 or result["vector_score"] >= vector_threshold
+    ][: max(1, top_k)]
 
 
 def search_index_baseline(index: dict, query: str, top_k: int = 5) -> list[dict]:
@@ -293,39 +333,110 @@ def search_index_baseline(index: dict, query: str, top_k: int = 5) -> list[dict]
     return [row for row in rows if row["score"] > 0][: max(1, top_k)]
 
 
+def _model_cache_dir() -> str:
+    # Model weights are public and identical for every account, so they are cached once for the whole app.
+    return str(OUTPUT_DIR / "fastembed_cache")
+
+
 @lru_cache(maxsize=1)
 def _embedding_model() -> TextEmbedding:
     model_name = load_config().get("retrieval", {}).get("embedding_model", "sentence-transformers/all-MiniLM-L6-v2")
-    return TextEmbedding(model_name=model_name, cache_dir=str(workspace_output_dir() / "fastembed_cache"))
+    return TextEmbedding(model_name=model_name, cache_dir=_model_cache_dir())
+
+
+@lru_cache(maxsize=1)
+def _cross_encoder_model() -> TextCrossEncoder:
+    model_name = load_config().get("retrieval", {}).get("reranker_model", "Xenova/ms-marco-MiniLM-L-6-v2")
+    return TextCrossEncoder(model_name=model_name, cache_dir=_model_cache_dir())
+
+
+def warm_up_models() -> None:
+    """Load the embedding and reranker models so the first user request is not slowed by downloads."""
+    list(_embedding_model().embed(["warm up"]))
+    list(_cross_encoder_model().rerank("warm up", ["warm up"]))
 
 
 def _qdrant_vector_search(chunks: list[dict], query: str) -> tuple[list[int], list[float]]:
+    chunk_texts = [chunk["text"] for chunk in chunks]
+    retrieval_config = load_config().get("retrieval", {})
+    embedding_model_name = retrieval_config.get(
+        "embedding_model", "sentence-transformers/all-MiniLM-L6-v2"
+    )
+    digest = sha256(
+        json.dumps(
+            {"embedding_model": embedding_model_name, "chunks": chunk_texts},
+            ensure_ascii=False,
+            sort_keys=True,
+        ).encode("utf-8")
+    ).hexdigest()
     model = _embedding_model()
-    vectors = [vector.tolist() for vector in model.embed([chunk["text"] for chunk in chunks])]
     query_vector = next(model.query_embed(query)).tolist()
-    client = QdrantClient(location=":memory:")
-    collection = "company_knowledge"
-    client.create_collection(
-        collection_name=collection,
-        vectors_config=models.VectorParams(size=len(query_vector), distance=models.Distance.COSINE),
+    workspace = str(workspace_output_dir())
+    collection = f"company_knowledge_{sha256(workspace.encode('utf-8')).hexdigest()[:16]}"
+    with _VECTOR_STORE_LOCK:
+        cached = _VECTOR_STORES.get(workspace)
+        if cached is None or cached[0] != digest:
+            if cached is not None:
+                cached[1].close()
+                del _VECTOR_STORES[workspace]
+            while len(_VECTOR_STORES) >= _MAX_VECTOR_STORES:
+                _, oldest = _VECTOR_STORES.popitem(last=False)
+                oldest[1].close()
+            qdrant_url = os.getenv("QDRANT_URL", "").strip()
+            if qdrant_url:
+                client = QdrantClient(
+                    url=qdrant_url,
+                    api_key=os.getenv("QDRANT_API_KEY") or None,
+                )
+            else:
+                client = QdrantClient(path=str(workspace_output_dir() / "qdrant"))
+
+            indexed_digest = None
+            if client.collection_exists(collection):
+                points = client.retrieve(
+                    collection_name=collection,
+                    ids=[0],
+                    with_payload=True,
+                )
+                if points:
+                    indexed_digest = (points[0].payload or {}).get("index_digest")
+
+            if indexed_digest != digest:
+                if client.collection_exists(collection):
+                    client.delete_collection(collection_name=collection)
+                vectors = [vector.tolist() for vector in model.embed(chunk_texts)]
+                client.create_collection(
+                    collection_name=collection,
+                    vectors_config=models.VectorParams(size=len(query_vector), distance=models.Distance.COSINE),
+                )
+                client.upsert(
+                    collection_name=collection,
+                    points=[
+                        models.PointStruct(
+                            id=position,
+                            vector=vector,
+                            payload={"position": position, "index_digest": digest},
+                        )
+                        for position, vector in enumerate(vectors)
+                    ],
+                )
+            cached = (digest, client)
+            _VECTOR_STORES[workspace] = cached
+        else:
+            _VECTOR_STORES.move_to_end(workspace)
+        response = cached[1].query_points(
+            collection_name=collection,
+            query=query_vector,
+            limit=len(chunks),
+            with_payload=True,
+        )
+    ordered_points = sorted(
+        response.points,
+        key=lambda point: (-float(point.score), int(point.payload["position"])),
     )
-    client.upsert(
-        collection_name=collection,
-        points=[
-            models.PointStruct(id=position, vector=vector, payload={"position": position})
-            for position, vector in enumerate(vectors)
-        ],
-    )
-    response = client.query_points(
-        collection_name=collection,
-        query=query_vector,
-        limit=len(chunks),
-        with_payload=True,
-    )
-    client.close()
-    order = [int(point.payload["position"]) for point in response.points]
+    order = [int(point.payload["position"]) for point in ordered_points]
     scores = [0.0] * len(chunks)
-    for point in response.points:
+    for point in ordered_points:
         scores[int(point.payload["position"])] = float(point.score)
     return order, scores
 
@@ -343,7 +454,7 @@ def format_results(query: str, results: list[dict]) -> str:
             [
                 f"[{rank}] {item['chunk_id']} | hybrid={item['score']}",
                 f"    source: {item['source_ref']} | date: {item['source_date']}",
-                f"    BM25={item['bm25_score']} | TF-IDF cosine={item['vector_score']}",
+                f"    BM25={item['bm25_score']} | vector cosine={item['vector_score']} | cross-encoder={item['reranker_score']}",
                 f"    {item['text']}",
                 "",
             ]

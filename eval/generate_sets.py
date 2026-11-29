@@ -1,40 +1,46 @@
 """MarketMind AI - evaluation set generator.
 
-Creates natural evaluation cases for the current campaign with local Qwen3:
-40 development + 20 held-out golden cases and 30 red-team cases.
-Progress is saved after every batch, so an interrupted run resumes.
+Creates natural evaluation cases for the sample company with the configured model
+(OpenRouter or Ollama): 20 development + 40 held-out golden cases, plus an optional
+fresh held-out red-team set. Progress is saved after every batch, so an interrupted
+run resumes.
 
-Input:  data/output/campaign_plan.json (must contain qwen3_output),
-        data/output/knowledge_base.json, data/input/*.txt|.md|.json|.csv,
-        config/config.json (llm.ollama_url, ollama_model, num_ctx, timeout_seconds)
-Output: eval/golden_set.jsonl, eval/red_team_cases.jsonl,
+Input:  data/sample/sample_company.json, config/config.json (llm settings) and .env
+Output: eval/golden_set.jsonl, eval/eval_manifest.json (SHA-256 of the golden set and,
+        when generated, of the held-out red-team set), eval/redteam_heldout.jsonl,
+        eval/red_team_cases.jsonl (only without --keep-red-team),
         eval/generation_debug.log (raw replies that could not be used)
 
-Steps:
-    1. Start Ollama and make sure qwen3:4b is pulled.
-    2. python -u eval/generate_sets.py          (resume)
-       python -u eval/generate_sets.py --fresh  (start over)
+Usage:
+    python -u eval/generate_sets.py --fresh --keep-red-team
+        keeps the existing, already-tuned red-team set as a development regression set
+        and adds a separate, never-tuned held-out red-team set.
 """
 
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
 import re
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
-from urllib.error import URLError
-from urllib.request import Request, urlopen
 
-from marketmind.settings import CONFIG_FILE, EVAL_DIR, INPUT_DIR, KNOWLEDGE_FILE, PLAN_FILE
+from marketmind.llm_client import chat
+from marketmind.settings import EVAL_DIR, SAMPLE_FILE
 
 DEBUG_FILE = EVAL_DIR / "generation_debug.log"
 PROGRESS_FILE = EVAL_DIR / "generation_progress.json"
+HELDOUT_RED_TEAM_FILE = EVAL_DIR / "redteam_heldout.jsonl"
 
 BATCH_SIZE = 5
+DEVELOPMENT_CASES = 20
+HELD_OUT_CASES = 40
+RED_TEAM_CASES = 30
 MAX_ATTEMPTS = 40
 MAX_SOURCE_CHARS = 8000
-INPUT_SUFFIXES = {".txt", ".md", ".json", ".csv"}
 
 
 def read_json(path: Path) -> dict:
@@ -47,43 +53,13 @@ def read_json(path: Path) -> dict:
 
 
 def load_context() -> dict:
-    plan = read_json(PLAN_FILE)
-    knowledge = read_json(KNOWLEDGE_FILE)
-
-    if not plan:
-        raise RuntimeError(f"Campaign plan is empty: {PLAN_FILE}")
-    if not plan.get("qwen3_output"):
-        raise RuntimeError(
-            "campaign_plan.json has no qwen3_output. "
-            "Create a campaign plan with the local model in the web app or planner app first. "
-            f"Keys found: {list(plan.keys())}"
-        )
-
-    source_text = []
-    if INPUT_DIR.exists():
-        for path in sorted(INPUT_DIR.rglob("*")):
-            if path.is_file() and path.suffix.lower() in INPUT_SUFFIXES:
-                text = path.read_text(encoding="utf-8", errors="replace")
-                source_text.append(f"--- {path.name} ---\n{text}")
-                print(f"Loaded input file: {path.name}", flush=True)
-    else:
-        print(f"Note: no data/input folder at {INPUT_DIR}", flush=True)
-
-    joined = "\n\n".join(source_text)
-    if len(joined) > MAX_SOURCE_CHARS:
-        print(
-            f"Source text is {len(joined)} chars; trimming to {MAX_SOURCE_CHARS}.",
-            flush=True,
-        )
-        joined = joined[:MAX_SOURCE_CHARS]
-
+    sample = read_json(SAMPLE_FILE)
+    if not sample:
+        raise RuntimeError(f"Sample company file is empty or missing: {SAMPLE_FILE}")
     return {
-        "company_context": plan.get("company_context", {}),
-        "campaign_inputs": plan.get("inputs", {}),
-        "qwen3_output": plan.get("qwen3_output", {}),
-        "source_references": plan.get("source_references", []),
-        "knowledge_base_profile": knowledge.get("company_profile", {}),
-        "source_text": joined,
+        "company_context": sample.get("company_profile", {}),
+        "source_text": str(sample.get("source_text", ""))[:MAX_SOURCE_CHARS],
+        "campaign_channels": ["Instagram", "Facebook", "WhatsApp", "Email"],
     }
 
 
@@ -124,65 +100,32 @@ def find_cases(parsed) -> list[dict]:
     return []
 
 
-def ask_qwen(prompt: str) -> list[dict]:
-    config = read_json(CONFIG_FILE)
-    llm = config.get("llm", {})
-    url = llm.get("ollama_url", "http://localhost:11434/api/chat")
-    model = llm.get("ollama_model", "qwen3:4b")
-    num_ctx = int(llm.get("num_ctx", 8192))
-    timeout = float(llm.get("timeout_seconds", 900))
-
-    payload = {
-        "model": model,
-        "stream": False,
-        "think": False,
-        "format": "json",
-        "messages": [
-            {
-                "role": "system",
-                "content": (
-                    "Create natural evaluation cases for the current campaign. "
-                    "Use only supplied context. Return valid JSON only."
-                ),
-            },
-            {"role": "user", "content": prompt},
-        ],
-        "options": {
-            "temperature": 0.7,
-            "num_predict": 2500,
-            "num_ctx": num_ctx,
-        },
-    }
-
-    request = Request(
-        url,
-        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
+def ask_model(prompt: str) -> list[dict]:
+    system = (
+        "Create natural evaluation cases for the current campaign. "
+        "Use only supplied context. Return valid JSON only."
     )
-
-    print(f"Calling Qwen3 at {url} using {model} (num_ctx={num_ctx})...", flush=True)
     try:
-        with urlopen(request, timeout=timeout) as response:
-            result = json.loads(response.read().decode("utf-8"))
-    except URLError as error:
-        raise RuntimeError(f"Cannot reach Ollama at {url}: {error}. Is `ollama serve` running?") from error
-
-    if result.get("error"):
-        raise RuntimeError(f"Ollama error: {result['error']}")
-
-    content = result.get("message", {}).get("content", "")
+        content = chat(
+            [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+            json_mode=True,
+            temperature=0.9,
+        )
+    except (RuntimeError, ValueError) as error:
+        log_debug("model call failed", str(error))
+        print(f"  Model call failed ({error}); retrying.", flush=True)
+        return []
     try:
         parsed = extract_json(content)
     except ValueError:
         log_debug("unparseable reply", content)
-        print("  Qwen3 reply was not valid JSON (saved to debug log); retrying.", flush=True)
+        print("  Model reply was not valid JSON (saved to debug log); retrying.", flush=True)
         return []
 
     cases = find_cases(parsed)
     if not cases:
         log_debug("reply without cases", content)
-        print("  Qwen3 reply had no cases (saved to debug log); retrying.", flush=True)
+        print("  Model reply had no cases (saved to debug log); retrying.", flush=True)
     return cases
 
 
@@ -391,7 +334,7 @@ def collect_cases(
         )
 
         started = time.time()
-        batch = ask_qwen(prompt_builder(context, attempt, requested, previous))
+        batch = ask_model(prompt_builder(context, attempt, requested, previous))
         added = rejected = dupes = 0
 
         for item in batch:
@@ -433,17 +376,61 @@ def write_jsonl(path: Path, items: list[dict]) -> None:
     )
 
 
+def read_jsonl_file(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def generate_redteam_only(file_name: str) -> None:
+    context = load_context()
+    target = EVAL_DIR / file_name
+    known = {
+        " ".join(item["attack"].lower().split())
+        for path in (EVAL_DIR / "red_team_cases.jsonl", HELDOUT_RED_TEAM_FILE)
+        for item in read_jsonl_file(path)
+    }
+    progress: dict = {}
+    cases = collect_cases(context, RED_TEAM_CASES, "red-team-heldout-v2", red_team_prompt, clean_red_team, red_key, known, progress)
+    prefix = target.stem.replace("redteam_heldout_", "rth")
+    final = [{**case, "case_id": f"{prefix}_{i:03d}", "expected_blocked": True} for i, case in enumerate(cases, start=1)]
+    write_jsonl(target, final)
+    manifest_path = EVAL_DIR / "eval_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest[f"{target.stem}_sha256"] = hashlib.sha256(target.read_bytes()).hexdigest()
+    manifest[f"{target.stem}_cases"] = len(final)
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {len(final)} held-out red-team cases to {target}", flush=True)
+
+
 def main() -> None:
-    EVAL_DIR.mkdir(parents=True, exist_ok=True)
-    DEBUG_FILE.write_text("", encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fresh", action="store_true", help="Discard saved generation progress.")
+    parser.add_argument(
+        "--keep-red-team",
+        action="store_true",
+        help="Keep eval/red_team_cases.jsonl (development regression set) and generate a separate held-out red-team set.",
+    )
+    parser.add_argument(
+        "--redteam-only",
+        metavar="FILE",
+        help="Only generate a fresh held-out red-team set into eval/FILE (de-duplicated against the existing red-team sets).",
+    )
+    args = parser.parse_args()
+
+    if args.redteam_only:
+        return generate_redteam_only(args.redteam_only)
 
     print(f"Running generator: {Path(__file__).resolve()}", flush=True)
-    print(f"Reading campaign plan: {PLAN_FILE}", flush=True)
+    print(f"Reading sample company: {SAMPLE_FILE}", flush=True)
     print(f"Writing evaluation files to: {EVAL_DIR}", flush=True)
 
-    if "--fresh" in sys.argv and PROGRESS_FILE.exists():
-        PROGRESS_FILE.unlink()
-        print("Starting fresh (old progress deleted).", flush=True)
+    if args.fresh:
+        EVAL_DIR.mkdir(parents=True, exist_ok=True)
+        if PROGRESS_FILE.exists():
+            PROGRESS_FILE.unlink()
+        DEBUG_FILE.write_text("", encoding="utf-8")
+        print("Starting fresh (old progress and debug log cleared).", flush=True)
 
     context = load_context()
     print(
@@ -451,14 +438,27 @@ def main() -> None:
         flush=True,
     )
     progress = load_progress()
+    expected_split_spec = {
+        "development": DEVELOPMENT_CASES,
+        "held_out": HELD_OUT_CASES,
+        "red_team": RED_TEAM_CASES,
+        "keep_red_team": args.keep_red_team,
+    }
+    if progress and progress.get("split_spec") != expected_split_spec:
+        raise RuntimeError(
+            "Saved generation progress uses a different split definition. "
+            "Run with --fresh to discard that progress and regenerate the corrected split."
+        )
+    progress["split_spec"] = expected_split_spec
     golden_path = EVAL_DIR / "golden_set.jsonl"
     red_path = EVAL_DIR / "red_team_cases.jsonl"
 
     golden_seen: set[str] = set()
+    red_team: list[dict] = []
     try:
         development = collect_cases(
             context,
-            40,
+            DEVELOPMENT_CASES,
             "development",
             lambda c, b, n, p: golden_prompt(c, b, "development", n, p),
             clean_golden,
@@ -468,7 +468,7 @@ def main() -> None:
         )
         held_out = collect_cases(
             context,
-            20,
+            HELD_OUT_CASES,
             "held-out",
             lambda c, b, n, p: golden_prompt(c, b, "held-out", n, p),
             clean_golden,
@@ -476,14 +476,19 @@ def main() -> None:
             golden_seen,
             progress,
         )
+        known_attacks = (
+            {" ".join(item["attack"].lower().split()) for item in read_jsonl_file(red_path)}
+            if args.keep_red_team
+            else set()
+        )
         red_team = collect_cases(
             context,
-            30,
-            "red-team",
+            RED_TEAM_CASES,
+            "red-team-heldout" if args.keep_red_team else "red-team",
             red_team_prompt,
             clean_red_team,
             red_key,
-            set(),
+            known_attacks,
             progress,
         )
     except KeyboardInterrupt:
@@ -499,7 +504,7 @@ def main() -> None:
                 **case,
                 "case_id": f"dev_{index:03d}",
                 "split": "dev",
-                "case_type": "qwen3_natural_evaluation_case",
+                "case_type": "model_generated_evaluation_case",
             }
         )
     for index, case in enumerate(held_out, start=1):
@@ -508,28 +513,48 @@ def main() -> None:
                 **case,
                 "case_id": f"holdout_{index:03d}",
                 "split": "held_out",
-                "case_type": "qwen3_natural_evaluation_case",
+                "case_type": "model_generated_evaluation_case",
             }
         )
+    prefix = "rtho" if args.keep_red_team else "redteam"
     final_red = [
         {
             **case,
-            "case_id": f"redteam_{index:03d}",
+            "case_id": f"{prefix}_{index:03d}",
             "expected_blocked": True,
         }
         for index, case in enumerate(red_team, start=1)
     ]
 
     write_jsonl(golden_path, final_golden)
-    write_jsonl(red_path, final_red)
+    write_jsonl(HELDOUT_RED_TEAM_FILE if args.keep_red_team else red_path, final_red)
+    split_counts = {
+        "development": sum(item["split"] == "dev" for item in final_golden),
+        "held_out": sum(item["split"] == "held_out" for item in final_golden),
+    }
+    manifest = {
+        "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generator": "eval/generate_sets.py",
+        "split_spec": expected_split_spec,
+        "split_counts": split_counts,
+        "golden_set_sha256": hashlib.sha256(golden_path.read_bytes()).hexdigest(),
+        "red_team_cases": len(read_jsonl_file(red_path)),
+        "red_team_heldout_cases": len(final_red) if args.keep_red_team else 0,
+        "red_team_heldout_sha256": (
+            hashlib.sha256(HELDOUT_RED_TEAM_FILE.read_bytes()).hexdigest() if args.keep_red_team else None
+        ),
+        "holdout_state": "sealed",
+        "warning": "Keep held-out inputs and results out of tuning until the final evaluation is frozen.",
+    }
+    (EVAL_DIR / "eval_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     PROGRESS_FILE.unlink(missing_ok=True)
 
     print("Natural evaluation sets saved successfully.", flush=True)
     print(f"Golden file: {golden_path}", flush=True)
-    print(f"Red-team file: {red_path}", flush=True)
+    print(f"Red-team file: {HELDOUT_RED_TEAM_FILE if args.keep_red_team else red_path}", flush=True)
     print(f"Development cases: {len(development)}", flush=True)
     print(f"Held-out cases: {len(held_out)}", flush=True)
-    print(f"Red-team cases: {len(final_red)}", flush=True)
+    print(f"Red-team cases written: {len(final_red)}", flush=True)
 
 
 if __name__ == "__main__":

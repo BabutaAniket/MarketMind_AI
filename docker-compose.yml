@@ -7,6 +7,7 @@ services:
       LLM_PROVIDER: ollama
       OLLAMA_URL: http://host.docker.internal:11434/api/chat
       OLLAMA_MODEL: qwen3:4b
+      QDRANT_URL: http://qdrant:6333
       MARKETMIND_MCP_KNOWLEDGE_URL: http://mcp-knowledge:8101/mcp
       MARKETMIND_MCP_RECORDS_URL: http://mcp-records:8102/mcp
       MARKETMIND_MCP_CHECKS_URL: http://mcp-checks:8103/mcp
@@ -16,6 +17,7 @@ services:
     volumes:
       - app-data:/app/data/output
     depends_on:
+      - qdrant
       - mcp-knowledge
       - mcp-records
       - mcp-checks
@@ -29,8 +31,16 @@ services:
       MCP_HOST: 0.0.0.0
       MCP_PORT: 8101
       DATA_DIR: /app/data/output
+      QDRANT_URL: http://qdrant:6333
     volumes:
       - app-data:/app/data/output
+    depends_on:
+      - qdrant
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    volumes:
+      - qdrant-data:/qdrant/storage
 
   mcp-records:
     build: .
@@ -87,3 +97,4 @@ services:
 
 volumes:
   app-data:
+  qdrant-data:

@@ -3,8 +3,13 @@
 from __future__ import annotations
 
 import json
+import logging
+import os
+import threading
 import time
 from collections.abc import Iterator
+from contextlib import asynccontextmanager
+from statistics import median
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -15,6 +20,7 @@ from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_
 from pydantic import BaseModel, Field
 
 from marketmind import __version__
+from marketmind.agents import ModelGenerationError
 from marketmind.auth import (
     SESSION_COOKIE,
     AccountAlreadyExists,
@@ -31,11 +37,12 @@ from marketmind.feedback import build_feedback_record, save_feedback
 from marketmind.guardrails import check_input, check_output, sanitize_data
 from marketmind.ingestion import PROFILE_FIELDS, build_record, load_knowledge
 from marketmind.leads import score_lead
-from marketmind.llm_client import ollama_status
-from marketmind.memory_store import load_approved_lessons, read_json, read_jsonl, write_json
+from marketmind.llm_client import verified_model_status
+from marketmind.memory_store import append_jsonl, load_approved_lessons, read_json, read_jsonl, write_json
 from marketmind.planner import ask_local_qwen, build_campaign_plan
-from marketmind.retrieval import build_index, search_index
+from marketmind.retrieval import build_index, search_index, warm_up_models
 from marketmind.retrieval_evaluation import run_retrieval_evaluation
+from marketmind.safety import screen_input
 from marketmind.schemas import (
     ActionDecision,
     ActionPrepare,
@@ -45,6 +52,7 @@ from marketmind.schemas import (
     KnowledgeInput,
     LeadInput,
     SearchRequest,
+    UsabilityRecord,
     WorkflowResume,
     WorkflowStart,
 )
@@ -58,7 +66,22 @@ from marketmind.settings import (
 from marketmind.tools.actions import decide_action, list_actions, prepare_action
 from marketmind.workflow import invoke_workflow, workflow_status
 
-app = FastAPI(title="MarketMind AI", version=__version__)
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    if os.getenv("MARKETMIND_SKIP_WARMUP") != "1":
+        threading.Thread(target=_warm_up, name="model-warm-up", daemon=True).start()
+    yield
+
+
+def _warm_up() -> None:
+    try:
+        warm_up_models()
+    except Exception as exc:  # noqa: BLE001 - warm-up is best effort; requests load models on demand
+        logging.getLogger("marketmind").warning("Model warm-up failed: %s", exc)
+
+
+app = FastAPI(title="MarketMind AI", version=__version__, lifespan=lifespan)
 
 SOURCE_RISKS = {"prompt_injection", "secret_disclosure", "source_tampering", "auto_publish"}
 REQUESTS = Counter("marketmind_requests_total", "HTTP requests", ["method", "path", "status"])
@@ -185,13 +208,16 @@ def status() -> dict:
     knowledge_file = workspace_file("knowledge_base.json")
     plan_file = workspace_file("campaign_plan.json")
     return {
-        "llm": ollama_status(),
+        "llm": verified_model_status(),
         "knowledge_saved": knowledge_file.exists(),
         "company": (read_json(knowledge_file) if knowledge_file.exists() else {}).get("company_profile", {}).get("company_name", ""),
         "plan_saved": plan_file.exists(),
         "leads": len(read_jsonl(workspace_file("leads.jsonl"))),
         "approved_lessons": len(load_approved_lessons(limit=1000)),
         "pending_actions": sum(a["status"] == "waiting_for_human_approval" for a in list_actions()),
+        "workspace_scope": "Personal account workspace",
+        "organization_support": False,
+        "roles_supported": False,
     }
 
 
@@ -209,23 +235,28 @@ def sample() -> dict:
 
 @app.post("/api/knowledge")
 def save_knowledge(body: KnowledgeInput) -> dict:
-    if not body.source_text.strip() and not any(body.company_profile.values()):
+    if not body.source_text.strip() and not body.sources and not any(body.company_profile.values()):
         raise HTTPException(status_code=422, detail="Provide company details or source text.")
     safe_profile = sanitize_data(body.company_profile)
     safe_source = sanitize_data(body.source_text)
-    record = build_record(safe_profile, safe_source)
+    safe_sources = [sanitize_data(source.model_dump()) for source in body.sources]
+    record = build_record(safe_profile, safe_source, safe_sources)
     write_json(workspace_file("knowledge_base.json"), record)
-    screen = check_input(safe_source)
-    flagged = sorted(
-        set(screen["risk_categories"]) & SOURCE_RISKS
-        | ({"prompt_injection"} if screen["injection_patterns"] else set())
-    )
+    screened_sources = [safe_source, *(source["text"] for source in safe_sources)]
+    flagged = set()
+    for source_text in screened_sources:
+        screen = check_input(source_text)
+        flagged.update(set(screen["risk_categories"]) & SOURCE_RISKS)
+        if screen["injection_patterns"]:
+            flagged.add("prompt_injection")
+    was_redacted = safe_source != body.source_text or safe_profile != body.company_profile or safe_sources != [
+        source.model_dump() for source in body.sources
+    ]
     return {
         "saved": True,
         "word_count": record["extraction"]["word_count"],
         "warnings": sorted(
-            set(flagged)
-            | ({"pii_redacted"} if safe_source != body.source_text or safe_profile != body.company_profile else set())
+            flagged | ({"pii_redacted"} if was_redacted else set())
         ),
     }
 
@@ -241,7 +272,7 @@ def search(body: SearchRequest) -> dict:
 
 def plan_events(body: CampaignRequest) -> Iterator[dict]:
     safe_request = sanitize_data(body.model_dump(exclude={"use_llm"}))
-    guard = check_input(json.dumps(safe_request, ensure_ascii=False))
+    guard = screen_input(json.dumps(safe_request, ensure_ascii=False))
     yield {"step": "input_guardrail", "allowed": guard["allowed"], "risk_categories": guard["risk_categories"]}
     if not guard["allowed"]:
         yield {"step": "blocked", "error": "The request was blocked by the input guardrail."}
@@ -312,6 +343,7 @@ def _workflow_view(result: dict) -> dict:
         "lead_brief": result.get("lead_brief"),
         "specialists": result.get("specialists", {}),
         "drafts": result.get("drafts"),
+        "generation": result.get("generation"),
         "review": result.get("review"),
         "action": result.get("action"),
         "tool_calls": result.get("tool_calls", []),
@@ -324,10 +356,10 @@ def _workflow_view(result: dict) -> dict:
 @app.post("/api/workflow/start")
 def start_workflow(body: WorkflowStart) -> dict:
     thread_id = body.thread_id or str(uuid4())
-    result = invoke_workflow(
-        body.campaign.model_dump(exclude={"use_llm"}),
-        thread_id=thread_id,
-    )
+    try:
+        result = invoke_workflow(body.campaign.model_dump(), thread_id=thread_id)
+    except ModelGenerationError as exc:
+        raise HTTPException(status_code=502, detail=f"Campaign model generation failed: {exc}") from exc
     return _workflow_view(result)
 
 
@@ -442,6 +474,42 @@ def feedback(body: FeedbackInput) -> dict:
     )
     save_feedback(record)
     return {"saved": True, "used_for_future_prompts": record["human_approved"]}
+
+
+@app.post("/api/usability")
+def record_usability(body: UsabilityRecord, request: Request) -> dict:
+    from datetime import datetime
+
+    record = body.model_dump()
+    record.update(
+        {
+            "recorded_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+            "reviewer": request.state.user["email"],
+        }
+    )
+    append_jsonl(workspace_file("usability.jsonl"), record)
+    return {"saved": True}
+
+
+@app.get("/api/usability")
+def usability_summary() -> dict:
+    records = read_jsonl(workspace_file("usability.jsonl"))
+    def average(field: str) -> float:
+        values = [float(row[field]) for row in records if float(row.get(field, 0) or 0) > 0]
+        return round(sum(values) / len(values), 2) if values else 0
+    manual = [float(row["manual_minutes"]) for row in records if float(row.get("manual_minutes", 0) or 0) > 0]
+    assisted = [float(row["assisted_minutes"]) for row in records if float(row.get("assisted_minutes", 0) or 0) > 0]
+    return {
+        "participant_count": len(records),
+        "median_manual_minutes": median(manual) if manual else 0,
+        "median_assisted_minutes": median(assisted) if assisted else 0,
+        "usefulness": average("usefulness"),
+        "clarity": average("clarity"),
+        "evidence_support": average("evidence_support"),
+        "completed_without_help": sum(1 for row in records if row.get("completed_without_help")),
+        "validated": len(records) >= 5,
+        "scope": "Local pilot records only; not evidence of a representative market study.",
+    }
 
 
 @app.post("/api/evaluation/run")

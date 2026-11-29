@@ -8,4 +8,4 @@ fastmcp>=3.4,<4
 litellm>=1.80
 qdrant-client>=1.12
 rank-bm25>=0.2.2
-fastembed>=0.7
+fastembed>=0.9.1
