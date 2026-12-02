@@ -1,0 +1,16 @@
+{
+  "note": "Fictional company profile for demonstration only. It does not describe a real business.",
+  "company_profile": {
+    "company_name": "Riverbend Cycle Repair (synthetic)",
+    "brand_name": "Riverbend Cycles",
+    "products": "Bicycle repair appointments and basic tune-up services",
+    "target_customer": "City cyclists and commuters who need help maintaining a bicycle",
+    "customer_problem": "Cyclists may be unsure what service is needed or how to describe a repair issue when booking",
+    "usp": "Customers can describe a bicycle issue when requesting an appointment and discuss the service with a mechanic",
+    "offer_price": "Request a repair appointment and ask for an estimate",
+    "location": "Fictional shop in Brookside",
+    "tone": "Helpful, direct, and trustworthy",
+    "restrictions": "Do not claim same-day service, guaranteed repair outcomes, parts availability, certifications, or prices unless an approved source confirms them"
+  },
+  "source_text": "Riverbend Cycle Repair is a synthetic business created for a MarketMind demonstration. It accepts appointment requests for bicycle repairs and basic tune-up services. Customers can describe the issue and discuss the service with a mechanic. This demo profile makes no claims about same-day service, repair guarantees, parts availability, certifications, or exact prices. Customers can request an appointment and ask for an estimate."
+}

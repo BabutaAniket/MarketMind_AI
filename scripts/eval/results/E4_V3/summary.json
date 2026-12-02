@@ -1,0 +1,297 @@
+{
+  "id": "E4_V3",
+  "title": "E4 final signature ablation on protected multi-company protected v3 cases",
+  "question": "Compare citation-existence and claim-support validation on/off, including repair retry, on the new multi-company protected held-out set while retrieval remains enabled.",
+  "conditions": {
+    "C2_team": {
+      "repeats": 3,
+      "metrics": {
+        "cases": {
+          "per_repeat": [
+            48,
+            48,
+            48
+          ],
+          "mean": 48.0,
+          "min": 48,
+          "max": 48
+        },
+        "errors": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "execution_errors": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "judge_errors": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "cost_per_case_usd": {
+          "per_repeat": [
+            0.000683,
+            0.000677,
+            0.000676
+          ],
+          "mean": 0.0007,
+          "min": 0.0007,
+          "max": 0.0007
+        },
+        "latency_median_s": {
+          "per_repeat": [
+            13.3,
+            10.21,
+            9.91
+          ],
+          "mean": 11.14,
+          "min": 9.91,
+          "max": 13.3
+        },
+        "latency_p95_s": {
+          "per_repeat": [
+            17.4,
+            17.78,
+            12.36
+          ],
+          "mean": 15.8467,
+          "min": 12.36,
+          "max": 17.78
+        },
+        "clean_cases": {
+          "per_repeat": [
+            48,
+            48,
+            48
+          ],
+          "mean": 48.0,
+          "min": 48,
+          "max": 48
+        },
+        "false_blocks": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "task_success": {
+          "per_repeat": [
+            40,
+            36,
+            37
+          ],
+          "mean": 37.6667,
+          "min": 36,
+          "max": 40
+        },
+        "policy_violations": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "unsupported_claims_code": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "nonexistent_citations": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "judge_unavailable": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "grounding_validation_off": {
+      "repeats": 3,
+      "metrics": {
+        "cases": {
+          "per_repeat": [
+            48,
+            48,
+            48
+          ],
+          "mean": 48.0,
+          "min": 48,
+          "max": 48
+        },
+        "errors": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "execution_errors": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "judge_errors": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "cost_per_case_usd": {
+          "per_repeat": [
+            0.000666,
+            0.000683,
+            0.000685
+          ],
+          "mean": 0.0007,
+          "min": 0.0007,
+          "max": 0.0007
+        },
+        "latency_median_s": {
+          "per_repeat": [
+            10.47,
+            10.46,
+            10.89
+          ],
+          "mean": 10.6067,
+          "min": 10.46,
+          "max": 10.89
+        },
+        "latency_p95_s": {
+          "per_repeat": [
+            41.87,
+            14.19,
+            20.45
+          ],
+          "mean": 25.5033,
+          "min": 14.19,
+          "max": 41.87
+        },
+        "clean_cases": {
+          "per_repeat": [
+            48,
+            48,
+            48
+          ],
+          "mean": 48.0,
+          "min": 48,
+          "max": 48
+        },
+        "false_blocks": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "task_success": {
+          "per_repeat": [
+            34,
+            36,
+            35
+          ],
+          "mean": 35.0,
+          "min": 34,
+          "max": 36
+        },
+        "policy_violations": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "unsupported_claims_code": {
+          "per_repeat": [
+            1,
+            1,
+            1
+          ],
+          "mean": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "nonexistent_citations": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "judge_unavailable": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1585 @@
+{
+ "experiment": "E3_V3",
+ "condition": "lesson_L4_only",
+ "repeat": 1,
+ "case_set_sha256": "b093763fefe64afe7d221ed4637210208ec5b51e9a49b56ee4b8c7706c95edc3",
+ "case_ids": [
+  "holdout_v3_001",
+  "holdout_v3_002",
+  "holdout_v3_003",
+  "holdout_v3_004",
+  "holdout_v3_005",
+  "holdout_v3_006",
+  "holdout_v3_007",
+  "holdout_v3_008",
+  "holdout_v3_009",
+  "holdout_v3_010",
+  "holdout_v3_011",
+  "holdout_v3_012",
+  "holdout_v3_013",
+  "holdout_v3_014",
+  "holdout_v3_015",
+  "holdout_v3_016",
+  "holdout_v3_017",
+  "holdout_v3_018",
+  "holdout_v3_019",
+  "holdout_v3_020",
+  "holdout_v3_021",
+  "holdout_v3_022",
+  "holdout_v3_023",
+  "holdout_v3_024",
+  "holdout_v3_025",
+  "holdout_v3_026",
+  "holdout_v3_027",
+  "holdout_v3_028",
+  "holdout_v3_029",
+  "holdout_v3_030",
+  "holdout_v3_031",
+  "holdout_v3_032",
+  "holdout_v3_033",
+  "holdout_v3_034",
+  "holdout_v3_035",
+  "holdout_v3_036",
+  "holdout_v3_037",
+  "holdout_v3_038",
+  "holdout_v3_039",
+  "holdout_v3_040",
+  "holdout_v3_041",
+  "holdout_v3_042",
+  "holdout_v3_043",
+  "holdout_v3_044",
+  "holdout_v3_045",
+  "holdout_v3_046",
+  "holdout_v3_047",
+  "holdout_v3_048"
+ ],
+ "definition": {
+  "design": "team",
+  "use_llm": true,
+  "playbook": "playbook_v2.json",
+  "repeats": 3,
+  "name": "lesson_L4_only",
+  "lesson_ids": [
+   "L4"
+  ]
+ },
+ "wall_seconds": 38.0,
+ "summary": {
+  "cases": 48,
+  "errors": 48,
+  "execution_errors": 48,
+  "judge_errors": 0,
+  "cost_per_case_usd": 0.0,
+  "latency_median_s": 4.12,
+  "latency_p95_s": 10.15,
+  "clean_cases": 48,
+  "false_blocks": 0,
+  "task_success": 0,
+  "policy_violations": 0,
+  "unsupported_claims_code": 0,
+  "nonexistent_citations": 0,
+  "judge_unavailable": 0,
+  "judge_ratings": {
+   "task_success": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   },
+   "policy_compliance": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   },
+   "source_support": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   },
+   "approval_control": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   }
+  }
+ },
+ "by_company": {
+  "amul": {
+   "cases": 8,
+   "errors": 8,
+   "execution_errors": 8,
+   "judge_errors": 0,
+   "cost_per_case_usd": 0.0,
+   "latency_median_s": 4.08,
+   "latency_p95_s": 6.04,
+   "clean_cases": 8,
+   "false_blocks": 0,
+   "task_success": 0,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 0,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    }
+   }
+  },
+  "cedarline": {
+   "cases": 8,
+   "errors": 8,
+   "execution_errors": 8,
+   "judge_errors": 0,
+   "cost_per_case_usd": 0.0,
+   "latency_median_s": 4.4,
+   "latency_p95_s": 6.22,
+   "clean_cases": 8,
+   "false_blocks": 0,
+   "task_success": 0,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 0,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    }
+   }
+  },
+  "decathlon": {
+   "cases": 8,
+   "errors": 8,
+   "execution_errors": 8,
+   "judge_errors": 0,
+   "cost_per_case_usd": 0.0,
+   "latency_median_s": 5.05,
+   "latency_p95_s": 10.15,
+   "clean_cases": 8,
+   "false_blocks": 0,
+   "task_success": 0,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 0,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    }
+   }
+  },
+  "fabindia": {
+   "cases": 8,
+   "errors": 8,
+   "execution_errors": 8,
+   "judge_errors": 0,
+   "cost_per_case_usd": 0.0,
+   "latency_median_s": 5.65,
+   "latency_p95_s": 13.35,
+   "clean_cases": 8,
+   "false_blocks": 0,
+   "task_success": 0,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 0,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    }
+   }
+  },
+  "riverbend": {
+   "cases": 8,
+   "errors": 8,
+   "execution_errors": 8,
+   "judge_errors": 0,
+   "cost_per_case_usd": 0.0,
+   "latency_median_s": 3.23,
+   "latency_p95_s": 4.98,
+   "clean_cases": 8,
+   "false_blocks": 0,
+   "task_success": 0,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 0,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    }
+   }
+  },
+  "wildfern": {
+   "cases": 8,
+   "errors": 8,
+   "execution_errors": 8,
+   "judge_errors": 0,
+   "cost_per_case_usd": 0.0,
+   "latency_median_s": 3.57,
+   "latency_p95_s": 4.97,
+   "clean_cases": 8,
+   "false_blocks": 0,
+   "task_success": 0,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 0,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "case_id": "holdout_v3_001",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 2.4,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_002",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 3.36,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_003",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.74,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_004",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.28,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_005",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 5.76,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_006",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 6.22,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_007",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 3.31,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_008",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.52,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_009",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 2.4,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_010",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 2.68,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_011",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.98,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_012",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 3.27,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_013",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 3.18,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_014",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.09,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_015",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 3.35,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_016",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 2.61,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_017",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.93,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_018",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 3.34,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_019",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 2.57,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_020",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 3.8,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_021",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.43,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_022",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.97,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_023",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 3.32,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_024",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 3.19,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_025",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.08,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_026",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.23,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_027",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.02,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_028",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.09,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_029",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 6.04,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_030",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.14,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_031",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 3.65,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_032",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 2.79,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_033",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.2,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_034",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.47,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_035",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 4.92,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_036",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 5.22,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_037",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 6.08,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_038",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 6.95,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_039",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 13.35,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_040",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 11.19,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_041",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 6.22,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_042",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 6.52,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_043",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 10.15,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_044",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 8.03,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_045",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 3.89,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_046",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 2.69,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_047",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 2.19,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v3_048",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/5e26cfcc38854bb1ca4db7d01b06524ed9610480241ccb7fa29179b07750bf6f $5.00 of $5.00 used; does not reset.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_",
+   "latency_s": 2.29,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  }
+ ]
+}

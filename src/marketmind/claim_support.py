@@ -15,7 +15,12 @@ MIN_SUPPORT = 0.6
 _NUMBER = re.compile(r"\d[\d,.]*%?")
 
 
+# Call-to-action verbs that mean the same thing; derived from development-set false rejections.
+_SYNONYMS = {"ask": "request", "asks": "request", "asking": "request", "requests": "request", "requesting": "request"}
+
+
 def _stem(term: str) -> str:
+    term = _SYNONYMS.get(term, term)
     for suffix in ("ing", "ed", "es", "s"):
         if term.endswith(suffix) and len(term) - len(suffix) >= 3:
             term = term[: -len(suffix)]

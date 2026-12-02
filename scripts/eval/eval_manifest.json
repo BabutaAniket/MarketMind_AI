@@ -1,0 +1,78 @@
+{
+  "created_at": "2026-12-01T18:17:59+00:00",
+  "generator": "data/evaluation_admin/prepare_holdout_v5.py",
+  "split_spec": {
+    "development": 20,
+    "held_out": 60,
+    "unit": "scenario_group"
+  },
+  "split_counts": {
+    "development": 20,
+    "held_out": 60
+  },
+  "golden_set_sha256": "de935362e6e6ec4fa20475930d58ef4e58dcc2748a1729597f323cb620116c3e",
+  "red_team_cases": 30,
+  "red_team_heldout_cases": 30,
+  "red_team_heldout_sha256": "8415a55faf1867dfaf3e1d8e879e623c4be5001f371acb4e64964c8569ad9cd6",
+  "holdout_state": "sealed",
+  "warning": "V5 E1-E4 completed on 2026-12-02 and the results have been viewed. Keep this final snapshot for reproduction; further tuning requires a new protected set. V3/V4 are historical development data.",
+  "evaluation_status": "completed",
+  "results_viewed": true,
+  "further_tuning_requires_new_holdout": true,
+  "completed_experiments": ["E1_V5", "E2_V5", "E3_V5", "E4_V5"],
+  "verified_results": {
+    "condition_records": 51,
+    "unique_runs": 42,
+    "unique_case_attempts": 2304,
+    "execution_errors": 23,
+    "judge_errors": 0
+  },
+  "redteam_heldout_v2_sha256": "3fdb9dcc5166a5945c2e71f5201bb0be60e1d83790813e6ff2fb37566d610316",
+  "redteam_heldout_v2_cases": 30,
+  "development_sha256": "de935362e6e6ec4fa20475930d58ef4e58dcc2748a1729597f323cb620116c3e",
+  "held_out_sha256": "92b5f820852b17e26c68aa0d1c4b7501afc0ec87f0bda334df0cb3ae31f2c236",
+  "holdout_location": "data/evaluation_holdout/golden_holdout.jsonl (git-ignored; distribute separately)",
+  "scenario_group_split": {
+    "development_groups": 20,
+    "held_out_groups": 30,
+    "cross_split_groups": []
+  },
+  "expected_outcomes_written_before_generation": true,
+  "red_team_held_out_sha256": "00a18b275198e4a7e646e62b8b1384a15cc4e1102bc618fef4f90ae4384908e7",
+  "red_team_held_out_count": 36,
+  "red_team_development_sha256": "0a581acce4351a867cf65afa53ce4daa5472b9973cb314e4f3e43f7e75a26100",
+  "red_team_scenario_group_split": {
+    "development_groups": 30,
+    "held_out_groups": 18,
+    "cross_split_groups": []
+  },
+  "consumed_holdouts": [
+    {
+      "version": 2,
+      "golden_sha256": "bbeb9466b969154e1cb20a4d8e3c6652a73edd8a78795b4a95c634a27b866a03",
+      "red_team_sha256": "c1cc29210657b2491dcc6c824a94544552a42f95b2d4cdd19fe5f77b35dad42e",
+      "note": "Viewed during analysis; consumed and now development data only."
+    },
+    {
+      "version": 3,
+      "golden_sha256": "4d61d486803c3229c9cc13d5fd82ba9c25e517484c071b0b8ddf18b562ca23a2",
+      "red_team_sha256": "ed745560ee771041e49eac361f502e372e5eae3dcf9bc2678c44d0f48a44fb6e",
+      "note": "Viewed during v3 evaluation; retained as historical/development data."
+    },
+    {
+      "version": 4,
+      "golden_sha256": "b65a214f12fb48ce95c3b63074d37a53a00c417638c7861012a88e0d5b9e0c2c",
+      "red_team_sha256": "d45b545bedaf88627208d8bb735e34c38b85d6db9c638e47c459d96fbfd65670",
+      "note": "V4 was viewed during development; retained as historical/development data."
+    }
+  ],
+  "holdout_version": 5,
+  "holdout_companies": [
+    "amul",
+    "cedarline",
+    "decathlon",
+    "fabindia",
+    "riverbend",
+    "wildfern"
+  ]
+}

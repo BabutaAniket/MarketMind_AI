@@ -20,7 +20,12 @@ PROMPTS_FILE = ROOT / "config" / "prompts.json"
 INPUT_DIR = ROOT / "data" / "input"
 OUTPUT_DIR = ROOT / os.getenv("DATA_DIR", "data/output")
 _workspace_id: ContextVar[str | None] = ContextVar("marketmind_workspace_id", default=None)
-EVAL_DIR = ROOT / "eval"
+EVAL_DIR = ROOT / "scripts" / "eval"
+if not EVAL_DIR.is_dir():
+    EVAL_DIR = ROOT / "eval"
+HOLDOUT_DIR = Path(os.getenv("MARKETMIND_HOLDOUT_DIR", str(ROOT / "data" / "evaluation_holdout"))).resolve()
+HOLDOUT_GOLDEN_FILE = HOLDOUT_DIR / "golden_holdout.jsonl"
+HOLDOUT_REDTEAM_FILE = HOLDOUT_DIR / "redteam_holdout.jsonl"
 SAMPLE_FILE = ROOT / "data" / "sample" / "sample_company.json"
 CHECKPOINT_FILE = OUTPUT_DIR / "workflow-checkpoints.sqlite"
 STATIC_DIR = Path(__file__).resolve().parent / "web" / "static"
@@ -38,6 +43,19 @@ USABILITY_FILE = OUTPUT_DIR / "usability.jsonl"
 USABILITY_FILE = OUTPUT_DIR / "usability.jsonl"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def evaluation_path(path: str | Path) -> Path:
+    """Resolve an evaluation path relative to the configured evaluation-data directory."""
+    relative = Path(path)
+    if relative.is_absolute():
+        return relative
+    parts = relative.parts
+    if len(parts) >= 2 and parts[:2] == ("scripts", "eval"):
+        parts = parts[2:]
+    elif parts and parts[0] == "eval":
+        parts = parts[1:]
+    return EVAL_DIR.joinpath(*parts)
 
 
 @contextmanager

@@ -1,0 +1,24 @@
+{
+  "id": "E5_MULTI",
+  "title": "Cross-company generalization pilot",
+  "question": "Does the same grounded team workflow produce usable, source-supported drafts across Cedarline and three real-company public-fact profiles?",
+  "repeats": 1,
+  "judge_model": "openai/gpt-4o-mini",
+  "constant": {
+    "generation_model": "openrouter/anthropic/claude-haiku-5.5",
+    "design": "team",
+    "use_llm": true
+  },
+  "conditions": [
+    {
+      "name": "team_multi_company",
+      "design": "team",
+      "use_llm": true,
+      "cases": {
+        "kind": "clean",
+        "file": "eval/multi_company_golden_v2.jsonl",
+        "split": "held_out"
+      }
+    }
+  ]
+}

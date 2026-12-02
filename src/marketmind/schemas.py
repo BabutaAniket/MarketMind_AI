@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import Any, Literal
+from uuid import UUID
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -26,15 +27,26 @@ class KnowledgeInput(BaseModel):
     company_profile: dict[str, str] = Field(default_factory=dict)
     source_text: str = Field(default="", max_length=100000)
     sources: list[KnowledgeSource] = Field(default_factory=list, max_length=20)
+    workflow_session_id: UUID | None = None
 
 
-class SearchRequest(BaseModel):
+class KnowledgeSessionAccess(BaseModel):
+    workflow_session_id: UUID | None = None
+    knowledge_token: str = Field(default="", max_length=128)
+
+
+class ConversationMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=4000)
+
+
+class SearchRequest(KnowledgeSessionAccess):
     query: str
     top_k: int = Field(default=5, ge=1, le=20)
     save: bool = False
 
 
-class CampaignRequest(BaseModel):
+class CampaignRequest(KnowledgeSessionAccess):
     objective: str
     audience: str
     offer: str
@@ -43,6 +55,7 @@ class CampaignRequest(BaseModel):
     budget: str = "Small test budget"
     use_llm: bool = False
     design: Literal["fixed", "single", "team"] = "team"
+    conversation_history: list[ConversationMessage] = Field(default_factory=list, max_length=32)
 
 
 class WorkflowStart(BaseModel):
@@ -57,7 +70,7 @@ class WorkflowResume(BaseModel):
     reviewer: str = "human"
 
 
-class DraftRequest(BaseModel):
+class DraftRequest(KnowledgeSessionAccess):
     campaign_goal: str = ""
     call_to_action: str = ""
 

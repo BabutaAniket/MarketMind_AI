@@ -1,0 +1,23 @@
+{
+  "note": "Public-fact demo fixture summarized from Amul's official website. Not an endorsement or an official Amul asset; verify current details before external use.",
+  "company_profile": {
+    "company_name": "Gujarat Cooperative Milk Marketing Federation (Amul)",
+    "brand_name": "Amul",
+    "products": "Dairy and food products, including milk, milk powder, butter, ghee, cheese, paneer, ice cream, beverages, chocolates, and traditional sweets",
+    "target_customer": "Consumers looking for dairy and food products",
+    "customer_problem": "A broad product range can make it difficult for shoppers to discover the product category relevant to them",
+    "usp": "Amul and Sagar branded products are marketed by a dairy cooperative federation",
+    "offer_price": "Invite customers to view the current product catalogue; no price or discount is supplied",
+    "location": "India; the federation is based in Gujarat",
+    "tone": "Clear, informative, and family-friendly",
+    "restrictions": "Do not make nutrition, medical, health, quality, safety, freshness, price, discount, availability, or performance claims unless a current approved source supports them"
+  },
+  "source_text": "The Gujarat Cooperative Milk Marketing Federation is the apex organisation of Gujarat's dairy cooperatives and markets Amul and Sagar branded products. Its published product range includes milk, milk powder, health beverages, ghee, butter, cheese, paneer, ice cream, chocolates, and traditional sweets. This demo summary does not establish current prices, availability, nutrition or health benefits, certifications, or product performance.",
+  "sources": [
+    {
+      "source_ref": "https://app.amulcooperative.com/about.php",
+      "source_date": "2026-12-01",
+      "text": "Official Amul cooperative about page. Public facts summarized for this demo: the federation markets Amul and Sagar branded products; its published product range includes milk, milk powder, beverages, ghee, butter, cheese, paneer, ice cream, chocolates, and traditional sweets."
+    }
+  ]
+}

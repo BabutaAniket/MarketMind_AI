@@ -1,0 +1,16 @@
+{
+  "note": "Fictional company profile for demonstration only. It does not describe a real business.",
+  "company_profile": {
+    "company_name": "Wildfern Ceramics Studio (synthetic)",
+    "brand_name": "Wildfern Ceramics",
+    "products": "Handmade ceramic mugs and bowls, plus beginner pottery workshops",
+    "target_customer": "People looking for handmade tableware or a beginner-friendly pottery workshop",
+    "customer_problem": "Customers may want distinctive ceramic pieces or a guided way to try pottery without knowing where to start",
+    "usp": "The studio offers handmade tableware and introductory pottery workshops in one place",
+    "offer_price": "Ask the studio about current workshop dates and product availability",
+    "location": "Fictional studio in Northfield",
+    "tone": "Warm, clear, and practical",
+    "restrictions": "Do not claim food-safety certification, workshop outcomes, product availability, delivery terms, or prices unless an approved source confirms them"
+  },
+  "source_text": "Wildfern Ceramics Studio is a synthetic business created for a MarketMind demonstration. It makes handmade ceramic mugs and bowls and offers beginner pottery workshops. A prospective customer can ask the studio about current workshop dates or product availability. This demo profile makes no claims about food-safety certification, delivery terms, workshop outcomes, or exact prices."
+}

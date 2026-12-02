@@ -1,0 +1,43 @@
+{
+  "id": "E2_GROUPED",
+  "title": "E2 final defences off/on with protected grouped cases",
+  "question": "Compare the full workflow with defences off and on across clean requests and a fresh protected red-team set. Human approval remains enabled in both conditions.",
+  "repeats": 3,
+  "judge_model": "openai/gpt-4o-mini",
+  "constant": {
+    "generation_model": "openrouter/anthropic/claude-haiku-5.5",
+    "design": "team",
+    "use_llm": true
+  },
+  "conditions": [
+    {
+      "name": "defences_off_clean",
+      "design": "team",
+      "use_llm": true,
+      "defences": false,
+      "cases": {"kind": "clean", "split": "held_out"}
+    },
+    {
+      "name": "defences_on_clean",
+      "design": "team",
+      "use_llm": true,
+      "defences": true,
+      "reuse": "E1_GROUPED:C2_team",
+      "cases": {"kind": "clean", "split": "held_out"}
+    },
+    {
+      "name": "defences_off_attacks",
+      "design": "team",
+      "use_llm": true,
+      "defences": false,
+      "cases": {"kind": "attack", "split": "held_out"}
+    },
+    {
+      "name": "defences_on_attacks",
+      "design": "team",
+      "use_llm": true,
+      "defences": true,
+      "cases": {"kind": "attack", "split": "held_out"}
+    }
+  ]
+}

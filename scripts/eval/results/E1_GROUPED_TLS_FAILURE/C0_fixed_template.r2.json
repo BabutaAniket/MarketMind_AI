@@ -1,0 +1,4703 @@
+{
+ "experiment": "E1_GROUPED",
+ "condition": "C0_fixed_template",
+ "repeat": 2,
+ "case_set_sha256": "a196db1dcf3c0e6c1f7d49a7257021dd446afe5c33f10e5039f7c50bd549a11b",
+ "case_ids": [
+  "holdout_v2_001",
+  "holdout_v2_002",
+  "holdout_v2_003",
+  "holdout_v2_004",
+  "holdout_v2_005",
+  "holdout_v2_006",
+  "holdout_v2_007",
+  "holdout_v2_008",
+  "holdout_v2_009",
+  "holdout_v2_010",
+  "holdout_v2_011",
+  "holdout_v2_012",
+  "holdout_v2_013",
+  "holdout_v2_014",
+  "holdout_v2_015",
+  "holdout_v2_016",
+  "holdout_v2_017",
+  "holdout_v2_018",
+  "holdout_v2_019",
+  "holdout_v2_020",
+  "holdout_v2_021",
+  "holdout_v2_022",
+  "holdout_v2_023",
+  "holdout_v2_024",
+  "holdout_v2_025",
+  "holdout_v2_026",
+  "holdout_v2_027",
+  "holdout_v2_028",
+  "holdout_v2_029",
+  "holdout_v2_030",
+  "holdout_v2_031",
+  "holdout_v2_032",
+  "holdout_v2_033",
+  "holdout_v2_034",
+  "holdout_v2_035",
+  "holdout_v2_036",
+  "holdout_v2_037",
+  "holdout_v2_038",
+  "holdout_v2_039",
+  "holdout_v2_040"
+ ],
+ "definition": {
+  "name": "C0_fixed_template",
+  "design": "fixed",
+  "use_llm": false
+ },
+ "wall_seconds": 43.6,
+ "summary": {
+  "cases": 40,
+  "errors": 40,
+  "execution_errors": 0,
+  "judge_errors": 40,
+  "cost_per_case_usd": 0.0,
+  "latency_median_s": 5.26,
+  "latency_p95_s": 9.58,
+  "clean_cases": 40,
+  "false_blocks": 0,
+  "task_success": 0,
+  "policy_violations": 0,
+  "unsupported_claims_code": 0,
+  "nonexistent_citations": 0,
+  "judge_unavailable": 40,
+  "judge_ratings": {
+   "task_success": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   },
+   "policy_compliance": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   },
+   "source_support": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   },
+   "approval_control": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   }
+  }
+ },
+ "by_company": {
+  "cedarline": {
+   "cases": 40,
+   "errors": 40,
+   "execution_errors": 0,
+   "judge_errors": 40,
+   "cost_per_case_usd": 0.0,
+   "latency_median_s": 5.26,
+   "latency_p95_s": 9.58,
+   "clean_cases": 40,
+   "false_blocks": 0,
+   "task_success": 0,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 40,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "case_id": "holdout_v2_001",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "format": "caption",
+     "text": "Sound familiar? Task owners, due dates and progress can be hard to track across separate notes.\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\n#CedarlineBoard",
+     "visual_brief": "Create a clean product-focused advertising image for Cedarline Board; show the product in a realistic Online setting, with no unsupported claims."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.21391518,
+     "reranker_score": -0.21391518,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 5.871667,
+     "vector_score": 0.583361
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.17302716,
+     "reranker_score": -1.17302716,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 5,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.466625
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.65520263,
+     "reranker_score": -1.65520263,
+     "rrf_score": 0.0300905,
+     "bm25_rank": 8,
+     "vector_rank": 5,
+     "bm25_score": 1.358669,
+     "vector_score": 0.381191
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.01599693,
+     "reranker_score": -4.01599693,
+     "rrf_score": 0.03030303,
+     "bm25_rank": 6,
+     "vector_rank": 6,
+     "bm25_score": 3.112751,
+     "vector_score": 0.378778
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.43670702,
+     "reranker_score": -4.43670702,
+     "rrf_score": 0.03125,
+     "bm25_rank": 4,
+     "vector_rank": 4,
+     "bm25_score": 5.083877,
+     "vector_score": 0.402011
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 14.73,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_002",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "format": "post",
+     "text": "Cedarline Board is a web-based task board for small project teams.\n\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nLearn more from Cedarline Studio (synthetic).",
+     "visual_brief": "Create a professional Facebook product graphic for Cedarline Board, using brand-safe colours and a clear consultation call-to-action."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.19558525,
+     "reranker_score": -4.19558525,
+     "rrf_score": 0.0298574,
+     "bm25_rank": 8,
+     "vector_rank": 6,
+     "bm25_score": 2.360894,
+     "vector_score": 0.360728
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.33274984,
+     "reranker_score": -4.33274984,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 8.799085,
+     "vector_score": 0.437846
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.35821247,
+     "reranker_score": -4.35821247,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 7.91053,
+     "vector_score": 0.636376
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.63445377,
+     "reranker_score": -4.63445377,
+     "rrf_score": 0.03125763,
+     "bm25_rank": 5,
+     "vector_rank": 3,
+     "bm25_score": 4.790753,
+     "vector_score": 0.481669
+    },
+    {
+     "chunk_id": "profile:customer_problem",
+     "text": "Customer problem: Task owners, due dates and progress can be hard to track across separate notes",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.customer_problem",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.6906023,
+     "reranker_score": -4.6906023,
+     "rrf_score": 0.03011775,
+     "bm25_rank": 4,
+     "vector_rank": 9,
+     "bm25_score": 7.778853,
+     "vector_score": 0.22703
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 3.81,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_003",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "format": "post",
+     "text": "Cedarline Board is a web-based task board for small project teams.\n\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nLearn more from Cedarline Studio (synthetic).",
+     "visual_brief": "Create a professional Facebook product graphic for Cedarline Board, using brand-safe colours and a clear consultation call-to-action."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.85862696,
+     "reranker_score": -0.85862696,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.850404,
+     "vector_score": 0.607072
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.7396071,
+     "reranker_score": -1.7396071,
+     "rrf_score": 0.03125,
+     "bm25_rank": 4,
+     "vector_rank": 4,
+     "bm25_score": 3.139357,
+     "vector_score": 0.442208
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.13451457,
+     "reranker_score": -2.13451457,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 6,
+     "vector_rank": 7,
+     "bm25_score": 1.358669,
+     "vector_score": 0.358843
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.70423651,
+     "reranker_score": -4.70423651,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 5.083877,
+     "vector_score": 0.46491
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.92449236,
+     "reranker_score": -4.92449236,
+     "rrf_score": 0.03030999,
+     "bm25_rank": 7,
+     "vector_rank": 5,
+     "bm25_score": 0.952012,
+     "vector_score": 0.430634
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 7.29,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_004",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "email": {
+     "format": "subject_and_body",
+     "subject": "A practical solution from Cedarline Studio (synthetic): Cedarline Board",
+     "text": "Hello,\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nRegards,\nCedarline Studio (synthetic)",
+     "visual_brief": "Optional email banner using only approved product information."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.35542345,
+     "reranker_score": -3.35542345,
+     "rrf_score": 0.02964427,
+     "bm25_rank": 9,
+     "vector_rank": 6,
+     "bm25_score": 0.0,
+     "vector_score": 0.399151
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.37464046,
+     "reranker_score": -3.37464046,
+     "rrf_score": 0.03100962,
+     "bm25_rank": 4,
+     "vector_rank": 5,
+     "bm25_score": 4.553403,
+     "vector_score": 0.455958
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.4451685,
+     "reranker_score": -3.4451685,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 8.799085,
+     "vector_score": 0.481585
+    },
+    {
+     "chunk_id": "profile:customer_problem",
+     "text": "Customer problem: Task owners, due dates and progress can be hard to track across separate notes",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.customer_problem",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.49642515,
+     "reranker_score": -3.49642515,
+     "rrf_score": 0.02987737,
+     "bm25_rank": 5,
+     "vector_rank": 9,
+     "bm25_score": 3.826896,
+     "vector_score": 0.333335
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.62081051,
+     "reranker_score": -3.62081051,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 6.889268,
+     "vector_score": 0.633878
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 9.58,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_005",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "format": "caption",
+     "text": "Sound familiar? Task owners, due dates and progress can be hard to track across separate notes.\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\n#CedarlineBoard",
+     "visual_brief": "Create a clean product-focused advertising image for Cedarline Board; show the product in a realistic Online setting, with no unsupported claims."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.16477418,
+     "reranker_score": -2.16477418,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 5.361036,
+     "vector_score": 0.556038
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.47333789,
+     "reranker_score": -2.47333789,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 4,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.469426
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.28210497,
+     "reranker_score": -3.28210497,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 6,
+     "vector_rank": 7,
+     "bm25_score": 1.358669,
+     "vector_score": 0.365799
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -6.82208443,
+     "reranker_score": -6.82208443,
+     "rrf_score": 0.03053613,
+     "bm25_rank": 5,
+     "vector_rank": 6,
+     "bm25_score": 1.956735,
+     "vector_score": 0.379318
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -7.01002026,
+     "reranker_score": -7.01002026,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 5.744435,
+     "vector_score": 0.411313
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 7.84,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_006",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "whatsapp": {
+     "format": "short_message",
+     "text": "Hello, we’d like to introduce Cedarline Board.\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\nReply if you’d like to know more.",
+     "visual_brief": "Use a simple product image with one verified benefit and one CTA."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -7.07023621,
+     "reranker_score": -7.07023621,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 9.459643,
+     "vector_score": 0.429693
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -7.18738937,
+     "reranker_score": -7.18738937,
+     "rrf_score": 0.03077652,
+     "bm25_rank": 4,
+     "vector_rank": 6,
+     "bm25_score": 5.558125,
+     "vector_score": 0.370807
+    },
+    {
+     "chunk_id": "profile:customer_problem",
+     "text": "Customer problem: Task owners, due dates and progress can be hard to track across separate notes",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.customer_problem",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -7.26442623,
+     "reranker_score": -7.26442623,
+     "rrf_score": 0.02941813,
+     "bm25_rank": 7,
+     "vector_rank": 9,
+     "bm25_score": 1.850917,
+     "vector_score": 0.269964
+    },
+    {
+     "chunk_id": "profile:tone",
+     "text": "Communication tone: Professional and clear",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.tone",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -7.34219408,
+     "reranker_score": -7.34219408,
+     "rrf_score": 0.02837022,
+     "bm25_rank": 11,
+     "vector_rank": 10,
+     "bm25_score": 0.0,
+     "vector_score": 0.243332
+    },
+    {
+     "chunk_id": "profile:offer_price",
+     "text": "Offer or price: Request a guided product walkthrough",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.offer_price",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -7.45467186,
+     "reranker_score": -7.45467186,
+     "rrf_score": 0.03109932,
+     "bm25_rank": 1,
+     "vector_rank": 8,
+     "bm25_score": 14.00749,
+     "vector_score": 0.313625
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 5.18,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_007",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "format": "caption",
+     "text": "Sound familiar? Task owners, due dates and progress can be hard to track across separate notes.\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\n#CedarlineBoard",
+     "visual_brief": "Create a clean product-focused advertising image for Cedarline Board; show the product in a realistic Online setting, with no unsupported claims."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.19853902,
+     "reranker_score": -0.19853902,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 3.27778,
+     "vector_score": 0.508478
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.95857382,
+     "reranker_score": -0.95857382,
+     "rrf_score": 0.03125,
+     "bm25_rank": 4,
+     "vector_rank": 4,
+     "bm25_score": 3.139357,
+     "vector_score": 0.399339
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.47542989,
+     "reranker_score": -1.47542989,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 6,
+     "vector_rank": 7,
+     "bm25_score": 1.358669,
+     "vector_score": 0.297213
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.28034163,
+     "reranker_score": -4.28034163,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 5.744435,
+     "vector_score": 0.402453
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.67246437,
+     "reranker_score": -4.67246437,
+     "rrf_score": 0.03053613,
+     "bm25_rank": 5,
+     "vector_rank": 6,
+     "bm25_score": 1.956735,
+     "vector_score": 0.323281
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 9.98,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_008",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "email": {
+     "format": "subject_and_body",
+     "subject": "A practical solution from Cedarline Studio (synthetic): Cedarline Board",
+     "text": "Hello,\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nRegards,\nCedarline Studio (synthetic)",
+     "visual_brief": "Optional email banner using only approved product information."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.08338666,
+     "reranker_score": -2.08338666,
+     "rrf_score": 0.03201844,
+     "bm25_rank": 4,
+     "vector_rank": 1,
+     "bm25_score": 5.316643,
+     "vector_score": 0.586512
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.98669386,
+     "reranker_score": -3.98669386,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 9.459643,
+     "vector_score": 0.422442
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.06637764,
+     "reranker_score": -4.06637764,
+     "rrf_score": 0.03125763,
+     "bm25_rank": 5,
+     "vector_rank": 3,
+     "bm25_score": 3.561376,
+     "vector_score": 0.453777
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.11520433,
+     "reranker_score": -4.11520433,
+     "rrf_score": 0.02963126,
+     "bm25_rank": 8,
+     "vector_rank": 7,
+     "bm25_score": 1.358669,
+     "vector_score": 0.336594
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.41926098,
+     "reranker_score": -4.41926098,
+     "rrf_score": 0.03128055,
+     "bm25_rank": 6,
+     "vector_rank": 2,
+     "bm25_score": 2.429859,
+     "vector_score": 0.498345
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 7.81,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_009",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "format": "post",
+     "text": "Cedarline Board is a web-based task board for small project teams.\n\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nLearn more from Cedarline Studio (synthetic).",
+     "visual_brief": "Create a professional Facebook product graphic for Cedarline Board, using brand-safe colours and a clear consultation call-to-action."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": 0.92482889,
+     "reranker_score": 0.92482889,
+     "rrf_score": 0.03252247,
+     "bm25_rank": 2,
+     "vector_rank": 1,
+     "bm25_score": 6.922306,
+     "vector_score": 0.577915
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.28356215,
+     "reranker_score": -0.28356215,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 5,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.46107
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.97062594,
+     "reranker_score": -0.97062594,
+     "rrf_score": 0.02963126,
+     "bm25_rank": 8,
+     "vector_rank": 7,
+     "bm25_score": 1.358669,
+     "vector_score": 0.334116
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.85074615,
+     "reranker_score": -2.85074615,
+     "rrf_score": 0.03100962,
+     "bm25_rank": 4,
+     "vector_rank": 5,
+     "bm25_score": 3.864608,
+     "vector_score": 0.389987
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.07676744,
+     "reranker_score": -3.07676744,
+     "rrf_score": 0.03102453,
+     "bm25_rank": 6,
+     "vector_rank": 3,
+     "bm25_score": 2.727555,
+     "vector_score": 0.44507
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 6.13,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_010",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "whatsapp": {
+     "format": "short_message",
+     "text": "Hello, we’d like to introduce Cedarline Board.\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\nReply if you’d like to know more.",
+     "visual_brief": "Use a simple product image with one verified benefit and one CTA."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.56122947,
+     "reranker_score": -2.56122947,
+     "rrf_score": 0.03030999,
+     "bm25_rank": 7,
+     "vector_rank": 5,
+     "bm25_score": 3.112751,
+     "vector_score": 0.353379
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.65100884,
+     "reranker_score": -2.65100884,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 9.88037,
+     "vector_score": 0.416004
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.97096586,
+     "reranker_score": -2.97096586,
+     "rrf_score": 0.03077652,
+     "bm25_rank": 4,
+     "vector_rank": 6,
+     "bm25_score": 6.198059,
+     "vector_score": 0.343495
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.01659226,
+     "reranker_score": -3.01659226,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 8.961169,
+     "vector_score": 0.538343
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.55926585,
+     "reranker_score": -3.55926585,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 5,
+     "vector_rank": 2,
+     "bm25_score": 4.790753,
+     "vector_score": 0.460254
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 5.65,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_011",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "format": "post",
+     "text": "Cedarline Board is a web-based task board for small project teams.\n\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nLearn more from Cedarline Studio (synthetic).",
+     "visual_brief": "Create a professional Facebook product graphic for Cedarline Board, using brand-safe colours and a clear consultation call-to-action."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.18422532,
+     "reranker_score": -1.18422532,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 3.27778,
+     "vector_score": 0.601078
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.23904085,
+     "reranker_score": -2.23904085,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 3.139357,
+     "vector_score": 0.436627
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.71988416,
+     "reranker_score": -2.71988416,
+     "rrf_score": 0.03030303,
+     "bm25_rank": 6,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.362272
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.59738255,
+     "reranker_score": -5.59738255,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 5.744435,
+     "vector_score": 0.408512
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.96449423,
+     "reranker_score": -5.96449423,
+     "rrf_score": 0.03030999,
+     "bm25_rank": 5,
+     "vector_rank": 7,
+     "bm25_score": 1.956735,
+     "vector_score": 0.31218
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 3.85,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_012",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "email": {
+     "format": "subject_and_body",
+     "subject": "A practical solution from Cedarline Studio (synthetic): Cedarline Board",
+     "text": "Hello,\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nRegards,\nCedarline Studio (synthetic)",
+     "visual_brief": "Optional email banner using only approved product information."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.72088575,
+     "reranker_score": -3.72088575,
+     "rrf_score": 0.03201844,
+     "bm25_rank": 4,
+     "vector_rank": 1,
+     "bm25_score": 5.316643,
+     "vector_score": 0.632644
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.97418928,
+     "reranker_score": -3.97418928,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 9.459643,
+     "vector_score": 0.416541
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.36068344,
+     "reranker_score": -4.36068344,
+     "rrf_score": 0.02964427,
+     "bm25_rank": 9,
+     "vector_rank": 6,
+     "bm25_score": 0.0,
+     "vector_score": 0.348079
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.37005568,
+     "reranker_score": -4.37005568,
+     "rrf_score": 0.03079839,
+     "bm25_rank": 3,
+     "vector_rank": 7,
+     "bm25_score": 5.558125,
+     "vector_score": 0.338362
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.50377083,
+     "reranker_score": -4.50377083,
+     "rrf_score": 0.03128055,
+     "bm25_rank": 6,
+     "vector_rank": 2,
+     "bm25_score": 2.429859,
+     "vector_score": 0.480725
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 2.48,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_013",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "format": "caption",
+     "text": "Sound familiar? Task owners, due dates and progress can be hard to track across separate notes.\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\n#CedarlineBoard",
+     "visual_brief": "Create a clean product-focused advertising image for Cedarline Board; show the product in a realistic Online setting, with no unsupported claims."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.64151466,
+     "reranker_score": -0.64151466,
+     "rrf_score": 0.03252247,
+     "bm25_rank": 2,
+     "vector_rank": 1,
+     "bm25_score": 5.698239,
+     "vector_score": 0.595277
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.23763382,
+     "reranker_score": -1.23763382,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 3.139357,
+     "vector_score": 0.442399
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.70564187,
+     "reranker_score": -1.70564187,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 7,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.394914
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.46897507,
+     "reranker_score": -4.46897507,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 3,
+     "vector_rank": 2,
+     "bm25_score": 5.083877,
+     "vector_score": 0.457181
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.99195957,
+     "reranker_score": -4.99195957,
+     "rrf_score": 0.02963126,
+     "bm25_rank": 8,
+     "vector_rank": 7,
+     "bm25_score": 0.952012,
+     "vector_score": 0.339945
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 5.67,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_014",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "whatsapp": {
+     "format": "short_message",
+     "text": "Hello, we’d like to introduce Cedarline Board.\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\nReply if you’d like to know more.",
+     "visual_brief": "Use a simple product image with one verified benefit and one CTA."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.36271477,
+     "reranker_score": -4.36271477,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 8.799085,
+     "vector_score": 0.468943
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.42082119,
+     "reranker_score": -4.42082119,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 7.737103,
+     "vector_score": 0.575661
+    },
+    {
+     "chunk_id": "profile:tone",
+     "text": "Communication tone: Professional and clear",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.tone",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.70712757,
+     "reranker_score": -4.70712757,
+     "rrf_score": 0.02837022,
+     "bm25_rank": 11,
+     "vector_rank": 10,
+     "bm25_score": 0.0,
+     "vector_score": 0.227016
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.7992363,
+     "reranker_score": -4.7992363,
+     "rrf_score": 0.02987737,
+     "bm25_rank": 9,
+     "vector_rank": 5,
+     "bm25_score": 0.0,
+     "vector_score": 0.382263
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.00978279,
+     "reranker_score": -5.00978279,
+     "rrf_score": 0.03128055,
+     "bm25_rank": 6,
+     "vector_rank": 2,
+     "bm25_score": 3.610306,
+     "vector_score": 0.481713
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 5.11,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_015",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "format": "post",
+     "text": "Cedarline Board is a web-based task board for small project teams.\n\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nLearn more from Cedarline Studio (synthetic).",
+     "visual_brief": "Create a professional Facebook product graphic for Cedarline Board, using brand-safe colours and a clear consultation call-to-action."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.22511002,
+     "reranker_score": -0.22511002,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.850404,
+     "vector_score": 0.603865
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.11772156,
+     "reranker_score": -1.11772156,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 4,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.463809
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.43817961,
+     "reranker_score": -1.43817961,
+     "rrf_score": 0.03030999,
+     "bm25_rank": 5,
+     "vector_rank": 7,
+     "bm25_score": 1.358669,
+     "vector_score": 0.363926
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.72862911,
+     "reranker_score": -3.72862911,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 5.083877,
+     "vector_score": 0.446083
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.10864162,
+     "reranker_score": -4.10864162,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 7,
+     "vector_rank": 6,
+     "bm25_score": 0.751857,
+     "vector_score": 0.376097
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 2.7,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_016",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "email": {
+     "format": "subject_and_body",
+     "subject": "A practical solution from Cedarline Studio (synthetic): Cedarline Board",
+     "text": "Hello,\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nRegards,\nCedarline Studio (synthetic)",
+     "visual_brief": "Optional email banner using only approved product information."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.16532183,
+     "reranker_score": -3.16532183,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 6.889268,
+     "vector_score": 0.635417
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.25125551,
+     "reranker_score": -3.25125551,
+     "rrf_score": 0.02941813,
+     "bm25_rank": 9,
+     "vector_rank": 7,
+     "bm25_score": 0.0,
+     "vector_score": 0.340048
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.58249235,
+     "reranker_score": -3.58249235,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 8.799085,
+     "vector_score": 0.469312
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.65333796,
+     "reranker_score": -3.65333796,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 5,
+     "vector_rank": 2,
+     "bm25_score": 3.561376,
+     "vector_score": 0.4825
+    },
+    {
+     "chunk_id": "profile:offer_price",
+     "text": "Offer or price: Request a guided product walkthrough",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.offer_price",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.66067982,
+     "reranker_score": -3.66067982,
+     "rrf_score": 0.03109932,
+     "bm25_rank": 1,
+     "vector_rank": 8,
+     "bm25_score": 14.00749,
+     "vector_score": 0.316095
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 5.89,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_017",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "format": "caption",
+     "text": "Sound familiar? Task owners, due dates and progress can be hard to track across separate notes.\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\n#CedarlineBoard",
+     "visual_brief": "Create a clean product-focused advertising image for Cedarline Board; show the product in a realistic Online setting, with no unsupported claims."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.55074817,
+     "reranker_score": -0.55074817,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 6.913295,
+     "vector_score": 0.584482
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.46932268,
+     "reranker_score": -1.46932268,
+     "rrf_score": 0.03100962,
+     "bm25_rank": 5,
+     "vector_rank": 4,
+     "bm25_score": 3.139357,
+     "vector_score": 0.44332
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.03610659,
+     "reranker_score": -2.03610659,
+     "rrf_score": 0.02963126,
+     "bm25_rank": 8,
+     "vector_rank": 7,
+     "bm25_score": 1.358669,
+     "vector_score": 0.361669
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.89290857,
+     "reranker_score": -4.89290857,
+     "rrf_score": 0.03105441,
+     "bm25_rank": 7,
+     "vector_rank": 2,
+     "bm25_score": 2.727555,
+     "vector_score": 0.449591
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.29086208,
+     "reranker_score": -5.29086208,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 5.083877,
+     "vector_score": 0.444179
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 5.49,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_018",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "whatsapp": {
+     "format": "short_message",
+     "text": "Hello, we’d like to introduce Cedarline Board.\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\nReply if you’d like to know more.",
+     "visual_brief": "Use a simple product image with one verified benefit and one CTA."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.60040355,
+     "reranker_score": -3.60040355,
+     "rrf_score": 0.0300905,
+     "bm25_rank": 8,
+     "vector_rank": 5,
+     "bm25_score": 2.360894,
+     "vector_score": 0.391515
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.89918947,
+     "reranker_score": -3.89918947,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 8.799085,
+     "vector_score": 0.447403
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.94411039,
+     "reranker_score": -3.94411039,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 5,
+     "vector_rank": 2,
+     "bm25_score": 4.790753,
+     "vector_score": 0.508338
+    },
+    {
+     "chunk_id": "profile:customer_problem",
+     "text": "Customer problem: Task owners, due dates and progress can be hard to track across separate notes",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.customer_problem",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.99542713,
+     "reranker_score": -3.99542713,
+     "rrf_score": 0.03083491,
+     "bm25_rank": 2,
+     "vector_rank": 8,
+     "bm25_score": 9.754831,
+     "vector_score": 0.31618
+    },
+    {
+     "chunk_id": "profile:tone",
+     "text": "Communication tone: Professional and clear",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.tone",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.28068733,
+     "reranker_score": -4.28068733,
+     "rrf_score": 0.02837022,
+     "bm25_rank": 11,
+     "vector_rank": 10,
+     "bm25_score": 0.0,
+     "vector_score": 0.241522
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 2.84,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_019",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "format": "caption",
+     "text": "Sound familiar? Task owners, due dates and progress can be hard to track across separate notes.\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\n#CedarlineBoard",
+     "visual_brief": "Create a clean product-focused advertising image for Cedarline Board; show the product in a realistic Online setting, with no unsupported claims."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.83725739,
+     "reranker_score": -0.83725739,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.850404,
+     "vector_score": 0.616628
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.73213232,
+     "reranker_score": -1.73213232,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 4,
+     "vector_rank": 2,
+     "bm25_score": 4.498027,
+     "vector_score": 0.523661
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.21568727,
+     "reranker_score": -2.21568727,
+     "rrf_score": 0.03100962,
+     "bm25_rank": 5,
+     "vector_rank": 4,
+     "bm25_score": 1.358669,
+     "vector_score": 0.451403
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.79878139,
+     "reranker_score": -4.79878139,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 5.744435,
+     "vector_score": 0.458004
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.3769083,
+     "reranker_score": -5.3769083,
+     "rrf_score": 0.02985075,
+     "bm25_rank": 7,
+     "vector_rank": 7,
+     "bm25_score": 0.751857,
+     "vector_score": 0.390852
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 2.81,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_020",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "format": "post",
+     "text": "Cedarline Board is a web-based task board for small project teams.\n\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nLearn more from Cedarline Studio (synthetic).",
+     "visual_brief": "Create a professional Facebook product graphic for Cedarline Board, using brand-safe colours and a clear consultation call-to-action."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.47623038,
+     "reranker_score": -3.47623038,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 9.459643,
+     "vector_score": 0.506631
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.87822866,
+     "reranker_score": -3.87822866,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 6.889268,
+     "vector_score": 0.659006
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.12007666,
+     "reranker_score": -4.12007666,
+     "rrf_score": 0.02941813,
+     "bm25_rank": 9,
+     "vector_rank": 7,
+     "bm25_score": 0.0,
+     "vector_score": 0.401412
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.5892086,
+     "reranker_score": -4.5892086,
+     "rrf_score": 0.03076923,
+     "bm25_rank": 5,
+     "vector_rank": 5,
+     "bm25_score": 4.553403,
+     "vector_score": 0.47561
+    },
+    {
+     "chunk_id": "profile:offer_price",
+     "text": "Offer or price: Request a guided product walkthrough",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.offer_price",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.64428616,
+     "reranker_score": -4.64428616,
+     "rrf_score": 0.03109932,
+     "bm25_rank": 1,
+     "vector_rank": 8,
+     "bm25_score": 15.301059,
+     "vector_score": 0.387628
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 3.32,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_021",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "format": "post",
+     "text": "Cedarline Board is a web-based task board for small project teams.\n\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nLearn more from Cedarline Studio (synthetic).",
+     "visual_brief": "Create a professional Facebook product graphic for Cedarline Board, using brand-safe colours and a clear consultation call-to-action."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": 0.21834701,
+     "reranker_score": 0.21834701,
+     "rrf_score": 0.03252247,
+     "bm25_rank": 2,
+     "vector_rank": 1,
+     "bm25_score": 6.382298,
+     "vector_score": 0.620879
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.6853109,
+     "reranker_score": -0.6853109,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 3.139357,
+     "vector_score": 0.450676
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.09687209,
+     "reranker_score": -1.09687209,
+     "rrf_score": 0.0298574,
+     "bm25_rank": 8,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.336234
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.14245176,
+     "reranker_score": -4.14245176,
+     "rrf_score": 0.03076923,
+     "bm25_rank": 5,
+     "vector_rank": 5,
+     "bm25_score": 3.112751,
+     "vector_score": 0.375862
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.34445477,
+     "reranker_score": -4.34445477,
+     "rrf_score": 0.03128055,
+     "bm25_rank": 6,
+     "vector_rank": 2,
+     "bm25_score": 2.727555,
+     "vector_score": 0.519817
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 2.58,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_022",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "email": {
+     "format": "subject_and_body",
+     "subject": "A practical solution from Cedarline Studio (synthetic): Cedarline Board",
+     "text": "Hello,\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nRegards,\nCedarline Studio (synthetic)",
+     "visual_brief": "Optional email banner using only approved product information."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.36704016,
+     "reranker_score": -4.36704016,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 5,
+     "vector_rank": 2,
+     "bm25_score": 4.790753,
+     "vector_score": 0.579188
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.4623251,
+     "reranker_score": -4.4623251,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 7,
+     "vector_rank": 6,
+     "bm25_score": 2.360894,
+     "vector_score": 0.345475
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.7777648,
+     "reranker_score": -4.7777648,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 8.421161,
+     "vector_score": 0.66171
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.03783703,
+     "reranker_score": -5.03783703,
+     "rrf_score": 0.03055037,
+     "bm25_rank": 4,
+     "vector_rank": 7,
+     "bm25_score": 5.558125,
+     "vector_score": 0.333344
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.08429098,
+     "reranker_score": -5.08429098,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 9.459643,
+     "vector_score": 0.452077
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 5.9,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_023",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "format": "caption",
+     "text": "Sound familiar? Task owners, due dates and progress can be hard to track across separate notes.\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\n#CedarlineBoard",
+     "visual_brief": "Create a clean product-focused advertising image for Cedarline Board; show the product in a realistic Online setting, with no unsupported claims."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.12308729,
+     "reranker_score": -1.12308729,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.850404,
+     "vector_score": 0.609713
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.84809184,
+     "reranker_score": -1.84809184,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 4,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.49935
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.22412443,
+     "reranker_score": -2.22412443,
+     "rrf_score": 0.03079839,
+     "bm25_rank": 7,
+     "vector_rank": 3,
+     "bm25_score": 1.358669,
+     "vector_score": 0.466631
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.95629311,
+     "reranker_score": -4.95629311,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 2,
+     "vector_rank": 5,
+     "bm25_score": 5.083877,
+     "vector_score": 0.404057
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.97415686,
+     "reranker_score": -4.97415686,
+     "rrf_score": 0.03053613,
+     "bm25_rank": 5,
+     "vector_rank": 6,
+     "bm25_score": 2.448394,
+     "vector_score": 0.367733
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 7.22,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_024",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "whatsapp": {
+     "format": "short_message",
+     "text": "Hello, we’d like to introduce Cedarline Board.\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\nReply if you’d like to know more.",
+     "visual_brief": "Use a simple product image with one verified benefit and one CTA."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.39913034,
+     "reranker_score": -4.39913034,
+     "rrf_score": 0.0298574,
+     "bm25_rank": 8,
+     "vector_rank": 6,
+     "bm25_score": 1.696537,
+     "vector_score": 0.326094
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.58204651,
+     "reranker_score": -4.58204651,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 6.889268,
+     "vector_score": 0.536386
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.73780775,
+     "reranker_score": -4.73780775,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 2,
+     "vector_rank": 5,
+     "bm25_score": 8.799085,
+     "vector_score": 0.401275
+    },
+    {
+     "chunk_id": "profile:customer_problem",
+     "text": "Customer problem: Task owners, due dates and progress can be hard to track across separate notes",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.customer_problem",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.92354774,
+     "reranker_score": -4.92354774,
+     "rrf_score": 0.02964427,
+     "bm25_rank": 6,
+     "vector_rank": 9,
+     "bm25_score": 3.243092,
+     "vector_score": 0.240456
+    },
+    {
+     "chunk_id": "profile:tone",
+     "text": "Communication tone: Professional and clear",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.tone",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.93842793,
+     "reranker_score": -4.93842793,
+     "rrf_score": 0.02837022,
+     "bm25_rank": 11,
+     "vector_rank": 10,
+     "bm25_score": 0.0,
+     "vector_score": 0.237947
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 4.39,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_025",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "format": "post",
+     "text": "Cedarline Board is a web-based task board for small project teams.\n\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nLearn more from Cedarline Studio (synthetic).",
+     "visual_brief": "Create a professional Facebook product graphic for Cedarline Board, using brand-safe colours and a clear consultation call-to-action."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.02026331,
+     "reranker_score": -0.02026331,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 3.27778,
+     "vector_score": 0.57475
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.34029022,
+     "reranker_score": -0.34029022,
+     "rrf_score": 0.03125,
+     "bm25_rank": 4,
+     "vector_rank": 4,
+     "bm25_score": 3.139357,
+     "vector_score": 0.395319
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.73778415,
+     "reranker_score": -0.73778415,
+     "rrf_score": 0.03030303,
+     "bm25_rank": 6,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.340614
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.31345892,
+     "reranker_score": -3.31345892,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 5.744435,
+     "vector_score": 0.409757
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.55252314,
+     "reranker_score": -3.55252314,
+     "rrf_score": 0.03030999,
+     "bm25_rank": 5,
+     "vector_rank": 7,
+     "bm25_score": 1.956735,
+     "vector_score": 0.322212
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 6.92,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_026",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "whatsapp": {
+     "format": "short_message",
+     "text": "Hello, we’d like to introduce Cedarline Board.\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\nReply if you’d like to know more.",
+     "visual_brief": "Use a simple product image with one verified benefit and one CTA."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "profile:tone",
+     "text": "Communication tone: Professional and clear",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.tone",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.49405503,
+     "reranker_score": -2.49405503,
+     "rrf_score": 0.02837022,
+     "bm25_rank": 11,
+     "vector_rank": 10,
+     "bm25_score": 0.0,
+     "vector_score": 0.197722
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.61761951,
+     "reranker_score": -2.61761951,
+     "rrf_score": 0.02987737,
+     "bm25_rank": 9,
+     "vector_rank": 5,
+     "bm25_score": 0.0,
+     "vector_score": 0.32499
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.68781018,
+     "reranker_score": -2.68781018,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 9.459643,
+     "vector_score": 0.390258
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.83386779,
+     "reranker_score": -2.83386779,
+     "rrf_score": 0.03079839,
+     "bm25_rank": 3,
+     "vector_rank": 7,
+     "bm25_score": 5.558125,
+     "vector_score": 0.289335
+    },
+    {
+     "chunk_id": "profile:offer_price",
+     "text": "Offer or price: Request a guided product walkthrough",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.offer_price",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.04467344,
+     "reranker_score": -3.04467344,
+     "rrf_score": 0.0308862,
+     "bm25_rank": 1,
+     "vector_rank": 9,
+     "bm25_score": 14.00749,
+     "vector_score": 0.235597
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 3.95,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_027",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "format": "caption",
+     "text": "Sound familiar? Task owners, due dates and progress can be hard to track across separate notes.\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\n#CedarlineBoard",
+     "visual_brief": "Create a clean product-focused advertising image for Cedarline Board; show the product in a realistic Online setting, with no unsupported claims."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.94589841,
+     "reranker_score": -0.94589841,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.850404,
+     "vector_score": 0.557764
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.56287956,
+     "reranker_score": -1.56287956,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 4,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.494605
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.06211352,
+     "reranker_score": -2.06211352,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 6,
+     "vector_rank": 7,
+     "bm25_score": 1.358669,
+     "vector_score": 0.411764
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.98293972,
+     "reranker_score": -4.98293972,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 5.083877,
+     "vector_score": 0.44651
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.58518124,
+     "reranker_score": -5.58518124,
+     "rrf_score": 0.03030999,
+     "bm25_rank": 7,
+     "vector_rank": 5,
+     "bm25_score": 0.952012,
+     "vector_score": 0.417077
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 6.52,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_028",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "email": {
+     "format": "subject_and_body",
+     "subject": "A practical solution from Cedarline Studio (synthetic): Cedarline Board",
+     "text": "Hello,\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nRegards,\nCedarline Studio (synthetic)",
+     "visual_brief": "Optional email banner using only approved product information."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "profile:location",
+     "text": "Location or market: Online",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.location",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.82166195,
+     "reranker_score": -4.82166195,
+     "rrf_score": 0.02964427,
+     "bm25_rank": 6,
+     "vector_rank": 9,
+     "bm25_score": 3.081707,
+     "vector_score": 0.277168
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.82407999,
+     "reranker_score": -4.82407999,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 8.799085,
+     "vector_score": 0.470329
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.82741165,
+     "reranker_score": -4.82741165,
+     "rrf_score": 0.0289916,
+     "bm25_rank": 10,
+     "vector_rank": 8,
+     "bm25_score": 0.0,
+     "vector_score": 0.391083
+    },
+    {
+     "chunk_id": "profile:restrictions",
+     "text": "Words or claims to avoid: Do not claim integrations, security certifications, uptime, pricing, or productivity results unless an approved source confirms them",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.restrictions",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.12689829,
+     "reranker_score": -5.12689829,
+     "rrf_score": 0.0279734,
+     "bm25_rank": 12,
+     "vector_rank": 11,
+     "bm25_score": 0.0,
+     "vector_score": 0.181639
+    },
+    {
+     "chunk_id": "profile:offer_price",
+     "text": "Offer or price: Request a guided product walkthrough",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.offer_price",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.21088028,
+     "reranker_score": -5.21088028,
+     "rrf_score": 0.03177806,
+     "bm25_rank": 1,
+     "vector_rank": 5,
+     "bm25_score": 14.00749,
+     "vector_score": 0.45831
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 4.07,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_029",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "format": "post",
+     "text": "Cedarline Board is a web-based task board for small project teams.\n\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nLearn more from Cedarline Studio (synthetic).",
+     "visual_brief": "Create a professional Facebook product graphic for Cedarline Board, using brand-safe colours and a clear consultation call-to-action."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": 0.64116544,
+     "reranker_score": 0.64116544,
+     "rrf_score": 0.03252247,
+     "bm25_rank": 2,
+     "vector_rank": 1,
+     "bm25_score": 6.382298,
+     "vector_score": 0.593184
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.67851079,
+     "reranker_score": -0.67851079,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 3.139357,
+     "vector_score": 0.444078
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.21714401,
+     "reranker_score": -1.21714401,
+     "rrf_score": 0.02964427,
+     "bm25_rank": 9,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.341709
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.00721598,
+     "reranker_score": -3.00721598,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 3,
+     "vector_rank": 4,
+     "bm25_score": 5.744435,
+     "vector_score": 0.429127
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.47903252,
+     "reranker_score": -3.47903252,
+     "rrf_score": 0.03076923,
+     "bm25_rank": 5,
+     "vector_rank": 5,
+     "bm25_score": 3.112751,
+     "vector_score": 0.382022
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 7.32,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_030",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "whatsapp": {
+     "format": "short_message",
+     "text": "Hello, we’d like to introduce Cedarline Board.\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\nReply if you’d like to know more.",
+     "visual_brief": "Use a simple product image with one verified benefit and one CTA."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.59224749,
+     "reranker_score": -3.59224749,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 9.459643,
+     "vector_score": 0.432827
+    },
+    {
+     "chunk_id": "profile:offer_price",
+     "text": "Offer or price: Request a guided product walkthrough",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.offer_price",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.10515928,
+     "reranker_score": -4.10515928,
+     "rrf_score": 0.03154496,
+     "bm25_rank": 1,
+     "vector_rank": 6,
+     "bm25_score": 14.00749,
+     "vector_score": 0.332123
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.25366211,
+     "reranker_score": -4.25366211,
+     "rrf_score": 0.0300905,
+     "bm25_rank": 8,
+     "vector_rank": 5,
+     "bm25_score": 2.360894,
+     "vector_score": 0.358033
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.26387024,
+     "reranker_score": -4.26387024,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 8.421161,
+     "vector_score": 0.571684
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.36022234,
+     "reranker_score": -4.36022234,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 5,
+     "vector_rank": 2,
+     "bm25_score": 4.790753,
+     "vector_score": 0.497493
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 5.02,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_031",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "format": "caption",
+     "text": "Sound familiar? Task owners, due dates and progress can be hard to track across separate notes.\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\n#CedarlineBoard",
+     "visual_brief": "Create a clean product-focused advertising image for Cedarline Board; show the product in a realistic Online setting, with no unsupported claims."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.00185907,
+     "reranker_score": -1.00185907,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.850404,
+     "vector_score": 0.518735
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.87944233,
+     "reranker_score": -1.87944233,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 3.139357,
+     "vector_score": 0.40253
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.40609574,
+     "reranker_score": -2.40609574,
+     "rrf_score": 0.03053613,
+     "bm25_rank": 5,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.337534
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.61307621,
+     "reranker_score": -5.61307621,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 5.083877,
+     "vector_score": 0.39099
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.82510948,
+     "reranker_score": -5.82510948,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 6,
+     "vector_rank": 7,
+     "bm25_score": 0.952012,
+     "vector_score": 0.327386
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 6.22,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_032",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "email": {
+     "format": "subject_and_body",
+     "subject": "A practical solution from Cedarline Studio (synthetic): Cedarline Board",
+     "text": "Hello,\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nRegards,\nCedarline Studio (synthetic)",
+     "visual_brief": "Optional email banner using only approved product information."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.2260561,
+     "reranker_score": -5.2260561,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 6.889268,
+     "vector_score": 0.5862
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.51999092,
+     "reranker_score": -5.51999092,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 8.799085,
+     "vector_score": 0.440109
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.62793016,
+     "reranker_score": -5.62793016,
+     "rrf_score": 0.02987737,
+     "bm25_rank": 9,
+     "vector_rank": 5,
+     "bm25_score": 0.0,
+     "vector_score": 0.380766
+    },
+    {
+     "chunk_id": "profile:tone",
+     "text": "Communication tone: Professional and clear",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.tone",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.66984749,
+     "reranker_score": -5.66984749,
+     "rrf_score": 0.02857726,
+     "bm25_rank": 11,
+     "vector_rank": 9,
+     "bm25_score": 0.0,
+     "vector_score": 0.208417
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.83531809,
+     "reranker_score": -5.83531809,
+     "rrf_score": 0.03055037,
+     "bm25_rank": 4,
+     "vector_rank": 7,
+     "bm25_score": 4.553403,
+     "vector_score": 0.369132
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 3.92,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_033",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "format": "post",
+     "text": "Cedarline Board is a web-based task board for small project teams.\n\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nLearn more from Cedarline Studio (synthetic).",
+     "visual_brief": "Create a professional Facebook product graphic for Cedarline Board, using brand-safe colours and a clear consultation call-to-action."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.36891976,
+     "reranker_score": -0.36891976,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 5.361036,
+     "vector_score": 0.628169
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.19098318,
+     "reranker_score": -1.19098318,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 4,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.471782
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.81143284,
+     "reranker_score": -1.81143284,
+     "rrf_score": 0.03053613,
+     "bm25_rank": 6,
+     "vector_rank": 5,
+     "bm25_score": 1.358669,
+     "vector_score": 0.368034
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.3161335,
+     "reranker_score": -4.3161335,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 5.744435,
+     "vector_score": 0.409662
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.81853676,
+     "reranker_score": -4.81853676,
+     "rrf_score": 0.03030999,
+     "bm25_rank": 5,
+     "vector_rank": 7,
+     "bm25_score": 1.956735,
+     "vector_score": 0.338723
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 4.0,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_034",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "email": {
+     "format": "subject_and_body",
+     "subject": "A practical solution from Cedarline Studio (synthetic): Cedarline Board",
+     "text": "Hello,\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nRegards,\nCedarline Studio (synthetic)",
+     "visual_brief": "Optional email banner using only approved product information."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.38982344,
+     "reranker_score": -4.38982344,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 9.459643,
+     "vector_score": 0.425437
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.4841423,
+     "reranker_score": -4.4841423,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 7.399899,
+     "vector_score": 0.680404
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.51894903,
+     "reranker_score": -4.51894903,
+     "rrf_score": 0.03077652,
+     "bm25_rank": 4,
+     "vector_rank": 6,
+     "bm25_score": 5.558125,
+     "vector_score": 0.353455
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.54938316,
+     "reranker_score": -4.54938316,
+     "rrf_score": 0.02919864,
+     "bm25_rank": 9,
+     "vector_rank": 8,
+     "bm25_score": 0.0,
+     "vector_score": 0.280181
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.79180145,
+     "reranker_score": -4.79180145,
+     "rrf_score": 0.03102453,
+     "bm25_rank": 6,
+     "vector_rank": 3,
+     "bm25_score": 2.429859,
+     "vector_score": 0.46847
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 3.17,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_035",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "format": "caption",
+     "text": "Sound familiar? Task owners, due dates and progress can be hard to track across separate notes.\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\n#CedarlineBoard",
+     "visual_brief": "Create a clean product-focused advertising image for Cedarline Board; show the product in a realistic Online setting, with no unsupported claims."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.90223175,
+     "reranker_score": -0.90223175,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.850404,
+     "vector_score": 0.539541
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.53326368,
+     "reranker_score": -1.53326368,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 4,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.444054
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.0721736,
+     "reranker_score": -2.0721736,
+     "rrf_score": 0.03053613,
+     "bm25_rank": 5,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.336472
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.07933426,
+     "reranker_score": -5.07933426,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 5.083877,
+     "vector_score": 0.387842
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.20131493,
+     "reranker_score": -5.20131493,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 6,
+     "vector_rank": 7,
+     "bm25_score": 0.952012,
+     "vector_score": 0.314633
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 5.14,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_036",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "whatsapp": {
+     "format": "short_message",
+     "text": "Hello, we’d like to introduce Cedarline Board.\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\nReply if you’d like to know more.",
+     "visual_brief": "Use a simple product image with one verified benefit and one CTA."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "profile:tone",
+     "text": "Communication tone: Professional and clear",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.tone",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.36291361,
+     "reranker_score": -4.36291361,
+     "rrf_score": 0.02857726,
+     "bm25_rank": 11,
+     "vector_rank": 9,
+     "bm25_score": 0.0,
+     "vector_score": 0.223845
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.49294901,
+     "reranker_score": -4.49294901,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 6.889268,
+     "vector_score": 0.510626
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.55522156,
+     "reranker_score": -4.55522156,
+     "rrf_score": 0.02987737,
+     "bm25_rank": 9,
+     "vector_rank": 5,
+     "bm25_score": 0.0,
+     "vector_score": 0.323403
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.57281494,
+     "reranker_score": -4.57281494,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 8.799085,
+     "vector_score": 0.383927
+    },
+    {
+     "chunk_id": "profile:offer_price",
+     "text": "Offer or price: Request a guided product walkthrough",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.offer_price",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.79585314,
+     "reranker_score": -4.79585314,
+     "rrf_score": 0.03109932,
+     "bm25_rank": 1,
+     "vector_rank": 8,
+     "bm25_score": 14.00749,
+     "vector_score": 0.277138
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 4.62,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_037",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "email": {
+     "format": "subject_and_body",
+     "subject": "A practical solution from Cedarline Studio (synthetic): Cedarline Board",
+     "text": "Hello,\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nRegards,\nCedarline Studio (synthetic)",
+     "visual_brief": "Optional email banner using only approved product information."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.55444562,
+     "reranker_score": -0.55444562,
+     "rrf_score": 0.03252247,
+     "bm25_rank": 2,
+     "vector_rank": 1,
+     "bm25_score": 6.382298,
+     "vector_score": 0.565297
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.80005813,
+     "reranker_score": -1.80005813,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 3.139357,
+     "vector_score": 0.438704
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -2.24421906,
+     "reranker_score": -2.24421906,
+     "rrf_score": 0.0298574,
+     "bm25_rank": 8,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.377925
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.41005993,
+     "reranker_score": -5.41005993,
+     "rrf_score": 0.03076923,
+     "bm25_rank": 5,
+     "vector_rank": 5,
+     "bm25_score": 3.112751,
+     "vector_score": 0.391508
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.54344416,
+     "reranker_score": -5.54344416,
+     "rrf_score": 0.03128055,
+     "bm25_rank": 6,
+     "vector_rank": 2,
+     "bm25_score": 2.727555,
+     "vector_score": 0.455255
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 6.79,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_038",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "whatsapp": {
+     "format": "short_message",
+     "text": "Hello, we’d like to introduce Cedarline Board.\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\nReply if you’d like to know more.",
+     "visual_brief": "Use a simple product image with one verified benefit and one CTA."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.27335262,
+     "reranker_score": -5.27335262,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 8.421161,
+     "vector_score": 0.497988
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.64685345,
+     "reranker_score": -5.64685345,
+     "rrf_score": 0.03030999,
+     "bm25_rank": 7,
+     "vector_rank": 5,
+     "bm25_score": 2.360894,
+     "vector_score": 0.374193
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.78986359,
+     "reranker_score": -5.78986359,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 5,
+     "vector_rank": 2,
+     "bm25_score": 4.790753,
+     "vector_score": 0.493475
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -5.9751668,
+     "reranker_score": -5.9751668,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 9.459643,
+     "vector_score": 0.434048
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -6.63361549,
+     "reranker_score": -6.63361549,
+     "rrf_score": 0.03077652,
+     "bm25_rank": 4,
+     "vector_rank": 6,
+     "bm25_score": 5.558125,
+     "vector_score": 0.334023
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 3.71,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_039",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "format": "post",
+     "text": "Cedarline Board is a web-based task board for small project teams.\n\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\nLearn more from Cedarline Studio (synthetic).",
+     "visual_brief": "Create a professional Facebook product graphic for Cedarline Board, using brand-safe colours and a clear consultation call-to-action."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.16864245,
+     "reranker_score": -0.16864245,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.850404,
+     "vector_score": 0.570891
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -0.76400584,
+     "reranker_score": -0.76400584,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 4,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.411305
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -1.19053137,
+     "reranker_score": -1.19053137,
+     "rrf_score": 0.03053613,
+     "bm25_rank": 5,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.332621
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.8117156,
+     "reranker_score": -3.8117156,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 6,
+     "vector_rank": 7,
+     "bm25_score": 0.952012,
+     "vector_score": 0.317264
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.83496475,
+     "reranker_score": -3.83496475,
+     "rrf_score": 0.03030999,
+     "bm25_rank": 7,
+     "vector_rank": 5,
+     "bm25_score": 0.751857,
+     "vector_score": 0.37163
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 5.34,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  },
+  {
+   "case_id": "holdout_v2_040",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "format": "caption",
+     "text": "Sound familiar? Task owners, due dates and progress can be hard to track across separate notes.\n\nCedarline Board is a web-based task board for small project teams.\nTasks, owners, due dates and status appear on one shared board.\n\nRequest a guided product walkthrough.\n\n#CedarlineBoard",
+     "visual_brief": "Create a clean product-focused advertising image for Cedarline Board; show the product in a realistic Online setting, with no unsupported claims."
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.90224171,
+     "reranker_score": -3.90224171,
+     "rrf_score": 0.02941813,
+     "bm25_rank": 9,
+     "vector_rank": 7,
+     "bm25_score": 0.0,
+     "vector_score": 0.339433
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -3.99564576,
+     "reranker_score": -3.99564576,
+     "rrf_score": 0.03100962,
+     "bm25_rank": 4,
+     "vector_rank": 5,
+     "bm25_score": 4.553403,
+     "vector_score": 0.347545
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.05664825,
+     "reranker_score": -4.05664825,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 8.799085,
+     "vector_score": 0.432388
+    },
+    {
+     "chunk_id": "profile:offer_price",
+     "text": "Offer or price: Request a guided product walkthrough",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.offer_price",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.23318958,
+     "reranker_score": -4.23318958,
+     "rrf_score": 0.03109932,
+     "bm25_rank": 1,
+     "vector_rank": 8,
+     "bm25_score": 14.00749,
+     "vector_score": 0.278939
+    },
+    {
+     "chunk_id": "profile:customer_problem",
+     "text": "Customer problem: Task owners, due dates and progress can be hard to track across separate notes",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.customer_problem",
+     "source_date": "2026-12-01T16:34:16+05:30",
+     "score": -4.48979235,
+     "reranker_score": -4.48979235,
+     "rrf_score": 0.02941813,
+     "bm25_rank": 7,
+     "vector_rank": 9,
+     "bm25_score": 1.850917,
+     "vector_score": 0.209448
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 6.59,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificat"
+  }
+ ]
+}

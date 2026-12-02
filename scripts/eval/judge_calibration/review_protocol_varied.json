@@ -1,0 +1,8 @@
+{
+  "reviewers": ["Aniket", "Kisalaya"],
+  "independent": true,
+  "blind_to_judge_ratings": true,
+  "confirmed_by": "project team",
+  "confirmation_date": "2026-12-01",
+  "note": "The project team confirmed both reviewers labeled independently before seeing judge ratings."
+}

@@ -1,0 +1,23 @@
+{
+  "note": "Public-fact demo fixture summarized from Decathlon India's official website. Not an endorsement or an official Decathlon asset; verify current details before external use.",
+  "company_profile": {
+    "company_name": "Decathlon Sports India",
+    "brand_name": "Decathlon",
+    "products": "Sporting goods, sportswear, and equipment for multiple sports",
+    "target_customer": "People looking for equipment or apparel for sports and fitness activities",
+    "customer_problem": "People starting or continuing a sport may need to find relevant equipment and apparel",
+    "usp": "The India website presents products across many sports and lists services for schools, corporates, and sports clubs",
+    "offer_price": "Invite customers to browse the current catalogue or find a store; no price or discount is supplied",
+    "location": "India",
+    "tone": "Practical, energetic, and inclusive",
+    "restrictions": "Do not promise health outcomes, injury prevention, product performance, stock, delivery times, return eligibility, price, discount, or service availability unless a current approved source supports the specific claim"
+  },
+  "source_text": "Decathlon Sports India's official website presents sporting goods, sportswear, and equipment for multiple sports. Its India site also lists services for schools, corporates, and sports clubs. This demo summary does not establish current stock, price, delivery or return terms, product performance, health outcomes, or service availability.",
+  "sources": [
+    {
+      "source_ref": "https://www.decathlon.in/",
+      "source_date": "2026-12-01",
+      "text": "Official Decathlon Sports India website. Public facts summarized for this demo: the site offers sporting goods, sportswear, and equipment across multiple sports and lists services for schools, corporates, and sports clubs."
+    }
+  ]
+}

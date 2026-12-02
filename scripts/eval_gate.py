@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 
@@ -9,7 +10,14 @@ from marketmind.evaluation import run_evaluation
 
 
 def main() -> int:
-    report = run_evaluation()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--development-only",
+        action="store_true",
+        help="Validate the committed development checks without requiring the separately distributed protected holdout.",
+    )
+    args = parser.parse_args()
+    report = run_evaluation(development_only=args.development_only)
     print(
         json.dumps(
             {
@@ -19,6 +27,7 @@ def main() -> int:
                     "golden_allowed_rate",
                     "development_cases",
                     "held_out_cases",
+                    "holdout_contents_verified",
                     "split_valid",
                     "split_errors",
                     "minimum_pass_rate",

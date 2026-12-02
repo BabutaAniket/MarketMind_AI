@@ -30,6 +30,7 @@ Open <http://127.0.0.1:8000> and create a demo-only account with a password of a
 - Create/sign in to the demo account before the presentation.
 - Keep just one browser tab open and set zoom to 100%.
 - Use the sample company. Do not enter real customer information.
+- For a new campaign workflow, explicitly load/review the sample or previous profile and click **Save knowledge** again. Old account knowledge is not automatically active.
 - Check the model status before deciding whether to show AI generation. Use only the synthetic sample for a remote provider.
 - If no model is ready, leave model generation off and demonstrate the deterministic template route; do not describe those drafts as model-generated.
 - If a model is configured, enable the campaign model option and verify that the UI reports AI generation with passage citations. If generation fails, stop and show the error rather than claiming success.
@@ -87,11 +88,11 @@ Review the channel draft, its claim citations, and the supporting company facts.
 
 ### 5. Review the exact campaign — 1 minute
 
-**Show:** Continue to approval. Review the campaign summary, every included draft, and the evidence. Edit one channel and save the edit, then review the changed version and approve it.
+**Show:** Continue to approval. Review the campaign summary, every included draft, and the evidence. Edit one channel and save the edit, then review the changed version and approve it. Open **More tools → Channel simulator** and show the current campaign's local receipt labeled **SIMULATED - NOT SENT**, distinct from older workspace history.
 
 **Say:**
 
-> Approval is bound to the exact version shown. Editing it requires a fresh approval. This only records a mock action; nothing is published or sent.
+> Approval is bound to the exact version shown. Editing it requires a fresh approval. The approved draft appears in a local channel simulator; this does not contact Instagram, Facebook, email or a CRM.
 
 ### 6. Show optional tools — 1 minute
 

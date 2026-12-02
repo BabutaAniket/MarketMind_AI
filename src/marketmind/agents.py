@@ -11,15 +11,17 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from marketmind.claim_support import support_report
 from marketmind.guardrails import check_output
 from marketmind.llm_client import chat
+from marketmind.mcp.knowledge_server import mcp as knowledge_server
 from marketmind.memory_store import relevant_approved_lessons
 from marketmind.settings import PROMPTS_FILE, load_config
+from marketmind.tools.gateway import configured_server, invoke_tool
 
 
 @dataclass
@@ -39,6 +41,7 @@ class InvalidModelOutput(ModelGenerationError):
 
 
 MAX_GENERATION_ATTEMPTS = 2
+MAX_REACT_TOOL_CALLS = 2
 
 
 class GroundedClaim(BaseModel):
@@ -54,6 +57,24 @@ class StrategyOutput(BaseModel):
     angle: str = Field(min_length=1, max_length=500)
     audience_message: str = Field(min_length=1, max_length=500)
     claims: list[GroundedClaim] = Field(default_factory=list, max_length=10)
+
+
+class StrategyTurn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    action: Literal["search", "final"] = "final"
+    query: str = Field(default="", max_length=300)
+    angle: str = Field(default="", max_length=500)
+    audience_message: str = Field(default="", max_length=500)
+    claims: list[dict[str, Any]] = Field(default_factory=list, max_length=10)
+
+
+@dataclass
+class ReactStrategyResult:
+    message: AgentMessage
+    evidence: list[dict[str, Any]]
+    tool_calls: list[dict[str, Any]]
+    trace: list[dict[str, Any]]
 
 
 class GeneratedDraft(BaseModel):
@@ -224,6 +245,100 @@ def strategy_agent(context: dict, *, use_llm: bool = False) -> AgentMessage:
             "must_verify": ["price", "performance claims", "certifications", "customer numbers"],
         },
     )
+
+
+def react_strategy_agent(
+    context: dict,
+    *,
+    use_llm: bool = False,
+    prior_tool_calls: int = 0,
+) -> ReactStrategyResult:
+    """Run a bounded strategy-specialist think/search/observe loop using read-only knowledge search."""
+    evidence = list(context.get("evidence", []))
+    if not use_llm:
+        return ReactStrategyResult(strategy_agent(context), evidence, [], [])
+
+    trace: list[dict[str, Any]] = []
+    tool_calls: list[dict[str, Any]] = []
+    tool_searches = 0
+    while True:
+        raw = _prompt(
+            "strategy_specialist",
+            {
+                "request": context.get("inputs", {}),
+                "company_context": context.get("company_context", {}),
+                "evidence": evidence,
+                "tool_observations": trace,
+                "allowed_tools": ["search_company_knowledge"],
+                "tool_calls_remaining": MAX_REACT_TOOL_CALLS - tool_searches,
+            },
+        )
+        try:
+            turn = StrategyTurn.model_validate(raw)
+        except ValidationError as exc:
+            raise InvalidModelOutput(f"The strategy specialist returned an invalid ReAct step: {exc}") from exc
+
+        if turn.action == "search":
+            query = turn.query.strip()
+            if not query:
+                raise InvalidModelOutput("The strategy specialist requested a knowledge search without a query.")
+            if tool_searches >= MAX_REACT_TOOL_CALLS:
+                raise InvalidModelOutput("The strategy specialist exceeded its bounded knowledge-search budget.")
+            result, event = invoke_tool(
+                "research",
+                configured_server("knowledge", knowledge_server),
+                "search_company_knowledge",
+                {"query": query, "limit": 5},
+                prior_calls=prior_tool_calls + len(tool_calls),
+            )
+            tool_calls.append(event)
+            if not result.get("ok"):
+                raise ModelGenerationError(
+                    f"The strategy specialist's knowledge search failed: {result.get('error', 'unknown tool error')}"
+                )
+            new_evidence = result.get("results", [])
+            known_ids = {str(item.get("chunk_id")) for item in evidence}
+            added = [item for item in new_evidence if str(item.get("chunk_id")) not in known_ids]
+            evidence.extend(added)
+            trace.append(
+                {
+                    "action": "search",
+                    "query": query,
+                    "observation": [
+                        {"chunk_id": item.get("chunk_id"), "text": item.get("text")}
+                        for item in new_evidence
+                    ],
+                }
+            )
+            tool_searches += 1
+            continue
+
+        normalized = _drop_unsupported_claims(
+            {
+                "angle": turn.angle,
+                "audience_message": turn.audience_message,
+                "claims": turn.claims,
+            },
+            evidence,
+        )
+        try:
+            output = StrategyOutput.model_validate(normalized)
+        except ValidationError as exc:
+            raise InvalidModelOutput(f"The strategy specialist's final ReAct step was invalid: {exc}") from exc
+        if not output.angle.strip() or not output.audience_message.strip():
+            raise InvalidModelOutput("The strategy specialist's final ReAct step must include an angle and audience message.")
+        _validate_source_ids(output.claims, evidence)
+        _validate_support(output.claims, evidence)
+        return ReactStrategyResult(
+            AgentMessage(
+                "strategy_agent",
+                "evidence-grounded campaign strategy",
+                {**output.model_dump(), "model": _model_name()},
+            ),
+            evidence,
+            tool_calls,
+            trace,
+        )
 
 
 def content_agent(context: dict, strategy: AgentMessage, *, use_llm: bool = False) -> AgentMessage:

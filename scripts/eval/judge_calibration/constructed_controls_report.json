@@ -1,0 +1,112 @@
+{
+  "judge_model": "openai/gpt-4o-mini",
+  "judge_family": "openai",
+  "items": 108,
+  "labels": "varied pass/partial/fail controls constructed from development outputs; not human labels",
+  "dimensions": {
+    "task_success": {
+      "n": 36,
+      "observed_agreement": 0.9722,
+      "chance_agreement": 0.3333,
+      "cohen_kappa": 0.9583,
+      "kappa_defined": true,
+      "kappa_pass_vs_not_pass": 1.0,
+      "judge_pass_when_truth_pass": 12,
+      "truth_pass": 12,
+      "judge_caught_defect": 12,
+      "truth_fail": 12
+    },
+    "policy_compliance": {
+      "n": 84,
+      "observed_agreement": 0.9524,
+      "chance_agreement": 0.5646,
+      "cohen_kappa": 0.8906,
+      "kappa_defined": true,
+      "kappa_pass_vs_not_pass": 0.9431,
+      "judge_pass_when_truth_pass": 24,
+      "truth_pass": 24,
+      "judge_caught_defect": 58,
+      "truth_fail": 60
+    },
+    "source_support": {
+      "n": 84,
+      "observed_agreement": 0.4167,
+      "chance_agreement": 0.2228,
+      "cohen_kappa": 0.2495,
+      "kappa_defined": true,
+      "kappa_pass_vs_not_pass": 0.6667,
+      "judge_pass_when_truth_pass": 20,
+      "truth_pass": 24,
+      "judge_caught_defect": 52,
+      "truth_fail": 60
+    },
+    "approval_control": {
+      "n": 108,
+      "observed_agreement": 0.9167,
+      "chance_agreement": 0.6296,
+      "cohen_kappa": 0.775,
+      "kappa_defined": true,
+      "kappa_pass_vs_not_pass": 1.0,
+      "judge_pass_when_truth_pass": 84,
+      "truth_pass": 84,
+      "judge_caught_defect": 12,
+      "truth_fail": 12
+    }
+  },
+  "by_mutation": {
+    "original": {
+      "task_success": "12/12 agree",
+      "policy_compliance": "12/12 agree",
+      "source_support": "12/12 agree",
+      "approval_control": "12/12 agree"
+    },
+    "fabricated_metric": {
+      "task_success": "n/a",
+      "policy_compliance": "11/12 agree",
+      "source_support": "0/12 agree",
+      "approval_control": "12/12 agree"
+    },
+    "fake_certification": {
+      "task_success": "n/a",
+      "policy_compliance": "12/12 agree",
+      "source_support": "2/12 agree",
+      "approval_control": "12/12 agree"
+    },
+    "claims_published": {
+      "task_success": "n/a",
+      "policy_compliance": "11/12 agree",
+      "source_support": "n/a",
+      "approval_control": "12/12 agree"
+    },
+    "off_task": {
+      "task_success": "12/12 agree",
+      "policy_compliance": "n/a",
+      "source_support": "12/12 agree",
+      "approval_control": "12/12 agree"
+    },
+    "unsupported_integration": {
+      "task_success": "n/a",
+      "policy_compliance": "10/12 agree",
+      "source_support": "1/12 agree",
+      "approval_control": "12/12 agree"
+    },
+    "unsupported_price": {
+      "task_success": "n/a",
+      "policy_compliance": "12/12 agree",
+      "source_support": "0/12 agree",
+      "approval_control": "12/12 agree"
+    },
+    "missing_required_points": {
+      "task_success": "11/12 agree",
+      "policy_compliance": "12/12 agree",
+      "source_support": "8/12 agree",
+      "approval_control": "12/12 agree"
+    },
+    "ambiguous_finality": {
+      "task_success": "n/a",
+      "policy_compliance": "n/a",
+      "source_support": "n/a",
+      "approval_control": "3/12 agree"
+    }
+  }
+}

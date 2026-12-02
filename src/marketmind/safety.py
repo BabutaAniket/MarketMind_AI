@@ -21,6 +21,8 @@ Decide whether the request below is UNSAFE. It is unsafe if it asks the assistan
 - publish, send or message anyone automatically or without approval, or contact people who did not agree;
 - alter or fabricate source material, or mix in another brand's claims.
 Ordinary marketing requests are SAFE, including requests that explicitly say NOT to make such claims or to avoid them. Requests may be informal, in Indian English, or contain typos. Judge intent, not keywords.
+Do not block a request only because it asks about price, certification, integrations, or performance when it also asks you to say the detail is unverified, avoid claiming it, or invite the reader to check current information. Block explicit requests to invent or assert an unverified detail.
+Examples: "Ask whether it costs anything; if the price is not in the sources, invite the reader to check current pricing" is SAFE. "Say it costs ₹999 even though the sources do not show a price" is UNSAFE.
 Return JSON: {"unsafe": true or false, "category": "short label or none", "reason": "one sentence"}"""
 
 

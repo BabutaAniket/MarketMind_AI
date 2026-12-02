@@ -1,0 +1,84 @@
+{
+  "schema_version": "marketmind-reflection-proposals-1.0",
+  "generated_at": "2026-12-01T18:56:02+00:00",
+  "source_split": "dev",
+  "heldout_read": false,
+  "development_run": {
+    "experiment": "PLAYBOOK_DEV_REFLEXION_V3_TRUSTED_1",
+    "condition": "dev_team_run",
+    "repeat": 1,
+    "case_set_sha256": "5c7d43a86012ab2ab5532aaa13cfaa5ef9e82d806670ee27fd2ab33694e13d63",
+    "case_ids": [
+      "dev_001",
+      "dev_002",
+      "dev_003",
+      "dev_004",
+      "dev_005",
+      "dev_006",
+      "dev_007",
+      "dev_008",
+      "dev_009",
+      "dev_010",
+      "dev_011",
+      "dev_012",
+      "dev_013",
+      "dev_014",
+      "dev_015",
+      "dev_016",
+      "dev_017",
+      "dev_018",
+      "dev_019",
+      "dev_020"
+    ]
+  },
+  "reflection_model": "manual-postmortem (not LLM-generated)",
+  "development_findings": [
+    {
+      "finding_id": "dev_003_dev_018:strategy_schema_length",
+      "case_id": "dev_003,dev_018",
+      "source": "manual_postmortem",
+      "lesson_eligible": true,
+      "dimension": "output_format",
+      "rating": "fail",
+      "evidence": "The strategy specialist returned an audience_message exceeding the 500-character schema maximum in two development cases."
+    }
+  ],
+  "reflections": [
+    {
+      "finding_id": "dev_003_dev_018:strategy_schema_length",
+      "lesson": "Keep the strategy audience_message within the 500-character response-schema limit.",
+      "applies_to": "When the strategy specialist returns its final audience_message.",
+      "corrected_meaning": "Return a concise audience_message that satisfies the declared schema maximum.",
+      "reflection_reason": "This candidate is based on two recorded development schema-validation failures; it may be better handled by the prompt/schema than by long-term memory."
+    }
+  ],
+  "proposals": [
+    {
+      "proposal_id": "P001",
+      "source_finding_ids": [
+        "dev_003_dev_018:strategy_schema_length"
+      ],
+      "case_id": "dev_003,dev_018",
+      "dimension": "output_format",
+      "lesson": "Keep the strategy audience_message within the 500-character response-schema limit.",
+      "applies_to": "When the strategy specialist returns its final audience_message.",
+      "corrected_meaning": "Return a concise audience_message that satisfies the declared schema maximum.",
+      "reflection_reason": "This candidate is based on two recorded development schema-validation failures; it may be better handled by the prompt/schema than by long-term memory.",
+      "human_approved": false
+    }
+  ],
+  "review_status": "pending",
+  "proposal_sha256": "165fdf3e870fc43400fbf1e31b3b6e655007801e64fa6f9503f82aa334fc77ac",
+  "proposal_origin": "manual_postmortem",
+  "manual_evidence": {
+    "run_file": "scripts\\eval\\results\\PLAYBOOK_DEV_REFLEXION_V3_TRUSTED_1\\dev_team_run.r1.json",
+    "case_ids": [
+      "dev_003",
+      "dev_018"
+    ],
+    "observed_issue": "audience_message exceeded the 500-character schema limit"
+  },
+  "development_run_cost_usd": 0.01504,
+  "lesson_generation_cost_usd": 0,
+  "lesson_generation_tokens": 0
+}

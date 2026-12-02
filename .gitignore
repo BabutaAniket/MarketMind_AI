@@ -2,6 +2,9 @@ __pycache__/
 *.py[cod]
 .venv/
 .idea/
+node_modules/
+/work/
+/MarketMind_AI_Showcase_*/work/
 .env
 .pytest_cache/
 .ruff_cache/
@@ -12,6 +15,8 @@ data/input/*
 !data/input/.gitkeep
 data/output/*
 !data/output/.gitkeep
+data/evaluation_holdout/
+data/evaluation_admin/
 eval/generation_progress.json
 eval/generation_debug.log
 eval/guardrail_report.json

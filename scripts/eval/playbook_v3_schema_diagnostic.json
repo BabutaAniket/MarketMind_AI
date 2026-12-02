@@ -1,0 +1,30 @@
+{
+  "version": 3,
+  "frozen": true,
+  "frozen_at": "2026-12-01T19:01:50+00:00",
+  "source_split": "dev",
+  "heldout_read": false,
+  "development_case_set_sha256": "5c7d43a86012ab2ab5532aaa13cfaa5ef9e82d806670ee27fd2ab33694e13d63",
+  "proposal_sha256": "165fdf3e870fc43400fbf1e31b3b6e655007801e64fa6f9503f82aa334fc77ac",
+  "reviewer": "Aniket",
+  "review_complete": true,
+  "lesson_generation_cost_usd": 0,
+  "lesson_generation_tokens": 0,
+  "development_run_cost_usd": 0.01504,
+  "lessons": [],
+  "rejected_lessons": [
+    {
+      "proposal_id": "P001",
+      "source_finding_ids": [
+        "dev_003_dev_018:strategy_schema_length"
+      ],
+      "lesson": "Keep the strategy audience_message within the 500-character response-schema limit.",
+      "applies_to": "When the strategy specialist returns its final audience_message.",
+      "decision": "rejected",
+      "rejection_reason": "This is a fixed output-schema constraint, not reusable marketing guidance; enforce it in the prompt/schema rather than long-term memory.",
+      "reviewer": "Aniket",
+      "rejected_at": "2026-12-01T19:01:03+00:00"
+    }
+  ],
+  "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

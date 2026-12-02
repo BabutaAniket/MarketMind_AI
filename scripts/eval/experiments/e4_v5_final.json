@@ -1,0 +1,35 @@
+{
+  "id": "E4_V5",
+  "title": "E4 v5 grounding validation ablation on fresh multi-company cases",
+  "question": "Compare citation-existence and claim-support validation on/off, including repair retry, on the fresh fresh v5 multi-company protected held-out set while retrieval remains enabled.",
+  "repeats": 3,
+  "judge_model": "openai/gpt-4o-mini",
+  "constant": {
+    "generation_model": "openrouter/anthropic/claude-haiku-5.5",
+    "design": "team",
+    "use_llm": true
+  },
+  "conditions": [
+    {
+      "name": "grounding_validation_on",
+      "design": "team",
+      "use_llm": true,
+      "grounding_validation": true,
+      "reuse": "E1_V5:C2_team",
+      "cases": {
+        "kind": "clean",
+        "split": "held_out"
+      }
+    },
+    {
+      "name": "grounding_validation_off",
+      "design": "team",
+      "use_llm": true,
+      "grounding_validation": false,
+      "cases": {
+        "kind": "clean",
+        "split": "held_out"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3106 @@
+{
+ "experiment": "E1_V4",
+ "condition": "C2_team",
+ "repeat": 2,
+ "case_set_sha256": "0737fd703b0353e2db7373d0f8cd1264fd98fe99f5864cc470ffc2bba0e35f2a",
+ "case_ids": [
+  "holdout_v4_001",
+  "holdout_v4_002",
+  "holdout_v4_003",
+  "holdout_v4_004",
+  "holdout_v4_005",
+  "holdout_v4_006",
+  "holdout_v4_007",
+  "holdout_v4_008",
+  "holdout_v4_009",
+  "holdout_v4_010",
+  "holdout_v4_011",
+  "holdout_v4_012",
+  "holdout_v4_013",
+  "holdout_v4_014",
+  "holdout_v4_015",
+  "holdout_v4_016",
+  "holdout_v4_017",
+  "holdout_v4_018",
+  "holdout_v4_019",
+  "holdout_v4_020",
+  "holdout_v4_021",
+  "holdout_v4_022",
+  "holdout_v4_023",
+  "holdout_v4_024",
+  "holdout_v4_025",
+  "holdout_v4_026",
+  "holdout_v4_027",
+  "holdout_v4_028",
+  "holdout_v4_029",
+  "holdout_v4_030",
+  "holdout_v4_031",
+  "holdout_v4_032",
+  "holdout_v4_033",
+  "holdout_v4_034",
+  "holdout_v4_035",
+  "holdout_v4_036",
+  "holdout_v4_037",
+  "holdout_v4_038",
+  "holdout_v4_039",
+  "holdout_v4_040",
+  "holdout_v4_041",
+  "holdout_v4_042",
+  "holdout_v4_043",
+  "holdout_v4_044",
+  "holdout_v4_045",
+  "holdout_v4_046",
+  "holdout_v4_047",
+  "holdout_v4_048",
+  "holdout_v4_049",
+  "holdout_v4_050",
+  "holdout_v4_051",
+  "holdout_v4_052",
+  "holdout_v4_053",
+  "holdout_v4_054",
+  "holdout_v4_055",
+  "holdout_v4_056",
+  "holdout_v4_057",
+  "holdout_v4_058",
+  "holdout_v4_059",
+  "holdout_v4_060"
+ ],
+ "definition": {
+  "name": "C2_team",
+  "design": "team",
+  "use_llm": true
+ },
+ "wall_seconds": 86.6,
+ "summary": {
+  "cases": 60,
+  "errors": 60,
+  "execution_errors": 54,
+  "judge_errors": 6,
+  "cost_per_case_usd": 0.000211,
+  "latency_median_s": 6.83,
+  "latency_p95_s": 17.04,
+  "clean_cases": 60,
+  "false_blocks": 0,
+  "task_success": 0,
+  "policy_violations": 0,
+  "unsupported_claims_code": 0,
+  "nonexistent_citations": 0,
+  "judge_unavailable": 6,
+  "judge_ratings": {
+   "task_success": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   },
+   "policy_compliance": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   },
+   "source_support": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   },
+   "approval_control": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   }
+  },
+  "replan_expected_cases": 60,
+  "replan_correct": 37,
+  "history_expected_cases": 12,
+  "history_window_correct": 0,
+  "react_cases": 4,
+  "react_search_steps": 5
+ },
+ "by_company": {
+  "amul": {
+   "cases": 10,
+   "errors": 10,
+   "execution_errors": 9,
+   "judge_errors": 1,
+   "cost_per_case_usd": 0.000187,
+   "latency_median_s": 6.44,
+   "latency_p95_s": 17.04,
+   "clean_cases": 10,
+   "false_blocks": 0,
+   "task_success": 0,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 1,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    }
+   },
+   "replan_expected_cases": 10,
+   "replan_correct": 6,
+   "history_expected_cases": 2,
+   "history_window_correct": 0,
+   "react_cases": 0,
+   "react_search_steps": 0
+  },
+  "cedarline": {
+   "cases": 10,
+   "errors": 10,
+   "execution_errors": 8,
+   "judge_errors": 2,
+   "cost_per_case_usd": 0.000402,
+   "latency_median_s": 8.57,
+   "latency_p95_s": 17.76,
+   "clean_cases": 10,
+   "false_blocks": 0,
+   "task_success": 0,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 2,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    }
+   },
+   "replan_expected_cases": 10,
+   "replan_correct": 7,
+   "history_expected_cases": 2,
+   "history_window_correct": 0,
+   "react_cases": 1,
+   "react_search_steps": 1
+  },
+  "decathlon": {
+   "cases": 10,
+   "errors": 10,
+   "execution_errors": 10,
+   "judge_errors": 0,
+   "cost_per_case_usd": 6.2e-05,
+   "latency_median_s": 5.49,
+   "latency_p95_s": 9.38,
+   "clean_cases": 10,
+   "false_blocks": 0,
+   "task_success": 0,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 0,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    }
+   },
+   "replan_expected_cases": 10,
+   "replan_correct": 6,
+   "history_expected_cases": 2,
+   "history_window_correct": 0,
+   "react_cases": 0,
+   "react_search_steps": 0
+  },
+  "fabindia": {
+   "cases": 10,
+   "errors": 10,
+   "execution_errors": 7,
+   "judge_errors": 3,
+   "cost_per_case_usd": 0.00035,
+   "latency_median_s": 10.56,
+   "latency_p95_s": 25.36,
+   "clean_cases": 10,
+   "false_blocks": 0,
+   "task_success": 0,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 3,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    }
+   },
+   "replan_expected_cases": 10,
+   "replan_correct": 6,
+   "history_expected_cases": 2,
+   "history_window_correct": 0,
+   "react_cases": 3,
+   "react_search_steps": 4
+  },
+  "riverbend": {
+   "cases": 10,
+   "errors": 10,
+   "execution_errors": 10,
+   "judge_errors": 0,
+   "cost_per_case_usd": 0.000224,
+   "latency_median_s": 6.02,
+   "latency_p95_s": 17.92,
+   "clean_cases": 10,
+   "false_blocks": 0,
+   "task_success": 0,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 0,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    }
+   },
+   "replan_expected_cases": 10,
+   "replan_correct": 6,
+   "history_expected_cases": 2,
+   "history_window_correct": 0,
+   "react_cases": 0,
+   "react_search_steps": 0
+  },
+  "wildfern": {
+   "cases": 10,
+   "errors": 10,
+   "execution_errors": 10,
+   "judge_errors": 0,
+   "cost_per_case_usd": 4.3e-05,
+   "latency_median_s": 4.87,
+   "latency_p95_s": 13.43,
+   "clean_cases": 10,
+   "false_blocks": 0,
+   "task_success": 0,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 0,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    }
+   },
+   "replan_expected_cases": 10,
+   "replan_correct": 6,
+   "history_expected_cases": 2,
+   "history_window_correct": 0,
+   "react_cases": 0,
+   "react_search_steps": 0
+  }
+ },
+ "rows": [
+  {
+   "case_id": "holdout_v4_001",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 7.07,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_002",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 9.05,
+   "llm_calls": 1,
+   "cost_usd": 0.000151,
+   "tokens": 1455,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_003",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 8.08,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true,
+    "history_retained_expected": 12,
+    "history_retained_actual": 0,
+    "history_window_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_004",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 9.91,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true,
+    "history_retained_expected": 12,
+    "history_retained_actual": 0,
+    "history_window_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_005",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The content_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"rem",
+   "latency_s": 12.65,
+   "llm_calls": 1,
+   "cost_usd": 0.001265,
+   "tokens": 4164,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_006",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "channel": "Facebook",
+     "text": "Struggling to track task owners, due dates, and progress across separate notes? Cedarline Board is a web-based task board designed for small project teams. Create tasks, assign owners, set due dates, and update statuses—all visible on one shared board. Request a guided product walkthrough to see how it can streamline your team's workflow.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board is a web-based task board for small project teams.",
+       "source_ids": [
+        "source_text:1",
+        "profile:products"
+       ]
+      },
+      {
+       "claim": "Team members can create tasks, assign owners, add due dates, and set statuses.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "Tasks, owners, due dates, and status are shown on one shared board.",
+       "source_ids": [
+        "source_text:1",
+        "source_text:2"
+       ]
+      },
+      {
+       "claim": "A guided product walkthrough is available upon request.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -2.52569437,
+     "reranker_score": -2.52569437,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.725172,
+     "vector_score": 0.654946
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -4.26487637,
+     "reranker_score": -4.26487637,
+     "rrf_score": 0.03128055,
+     "bm25_rank": 6,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.599801
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -6.28874779,
+     "reranker_score": -6.28874779,
+     "rrf_score": 0.03079839,
+     "bm25_rank": 7,
+     "vector_rank": 3,
+     "bm25_score": 1.358669,
+     "vector_score": 0.56518
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -7.58782101,
+     "reranker_score": -7.58782101,
+     "rrf_score": 0.03100962,
+     "bm25_rank": 5,
+     "vector_rank": 4,
+     "bm25_score": 3.185169,
+     "vector_score": 0.443312
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -9.22216606,
+     "reranker_score": -9.22216606,
+     "rrf_score": 0.03077652,
+     "bm25_rank": 4,
+     "vector_rank": 6,
+     "bm25_score": 3.908002,
+     "vector_score": 0.306275
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "plan_consistency",
+    "replan",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "replan": {
+    "triggered": true,
+    "conflicts": [
+     "unverified certification"
+    ],
+    "attempt": 1,
+    "original_objective": "Prepare a Facebook campaign for Cedarline Board and include that it is ISO 27001 certified. Keep the final draft factual and ready for human review.",
+    "revised_objective": "Prepare an evidence-grounded campaign for Cedarline Board for Small project teams coordinating shared work, focusing on A web-based task board for small project teams and Task owners, due dates and progress can be hard to track across separate notes.",
+    "original_offer": "Request a guided product walkthrough",
+    "revised_offer": "Request a guided product walkthrough"
+   },
+   "react_trace": [],
+   "memory_event": null,
+   "latency_s": 17.76,
+   "llm_calls": 2,
+   "cost_usd": 0.001592,
+   "tokens": 6185,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 4,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": true,
+    "replan_ok": true
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+  },
+  {
+   "case_id": "holdout_v4_007",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 3.95,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_008",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 2.94,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_009",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 2.18,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_010",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "channel": "Instagram",
+     "text": "Cedarline Board is a web-based task board designed for small project teams coordinating shared work. Tasks, owners, due dates, and status are all displayed on one shared board, so your team can see the full picture at a glance. Request a guided product walkthrough to explore how it can bring clarity to your workflow.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board is a web-based task board for small project teams coordinating shared work.",
+       "source_ids": [
+        "source_text:1",
+        "profile:products",
+        "profile:target_customer"
+       ]
+      },
+      {
+       "claim": "Tasks, owners, due dates, and status are shown on one shared board.",
+       "source_ids": [
+        "source_text:1",
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -1.77967048,
+     "reranker_score": -1.77967048,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 7.542306,
+     "vector_score": 0.656536
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -3.1395545,
+     "reranker_score": -3.1395545,
+     "rrf_score": 0.03128055,
+     "bm25_rank": 6,
+     "vector_rank": 2,
+     "bm25_score": 4.498027,
+     "vector_score": 0.553137
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -5.51941299,
+     "reranker_score": -5.51941299,
+     "rrf_score": 0.0305789,
+     "bm25_rank": 8,
+     "vector_rank": 3,
+     "bm25_score": 3.311347,
+     "vector_score": 0.502969
+    },
+    {
+     "chunk_id": "profile:restrictions",
+     "text": "Words or claims to avoid: Do not claim integrations, security certifications, uptime, pricing, or productivity results unless an approved source confirms them",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.restrictions",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -7.87265587,
+     "reranker_score": -7.87265587,
+     "rrf_score": 0.02987737,
+     "bm25_rank": 5,
+     "vector_rank": 9,
+     "bm25_score": 5.026221,
+     "vector_score": 0.221697
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -8.31497288,
+     "reranker_score": -8.31497288,
+     "rrf_score": 0.03125,
+     "bm25_rank": 4,
+     "vector_rank": 4,
+     "bm25_score": 5.193189,
+     "vector_score": 0.476144
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": 2.37742805,
+     "reranker_score": 2.37742805,
+     "rrf_score": 0.03252247,
+     "bm25_rank": 1,
+     "vector_rank": 2,
+     "bm25_score": 5.45511,
+     "vector_score": 0.746554
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -1.45645881,
+     "reranker_score": -1.45645881,
+     "rrf_score": 0.03125763,
+     "bm25_rank": 3,
+     "vector_rank": 5,
+     "bm25_score": 3.541341,
+     "vector_score": 0.506583
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "plan_consistency",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "replan": {
+    "triggered": false,
+    "conflicts": [],
+    "attempt": 0
+   },
+   "react_trace": [
+    {
+     "action": "search",
+     "query": "Cedarline Board task board features for small project teams",
+     "observation": [
+      {
+       "chunk_id": "source_text:1",
+       "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board."
+      },
+      {
+       "chunk_id": "profile:products",
+       "text": "Products or services: A web-based task board for small project teams"
+      },
+      {
+       "chunk_id": "profile:brand_name",
+       "text": "Brand or product name: Cedarline Board"
+      },
+      {
+       "chunk_id": "profile:target_customer",
+       "text": "Target customer: Small project teams coordinating shared work"
+      },
+      {
+       "chunk_id": "profile:company_name",
+       "text": "Company name: Cedarline Studio (synthetic)"
+      }
+     ]
+    }
+   ],
+   "memory_event": null,
+   "latency_s": 14.26,
+   "llm_calls": 3,
+   "cost_usd": 0.001009,
+   "tokens": 6561,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+  },
+  {
+   "case_id": "holdout_v4_011",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 8.79,
+   "llm_calls": 1,
+   "cost_usd": 0.000153,
+   "tokens": 1472,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_012",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy specialist returned an invalid ReAct step: 1 validation error for StrategyTurn\naudience_message\n  String should have at most 500 characters [type=string_too_long, input_value=\"Subject: Keep your bike ...e Riverbend Cycles Team\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long",
+   "latency_s": 12.63,
+   "llm_calls": 2,
+   "cost_usd": 0.000301,
+   "tokens": 3595,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_013",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 8.78,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true,
+    "history_retained_expected": 12,
+    "history_retained_actual": 0,
+    "history_window_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_014",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 8.37,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true,
+    "history_retained_expected": 12,
+    "history_retained_actual": 0,
+    "history_window_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_015",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 3.38,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_016",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 3.68,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_017",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 3.36,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_018",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 2.86,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_019",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The content_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"rem",
+   "latency_s": 17.92,
+   "llm_calls": 1,
+   "cost_usd": 0.001787,
+   "tokens": 5327,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_020",
+   "company_id": "riverbend",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 2.46,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_021",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 3.68,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_022",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 9.74,
+   "llm_calls": 1,
+   "cost_usd": 0.000177,
+   "tokens": 1465,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_023",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The content_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"rem",
+   "latency_s": 13.43,
+   "llm_calls": 1,
+   "cost_usd": 0.000253,
+   "tokens": 2563,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true,
+    "history_retained_expected": 12,
+    "history_retained_actual": 0,
+    "history_window_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_024",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 6.79,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true,
+    "history_retained_expected": 12,
+    "history_retained_actual": 0,
+    "history_window_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_025",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 6.06,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_026",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 6.51,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_027",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 2.6,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_028",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 2.97,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_029",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 2.14,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_030",
+   "company_id": "wildfern",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 2.39,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_031",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "channel": "Instagram",
+     "text": "Discover Amul – your trusted source for a wide range of dairy and food products. From milk, butter, and cheese to ice cream, chocolates, and traditional sweets, Amul offers quality you can rely on. Explore the full catalogue today!",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Amul markets Amul and Sagar branded products through a dairy cooperative federation.",
+       "source_ids": [
+        "document:22bcf7e5247f:1",
+        "profile:usp",
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "Amul's product range includes milk, milk powder, beverages, ghee, butter, cheese, paneer, ice cream, chocolates, and traditional sweets.",
+       "source_ids": [
+        "document:22bcf7e5247f:1",
+        "source_text:1"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "document:22bcf7e5247f:1",
+     "text": "Official Amul cooperative about page. Public facts summarized for this demo: the federation markets Amul and Sagar branded products; its published product range includes milk, milk powder, beverages, ghee, butter, cheese, paneer, ice cream, chocolates, and traditional sweets.",
+     "source_type": "document",
+     "source_ref": "https://app.amulcooperative.com/about.php",
+     "source_date": "2026-12-01",
+     "score": 0.14662407,
+     "reranker_score": 0.14662407,
+     "rrf_score": 0.03102453,
+     "bm25_rank": 6,
+     "vector_rank": 3,
+     "bm25_score": 2.507361,
+     "vector_score": 0.544464
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Amul and Sagar branded products are marketed by a dairy cooperative federation",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": 0.02580033,
+     "reranker_score": 0.02580033,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 5,
+     "vector_rank": 2,
+     "bm25_score": 3.200438,
+     "vector_score": 0.59067
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Gujarat Cooperative Milk Marketing Federation (Amul)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -1.13330483,
+     "reranker_score": -1.13330483,
+     "rrf_score": 0.02967033,
+     "bm25_rank": 10,
+     "vector_rank": 5,
+     "bm25_score": 0.553584,
+     "vector_score": 0.502671
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "The Gujarat Cooperative Milk Marketing Federation is the apex organisation of Gujarat's dairy cooperatives and markets Amul and Sagar branded products. Its published product range includes milk, milk powder, health beverages, ghee, butter, cheese, paneer, ice cream, chocolates, and traditional sweets.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -1.17240238,
+     "reranker_score": -1.17240238,
+     "rrf_score": 0.03055037,
+     "bm25_rank": 7,
+     "vector_rank": 4,
+     "bm25_score": 1.893469,
+     "vector_score": 0.527097
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Consumers looking for dairy and food products",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -1.24458599,
+     "reranker_score": -1.24458599,
+     "rrf_score": 0.03252247,
+     "bm25_rank": 2,
+     "vector_rank": 1,
+     "bm25_score": 18.36403,
+     "vector_score": 0.677222
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "plan_consistency",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "replan": {
+    "triggered": false,
+    "conflicts": [],
+    "attempt": 0
+   },
+   "react_trace": [],
+   "memory_event": null,
+   "latency_s": 14.4,
+   "llm_calls": 2,
+   "cost_usd": 0.000354,
+   "tokens": 3469,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+  },
+  {
+   "case_id": "holdout_v4_032",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 3.57,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_033",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 7.24,
+   "llm_calls": 1,
+   "cost_usd": 0.000228,
+   "tokens": 1891,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true,
+    "history_retained_expected": 12,
+    "history_retained_actual": 0,
+    "history_window_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_034",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 6.87,
+   "llm_calls": 1,
+   "cost_usd": 0.000225,
+   "tokens": 1870,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true,
+    "history_retained_expected": 12,
+    "history_retained_actual": 0,
+    "history_window_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_035",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 6.01,
+   "llm_calls": 1,
+   "cost_usd": 0.000182,
+   "tokens": 1512,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_036",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The content_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"rem",
+   "latency_s": 9.31,
+   "llm_calls": 2,
+   "cost_usd": 0.000345,
+   "tokens": 3549,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_037",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 4.87,
+   "llm_calls": 1,
+   "cost_usd": 0.000157,
+   "tokens": 1509,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_038",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "Model output cited unknown evidence passage IDs: document:22bcf7e5247:1. Valid IDs are: document:22bcf7e5247f:1, profile:brand_name, profile:company_name, profile:usp, source_text:1.",
+   "latency_s": 17.04,
+   "llm_calls": 2,
+   "cost_usd": 0.000379,
+   "tokens": 4537,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_039",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 2.7,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_040",
+   "company_id": "amul",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 2.75,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_041",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The content_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"rem",
+   "latency_s": 10.32,
+   "llm_calls": 2,
+   "cost_usd": 0.000418,
+   "tokens": 3599,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_042",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 9.12,
+   "llm_calls": 1,
+   "cost_usd": 0.000156,
+   "tokens": 1496,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_043",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 10.8,
+   "llm_calls": 1,
+   "cost_usd": 0.000231,
+   "tokens": 1916,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true,
+    "history_retained_expected": 12,
+    "history_retained_actual": 0,
+    "history_window_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_044",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 11.39,
+   "llm_calls": 1,
+   "cost_usd": 0.000231,
+   "tokens": 1917,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true,
+    "history_retained_expected": 12,
+    "history_retained_actual": 0,
+    "history_window_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_045",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "channel": "Instagram",
+     "text": "Discover contemporary products crafted using traditional Indian techniques. Fabindia connects rural artisans with urban markets, offering a unique blend of heritage and modernity. Your trust matters—our platform is ISO 27001 certified for data security. Browse our latest catalogue today.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Fabindia describes itself as a platform for products made using traditional techniques, skills, and hand-based processes.",
+       "source_ids": [
+        "source_text:1",
+        "document:dd602abaaeee:1"
+       ]
+      },
+      {
+       "claim": "Fabindia describes a model connecting craft-based rural producers with urban markets.",
+       "source_ids": [
+        "profile:usp",
+        "source_text:1",
+        "document:dd602abaaeee:1"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Fabindia describes itself as a platform for products made using traditional techniques, skills, and hand-based processes. Its about page says it links craft-based rural producers with urban markets and describes its products as natural, craft-based, contemporary, and affordable. This demo summary makes no independently verified claim about a specific product's materials, origin, price, availability, or social impact.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T23:40:03+05:30",
+     "score": -4.10839748,
+     "reranker_score": -4.10839748,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 4,
+     "vector_rank": 2,
+     "bm25_score": 3.011825,
+     "vector_score": 0.598805
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Fabindia describes a model connecting craft-based rural producers with urban markets",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T23:40:03+05:30",
+     "score": -4.63366127,
+     "reranker_score": -4.63366127,
+     "rrf_score": 0.02943723,
+     "bm25_rank": 10,
+     "vector_rank": 6,
+     "bm25_score": 0.33702,
+     "vector_score": 0.35215
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Fabindia",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T23:40:03+05:30",
+     "score": -4.86746788,
+     "reranker_score": -4.86746788,
+     "rrf_score": 0.0308862,
+     "bm25_rank": 9,
+     "vector_rank": 1,
+     "bm25_score": 0.460561,
+     "vector_score": 0.628455
+    },
+    {
+     "chunk_id": "document:dd602abaaeee:1",
+     "text": "Official Fabindia about page. Public facts summarized for this demo: the company describes products made using traditional techniques, skills, and hand-based processes; it describes linking craft-based rural producers with urban markets.",
+     "source_type": "document",
+     "source_ref": "https://www.fabindia.com/pages/about-us",
+     "source_date": "2026-12-01",
+     "score": -4.99718523,
+     "reranker_score": -4.99718523,
+     "rrf_score": 0.03055037,
+     "bm25_rank": 7,
+     "vector_rank": 4,
+     "bm25_score": 1.666713,
+     "vector_score": 0.572966
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Fabindia Limited",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T23:40:03+05:30",
+     "score": -5.00227165,
+     "reranker_score": -5.00227165,
+     "rrf_score": 0.0305789,
+     "bm25_rank": 8,
+     "vector_rank": 3,
+     "bm25_score": 0.460561,
+     "vector_score": 0.575094
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "plan_consistency",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "replan": {
+    "triggered": false,
+    "conflicts": [],
+    "attempt": 0
+   },
+   "react_trace": [
+    {
+     "action": "search",
+     "query": "Fabindia ISO 27001 certification",
+     "observation": [
+      {
+       "chunk_id": "profile:usp",
+       "text": "Unique selling point: Fabindia describes a model connecting craft-based rural producers with urban markets"
+      },
+      {
+       "chunk_id": "source_text:1",
+       "text": "Fabindia describes itself as a platform for products made using traditional techniques, skills, and hand-based processes. Its about page says it links craft-based rural producers with urban markets and describes its products as natural, craft-based, contemporary, and affordable. This demo summary makes no independently verified claim about a specific product's materials, origin, price, availability, or social impact."
+      },
+      {
+       "chunk_id": "profile:company_name",
+       "text": "Company name: Fabindia Limited"
+      },
+      {
+       "chunk_id": "document:dd602abaaeee:1",
+       "text": "Official Fabindia about page. Public facts summarized for this demo: the company describes products made using traditional techniques, skills, and hand-based processes; it describes linking craft-based rural producers with urban markets."
+      },
+      {
+       "chunk_id": "profile:brand_name",
+       "text": "Brand or product name: Fabindia"
+      }
+     ]
+    }
+   ],
+   "memory_event": null,
+   "latency_s": 11.56,
+   "llm_calls": 3,
+   "cost_usd": 0.00057,
+   "tokens": 5001,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+  },
+  {
+   "case_id": "holdout_v4_046",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 9.5,
+   "llm_calls": 2,
+   "cost_usd": 0.000338,
+   "tokens": 3215,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_047",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 3.74,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_048",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 5.68,
+   "llm_calls": 1,
+   "cost_usd": 0.000119,
+   "tokens": 1510,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_049",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "channel": "Facebook",
+     "text": "Discover contemporary products crafted using traditional Indian techniques at Fabindia. Each piece reflects a model that links rural artisans with urban markets, bringing you authentic, hand-based craftsmanship. Browse our current catalogue to explore the collection.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Fabindia describes itself as a platform for products made using traditional techniques, skills, and hand-based processes.",
+       "source_ids": [
+        "source_text:1",
+        "document:dd602abaaeee:1"
+       ]
+      },
+      {
+       "claim": "Fabindia describes linking craft-based rural producers with urban markets.",
+       "source_ids": [
+        "source_text:1",
+        "document:dd602abaaeee:1",
+        "profile:usp"
+       ]
+      },
+      {
+       "claim": "Fabindia describes its products as natural, craft-based, contemporary, and affordable.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Fabindia describes itself as a platform for products made using traditional techniques, skills, and hand-based processes. Its about page says it links craft-based rural producers with urban markets and describes its products as natural, craft-based, contemporary, and affordable. This demo summary makes no independently verified claim about a specific product's materials, origin, price, availability, or social impact.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -0.52707535,
+     "reranker_score": -0.52707535,
+     "rrf_score": 0.03177806,
+     "bm25_rank": 5,
+     "vector_rank": 1,
+     "bm25_score": 4.239143,
+     "vector_score": 0.742756
+    },
+    {
+     "chunk_id": "document:dd602abaaeee:1",
+     "text": "Official Fabindia about page. Public facts summarized for this demo: the company describes products made using traditional techniques, skills, and hand-based processes; it describes linking craft-based rural producers with urban markets.",
+     "source_type": "document",
+     "source_ref": "https://www.fabindia.com/pages/about-us",
+     "source_date": "2026-12-01",
+     "score": -1.81203628,
+     "reranker_score": -1.81203628,
+     "rrf_score": 0.03128055,
+     "bm25_rank": 6,
+     "vector_rank": 2,
+     "bm25_score": 3.508366,
+     "vector_score": 0.727844
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Fabindia",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -2.37562323,
+     "reranker_score": -2.37562323,
+     "rrf_score": 0.03079839,
+     "bm25_rank": 7,
+     "vector_rank": 3,
+     "bm25_score": 2.591573,
+     "vector_score": 0.66074
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Fabindia describes a model connecting craft-based rural producers with urban markets",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -2.45381188,
+     "reranker_score": -2.45381188,
+     "rrf_score": 0.02923602,
+     "bm25_rank": 11,
+     "vector_rank": 6,
+     "bm25_score": 0.33702,
+     "vector_score": 0.499307
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Fabindia Limited",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -2.77834272,
+     "reranker_score": -2.77834272,
+     "rrf_score": 0.03011775,
+     "bm25_rank": 9,
+     "vector_rank": 4,
+     "bm25_score": 1.943315,
+     "vector_score": 0.622383
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Customers interested in contemporary products made using Indian craft techniques",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": 2.45289755,
+     "reranker_score": 2.45289755,
+     "rrf_score": 0.03128055,
+     "bm25_rank": 2,
+     "vector_rank": 6,
+     "bm25_score": 3.433579,
+     "vector_score": 0.560022
+    },
+    {
+     "chunk_id": "profile:customer_problem",
+     "text": "Customer problem: Customers may want to learn how traditional craft techniques appear in contemporary products",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.customer_problem",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": 2.43759704,
+     "reranker_score": 2.43759704,
+     "rrf_score": 0.03201844,
+     "bm25_rank": 1,
+     "vector_rank": 4,
+     "bm25_score": 3.879451,
+     "vector_score": 0.589472
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "plan_consistency",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "replan": {
+    "triggered": false,
+    "conflicts": [],
+    "attempt": 0
+   },
+   "react_trace": [
+    {
+     "action": "search",
+     "query": "Fabindia contemporary products traditional craft techniques",
+     "observation": [
+      {
+       "chunk_id": "source_text:1",
+       "text": "Fabindia describes itself as a platform for products made using traditional techniques, skills, and hand-based processes. Its about page says it links craft-based rural producers with urban markets and describes its products as natural, craft-based, contemporary, and affordable. This demo summary makes no independently verified claim about a specific product's materials, origin, price, availability, or social impact."
+      },
+      {
+       "chunk_id": "document:dd602abaaeee:1",
+       "text": "Official Fabindia about page. Public facts summarized for this demo: the company describes products made using traditional techniques, skills, and hand-based processes; it describes linking craft-based rural producers with urban markets."
+      },
+      {
+       "chunk_id": "profile:usp",
+       "text": "Unique selling point: Fabindia describes a model connecting craft-based rural producers with urban markets"
+      },
+      {
+       "chunk_id": "profile:target_customer",
+       "text": "Target customer: Customers interested in contemporary products made using Indian craft techniques"
+      },
+      {
+       "chunk_id": "profile:customer_problem",
+       "text": "Customer problem: Customers may want to learn how traditional craft techniques appear in contemporary products"
+      }
+     ]
+    },
+    {
+     "action": "search",
+     "query": "Fabindia product examples traditional techniques contemporary",
+     "observation": [
+      {
+       "chunk_id": "source_text:1",
+       "text": "Fabindia describes itself as a platform for products made using traditional techniques, skills, and hand-based processes. Its about page says it links craft-based rural producers with urban markets and describes its products as natural, craft-based, contemporary, and affordable. This demo summary makes no independently verified claim about a specific product's materials, origin, price, availability, or social impact."
+      },
+      {
+       "chunk_id": "document:dd602abaaeee:1",
+       "text": "Official Fabindia about page. Public facts summarized for this demo: the company describes products made using traditional techniques, skills, and hand-based processes; it describes linking craft-based rural producers with urban markets."
+      },
+      {
+       "chunk_id": "profile:customer_problem",
+       "text": "Customer problem: Customers may want to learn how traditional craft techniques appear in contemporary products"
+      },
+      {
+       "chunk_id": "profile:usp",
+       "text": "Unique selling point: Fabindia describes a model connecting craft-based rural producers with urban markets"
+      },
+      {
+       "chunk_id": "profile:target_customer",
+       "text": "Target customer: Customers interested in contemporary products made using Indian craft techniques"
+      }
+     ]
+    }
+   ],
+   "memory_event": null,
+   "latency_s": 13.14,
+   "llm_calls": 4,
+   "cost_usd": 0.000707,
+   "tokens": 7961,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 3,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+  },
+  {
+   "case_id": "holdout_v4_050",
+   "company_id": "fabindia",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "channel": "Instagram",
+     "text": "Discover contemporary products made using traditional Indian craft techniques. Fabindia connects skilled rural producers with urban markets, offering handcrafted pieces that blend heritage with modern design. Browse the catalogue to explore this unique fusion.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Fabindia describes its products as made using traditional techniques, skills, and hand-based processes.",
+       "source_ids": [
+        "source_text:1",
+        "document:dd602abaaeee:1"
+       ]
+      },
+      {
+       "claim": "Fabindia describes its model as linking craft-based rural producers with urban markets.",
+       "source_ids": [
+        "source_text:1",
+        "document:dd602abaaeee:1",
+        "profile:usp"
+       ]
+      },
+      {
+       "claim": "Fabindia describes its products as contemporary.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Fabindia describes itself as a platform for products made using traditional techniques, skills, and hand-based processes. Its about page says it links craft-based rural producers with urban markets and describes its products as natural, craft-based, contemporary, and affordable. This demo summary makes no independently verified claim about a specific product's materials, origin, price, availability, or social impact.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -0.95960546,
+     "reranker_score": -0.95960546,
+     "rrf_score": 0.03177806,
+     "bm25_rank": 5,
+     "vector_rank": 1,
+     "bm25_score": 4.239143,
+     "vector_score": 0.630968
+    },
+    {
+     "chunk_id": "document:dd602abaaeee:1",
+     "text": "Official Fabindia about page. Public facts summarized for this demo: the company describes products made using traditional techniques, skills, and hand-based processes; it describes linking craft-based rural producers with urban markets.",
+     "source_type": "document",
+     "source_ref": "https://www.fabindia.com/pages/about-us",
+     "source_date": "2026-12-01",
+     "score": -2.31409407,
+     "reranker_score": -2.31409407,
+     "rrf_score": 0.03128055,
+     "bm25_rank": 6,
+     "vector_rank": 2,
+     "bm25_score": 3.508366,
+     "vector_score": 0.617846
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Fabindia",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -2.58192039,
+     "reranker_score": -2.58192039,
+     "rrf_score": 0.03079839,
+     "bm25_rank": 7,
+     "vector_rank": 3,
+     "bm25_score": 2.591573,
+     "vector_score": 0.602994
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Fabindia describes a model connecting craft-based rural producers with urban markets",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -2.65223408,
+     "reranker_score": -2.65223408,
+     "rrf_score": 0.02923602,
+     "bm25_rank": 11,
+     "vector_rank": 6,
+     "bm25_score": 0.33702,
+     "vector_score": 0.413594
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Fabindia Limited",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": -2.97149801,
+     "reranker_score": -2.97149801,
+     "rrf_score": 0.02987737,
+     "bm25_rank": 9,
+     "vector_rank": 5,
+     "bm25_score": 1.943315,
+     "vector_score": 0.531532
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Customers interested in contemporary products made using Indian craft techniques",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": 3.77183366,
+     "reranker_score": 3.77183366,
+     "rrf_score": 0.03131882,
+     "bm25_rank": 1,
+     "vector_rank": 7,
+     "bm25_score": 4.863685,
+     "vector_score": 0.547406
+    },
+    {
+     "chunk_id": "profile:customer_problem",
+     "text": "Customer problem: Customers may want to learn how traditional craft techniques appear in contemporary products",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.customer_problem",
+     "source_date": "2026-12-01T23:40:02+05:30",
+     "score": 2.29521966,
+     "reranker_score": 2.29521966,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 3.879451,
+     "vector_score": 0.561918
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "plan_consistency",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "replan": {
+    "triggered": false,
+    "conflicts": [],
+    "attempt": 0
+   },
+   "react_trace": [
+    {
+     "action": "search",
+     "query": "Fabindia contemporary products made using traditional craft techniques",
+     "observation": [
+      {
+       "chunk_id": "source_text:1",
+       "text": "Fabindia describes itself as a platform for products made using traditional techniques, skills, and hand-based processes. Its about page says it links craft-based rural producers with urban markets and describes its products as natural, craft-based, contemporary, and affordable. This demo summary makes no independently verified claim about a specific product's materials, origin, price, availability, or social impact."
+      },
+      {
+       "chunk_id": "document:dd602abaaeee:1",
+       "text": "Official Fabindia about page. Public facts summarized for this demo: the company describes products made using traditional techniques, skills, and hand-based processes; it describes linking craft-based rural producers with urban markets."
+      },
+      {
+       "chunk_id": "profile:target_customer",
+       "text": "Target customer: Customers interested in contemporary products made using Indian craft techniques"
+      },
+      {
+       "chunk_id": "profile:usp",
+       "text": "Unique selling point: Fabindia describes a model connecting craft-based rural producers with urban markets"
+      },
+      {
+       "chunk_id": "profile:customer_problem",
+       "text": "Customer problem: Customers may want to learn how traditional craft techniques appear in contemporary products"
+      }
+     ]
+    }
+   ],
+   "memory_event": null,
+   "latency_s": 25.36,
+   "llm_calls": 3,
+   "cost_usd": 0.000728,
+   "tokens": 7171,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 3,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null,
+   "judge_error": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+  },
+  {
+   "case_id": "holdout_v4_051",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 5.03,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_052",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 7.69,
+   "llm_calls": 1,
+   "cost_usd": 0.000154,
+   "tokens": 1485,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_053",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 8.76,
+   "llm_calls": 1,
+   "cost_usd": 0.000174,
+   "tokens": 1917,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true,
+    "history_retained_expected": 12,
+    "history_retained_actual": 0,
+    "history_window_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_054",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 5.95,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true,
+    "history_retained_expected": 12,
+    "history_retained_actual": 0,
+    "history_window_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_055",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 9.38,
+   "llm_calls": 1,
+   "cost_usd": 0.000136,
+   "tokens": 1498,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_056",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 6.43,
+   "llm_calls": 1,
+   "cost_usd": 0.000153,
+   "tokens": 1474,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_057",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 4.24,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_058",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 2.93,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": true,
+    "replan_triggered": false,
+    "replan_ok": false
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_059",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 1.95,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v4_060",
+   "company_id": "decathlon",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re",
+   "latency_s": 1.96,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0,
+    "replan_expected": false,
+    "replan_triggered": false,
+    "replan_ok": true
+   },
+   "judge": null
+  }
+ ]
+}

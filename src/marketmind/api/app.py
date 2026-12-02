@@ -2,16 +2,19 @@
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
 import logging
 import os
+import secrets
 import threading
 import time
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
 from statistics import median
 from urllib.parse import urlsplit
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse, RedirectResponse, StreamingResponse
@@ -50,6 +53,7 @@ from marketmind.schemas import (
     DraftRequest,
     FeedbackInput,
     KnowledgeInput,
+    KnowledgeSessionAccess,
     LeadInput,
     SearchRequest,
     UsabilityRecord,
@@ -63,7 +67,7 @@ from marketmind.settings import (
     workspace_file,
     workspace_scope,
 )
-from marketmind.tools.actions import decide_action, list_actions, prepare_action
+from marketmind.tools.actions import decide_action, list_actions, list_simulations, prepare_action
 from marketmind.workflow import invoke_workflow, workflow_status
 
 
@@ -84,6 +88,7 @@ def _warm_up() -> None:
 app = FastAPI(title="MarketMind AI", version=__version__, lifespan=lifespan)
 
 SOURCE_RISKS = {"prompt_injection", "secret_disclosure", "source_tampering", "auto_publish"}
+KNOWLEDGE_SESSION_TTL_SECONDS = 12 * 60 * 60
 REQUESTS = Counter("marketmind_requests_total", "HTTP requests", ["method", "path", "status"])
 LATENCY = Histogram("marketmind_request_seconds", "HTTP request latency", ["path"])
 PUBLIC_PATHS = {"/login", "/api/auth/register", "/api/auth/login", "/health", "/metrics"}
@@ -92,6 +97,64 @@ PUBLIC_PATHS = {"/login", "/api/auth/register", "/api/auth/login", "/health", "/
 class Credentials(BaseModel):
     email: str = Field(max_length=254)
     password: str = Field(min_length=1, max_length=1024)
+
+
+def _issue_knowledge_token(workflow_session_id: UUID | str | None) -> str | None:
+    if workflow_session_id is None:
+        return None
+    path = workspace_file("knowledge_sessions.json")
+    sessions = read_json(path) if path.exists() else {}
+    now = int(time.time())
+    sessions = {
+        session_id: session
+        for session_id, session in sessions.items()
+        if isinstance(session, dict)
+        and not session.get("consumed")
+        and isinstance(session.get("expires_at"), (int, float))
+        and session["expires_at"] > now
+    }
+    token = secrets.token_urlsafe(32)
+    sessions[str(workflow_session_id)] = {
+        "token_hash": hashlib.sha256(token.encode("utf-8")).hexdigest(),
+        "expires_at": now + KNOWLEDGE_SESSION_TTL_SECONDS,
+        "consumed": False,
+    }
+    write_json(path, sessions)
+    return token
+
+
+def _require_knowledge_token(
+    workflow_session_id: UUID | str | None,
+    token: str,
+    *,
+    consume: bool = False,
+    allow_consumed: bool = False,
+) -> None:
+    if workflow_session_id is None or not token:
+        raise HTTPException(
+            status_code=409,
+            detail="Save company information for this campaign session before using knowledge.",
+        )
+    path = workspace_file("knowledge_sessions.json")
+    sessions = read_json(path) if path.exists() else {}
+    session = sessions.get(str(workflow_session_id))
+    token_hash = hashlib.sha256(token.encode("utf-8")).hexdigest()
+    expires_at = session.get("expires_at") if isinstance(session, dict) else None
+    if (
+        not isinstance(session, dict)
+        or (session.get("consumed") and not allow_consumed)
+        or not isinstance(expires_at, (int, float))
+        or expires_at <= time.time()
+        or not hmac.compare_digest(str(session.get("token_hash", "")), token_hash)
+    ):
+        raise HTTPException(
+            status_code=409,
+            detail="Knowledge is not active for this campaign session. Review and save company information again.",
+        )
+    if consume:
+        session["consumed"] = True
+        sessions[str(workflow_session_id)] = session
+        write_json(path, sessions)
 
 
 @app.middleware("http")
@@ -139,6 +202,43 @@ def require_knowledge() -> dict:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
+def require_admin(request: Request) -> None:
+    if request.state.user.get("role") != "admin":
+        raise HTTPException(status_code=403, detail="This feature is available to administrators only.")
+
+
+def _record_workflow_run(thread_id: str, campaign: dict, result: dict) -> None:
+    path = workspace_file("campaign_runs.json")
+    runs = read_json(path) if path.exists() else {}
+    existing = runs.get(thread_id, {})
+    plan = result.get("plan") or {}
+    inputs = plan.get("inputs") or {}
+    company = plan.get("company_context") or {}
+    action = result.get("action") or {}
+    payload = action.get("exact_payload") or {}
+    summary = payload.get("campaign_summary") or {}
+    now = int(time.time())
+    record = {
+        **existing,
+        "thread_id": thread_id,
+        "company_name": (
+            summary.get("company_name")
+            or company.get("company_name")
+            or campaign.get("company_name")
+            or existing.get("company_name", "")
+        ),
+        "objective": summary.get("objective") or inputs.get("objective") or campaign.get("objective", ""),
+        "audience": summary.get("audience") or inputs.get("audience") or campaign.get("audience", ""),
+        "channels": summary.get("channels") or inputs.get("channels") or campaign.get("channels", []),
+        "status": result.get("status", existing.get("status", "running")),
+        "action_id": action.get("action_id") or existing.get("action_id", ""),
+        "created_at": existing.get("created_at", now),
+        "updated_at": now,
+    }
+    runs[thread_id] = record
+    write_json(path, runs)
+
+
 @app.get("/health")
 def health() -> dict:
     return {"ok": True, "service": "marketmind-ai", "version": __version__, "publish_allowed": False}
@@ -166,7 +266,7 @@ def register(body: Credentials, response: Response) -> dict:
         samesite="strict",
         path="/",
     )
-    return {"email": user["email"]}
+    return {"email": user["email"], "role": user["role"]}
 
 
 @app.post("/api/auth/login")
@@ -183,7 +283,7 @@ def login(body: Credentials, response: Response) -> dict:
         samesite="strict",
         path="/",
     )
-    return {"email": user["email"]}
+    return {"email": user["email"], "role": user["role"]}
 
 
 @app.post("/api/auth/logout")
@@ -195,7 +295,7 @@ def logout(request: Request, response: Response) -> dict:
 
 @app.get("/api/auth/me")
 def current_user(request: Request) -> dict:
-    return {"email": request.state.user["email"]}
+    return {"email": request.state.user["email"], "role": request.state.user["role"]}
 
 
 @app.get("/metrics")
@@ -204,9 +304,11 @@ def metrics() -> Response:
 
 
 @app.get("/api/status")
-def status() -> dict:
+def status(request: Request) -> dict:
     knowledge_file = workspace_file("knowledge_base.json")
     plan_file = workspace_file("campaign_plan.json")
+    runs_file = workspace_file("campaign_runs.json")
+    run_records = read_json(runs_file) if runs_file.exists() else {}
     return {
         "llm": verified_model_status(),
         "knowledge_saved": knowledge_file.exists(),
@@ -215,10 +317,20 @@ def status() -> dict:
         "leads": len(read_jsonl(workspace_file("leads.jsonl"))),
         "approved_lessons": len(load_approved_lessons(limit=1000)),
         "pending_actions": sum(a["status"] == "waiting_for_human_approval" for a in list_actions()),
+        "runs": len(run_records),
+        "role": request.state.user["role"],
         "workspace_scope": "Personal account workspace",
         "organization_support": False,
-        "roles_supported": False,
+        "roles_supported": True,
     }
+
+
+@app.get("/api/runs")
+def campaign_runs() -> dict:
+    path = workspace_file("campaign_runs.json")
+    records = read_json(path) if path.exists() else {}
+    ordered = sorted(records.values(), key=lambda run: run.get("updated_at", 0), reverse=True)
+    return {"runs": ordered}
 
 
 @app.get("/api/knowledge")
@@ -242,6 +354,9 @@ def save_knowledge(body: KnowledgeInput) -> dict:
     safe_sources = [sanitize_data(source.model_dump()) for source in body.sources]
     record = build_record(safe_profile, safe_source, safe_sources)
     write_json(workspace_file("knowledge_base.json"), record)
+    knowledge_token = _issue_knowledge_token(
+        str(body.workflow_session_id) if body.workflow_session_id is not None else None
+    )
     screened_sources = [safe_source, *(source["text"] for source in safe_sources)]
     flagged = set()
     for source_text in screened_sources:
@@ -255,6 +370,7 @@ def save_knowledge(body: KnowledgeInput) -> dict:
     return {
         "saved": True,
         "word_count": record["extraction"]["word_count"],
+        "knowledge_token": knowledge_token,
         "warnings": sorted(
             flagged | ({"pii_redacted"} if was_redacted else set())
         ),
@@ -263,6 +379,7 @@ def save_knowledge(body: KnowledgeInput) -> dict:
 
 @app.post("/api/search")
 def search(body: SearchRequest) -> dict:
+    _require_knowledge_token(body.workflow_session_id, body.knowledge_token, allow_consumed=True)
     index = build_index(require_knowledge())
     results = search_index(index, body.query, top_k=body.top_k)
     if body.save:
@@ -271,7 +388,7 @@ def search(body: SearchRequest) -> dict:
 
 
 def plan_events(body: CampaignRequest) -> Iterator[dict]:
-    safe_request = sanitize_data(body.model_dump(exclude={"use_llm"}))
+    safe_request = sanitize_data(body.model_dump(exclude={"use_llm", "workflow_session_id", "knowledge_token"}))
     guard = screen_input(json.dumps(safe_request, ensure_ascii=False))
     yield {"step": "input_guardrail", "allowed": guard["allowed"], "risk_categories": guard["risk_categories"]}
     if not guard["allowed"]:
@@ -338,7 +455,9 @@ def _workflow_view(result: dict) -> dict:
         "status": result.get("status", "running"),
         "events": result.get("events", []),
         "plan": result.get("plan"),
+        "replan": result.get("replan"),
         "strategy": result.get("strategy"),
+        "react_trace": result.get("react_trace", []),
         "content_brief": result.get("content_brief"),
         "lead_brief": result.get("lead_brief"),
         "specialists": result.get("specialists", {}),
@@ -355,12 +474,20 @@ def _workflow_view(result: dict) -> dict:
 
 @app.post("/api/workflow/start")
 def start_workflow(body: WorkflowStart) -> dict:
+    _require_knowledge_token(
+        body.campaign.workflow_session_id,
+        body.campaign.knowledge_token,
+        consume=True,
+    )
     thread_id = body.thread_id or str(uuid4())
     try:
-        result = invoke_workflow(body.campaign.model_dump(), thread_id=thread_id)
+        campaign = body.campaign.model_dump(exclude={"workflow_session_id", "knowledge_token"})
+        result = invoke_workflow(campaign, thread_id=thread_id)
     except ModelGenerationError as exc:
         raise HTTPException(status_code=502, detail=f"Campaign model generation failed: {exc}") from exc
-    return _workflow_view(result)
+    view = _workflow_view(result)
+    _record_workflow_run(thread_id, campaign, view)
+    return view
 
 
 @app.get("/api/workflow/{thread_id}")
@@ -381,11 +508,15 @@ def resume_workflow(thread_id: str, body: WorkflowResume, request: Request) -> d
     decision = body.model_dump()
     decision["reviewer"] = request.state.user["email"]
     result = invoke_workflow(thread_id=thread_id, resume=decision)
-    return _workflow_view(result)
+    view = _workflow_view(result)
+    _record_workflow_run(thread_id, (state.get("plan") or {}).get("inputs", {}), view)
+    return view
 
 
 @app.post("/api/plan")
-def create_plan(body: CampaignRequest) -> dict:
+def create_plan(body: CampaignRequest, request: Request) -> dict:
+    require_admin(request)
+    _require_knowledge_token(body.workflow_session_id, body.knowledge_token, allow_consumed=True)
     events = list(plan_events(body))
     last = events[-1]
     if last["step"] == "blocked":
@@ -395,6 +526,8 @@ def create_plan(body: CampaignRequest) -> dict:
 
 @app.post("/api/plan/stream")
 def stream_plan(body: CampaignRequest, request: Request) -> StreamingResponse:
+    require_admin(request)
+    _require_knowledge_token(body.workflow_session_id, body.knowledge_token, allow_consumed=True)
     workspace_id = request.state.user["id"]
     events = plan_events(body)
 
@@ -414,7 +547,9 @@ def stream_plan(body: CampaignRequest, request: Request) -> StreamingResponse:
 
 
 @app.post("/api/drafts")
-def create_drafts(body: DraftRequest) -> dict:
+def create_drafts(body: DraftRequest, request: Request) -> dict:
+    require_admin(request)
+    _require_knowledge_token(body.workflow_session_id, body.knowledge_token, allow_consumed=True)
     record = build_drafts(require_knowledge(), body.campaign_goal, body.call_to_action)
     for draft in record["drafts"].values():
         draft["compliance"] = check_output(draft["text"])
@@ -441,8 +576,39 @@ def action_prepare(body: ActionPrepare) -> dict:
 
 
 @app.get("/api/actions")
-def actions() -> dict:
-    return {"actions": list_actions()}
+def actions(action_id: str = "") -> dict:
+    if not action_id:
+        return {"actions": []}
+    return {"actions": [action for action in list_actions() if action["action_id"] == action_id]}
+
+
+@app.get("/api/simulator")
+def simulator(request: Request, thread_id: str = "") -> dict:
+    require_admin(request)
+    if not thread_id:
+        return {"simulations": []}
+    state = workflow_status(thread_id)
+    if state is None:
+        return {"simulations": []}
+    action = state.get("action") or {}
+    action_id = action.get("action_id") or ""
+    if not action_id:
+        interrupts = state.get("interrupts") or []
+        action_id = interrupts[0].get("action_id", "") if interrupts else ""
+    return {"simulations": list_simulations(action_id=action_id)}
+
+
+@app.get("/api/published")
+def published_actions() -> dict:
+    receipts = [
+        simulation
+        for action in list_actions()
+        if action.get("status") == "simulated" and action.get("external_side_effect") is False
+        for simulation in action.get("simulations", [])
+    ]
+    return {
+        "receipts": sorted(receipts, key=lambda receipt: receipt.get("recorded_at", ""), reverse=True)
+    }
 
 
 @app.post("/api/actions/decide")
@@ -465,7 +631,8 @@ def lessons() -> dict:
 
 
 @app.post("/api/feedback")
-def feedback(body: FeedbackInput) -> dict:
+def feedback(body: FeedbackInput, request: Request) -> dict:
+    require_admin(request)
     plan_file = workspace_file("campaign_plan.json")
     if not plan_file.exists():
         raise HTTPException(status_code=409, detail="Create a campaign plan first.")
@@ -478,6 +645,7 @@ def feedback(body: FeedbackInput) -> dict:
 
 @app.post("/api/usability")
 def record_usability(body: UsabilityRecord, request: Request) -> dict:
+    require_admin(request)
     from datetime import datetime
 
     record = body.model_dump()
@@ -492,7 +660,8 @@ def record_usability(body: UsabilityRecord, request: Request) -> dict:
 
 
 @app.get("/api/usability")
-def usability_summary() -> dict:
+def usability_summary(request: Request) -> dict:
+    require_admin(request)
     records = read_jsonl(workspace_file("usability.jsonl"))
     def average(field: str) -> float:
         values = [float(row[field]) for row in records if float(row.get(field, 0) or 0) > 0]
@@ -513,7 +682,8 @@ def usability_summary() -> dict:
 
 
 @app.post("/api/evaluation/run")
-def evaluation_run() -> dict:
+def evaluation_run(request: Request) -> dict:
+    require_admin(request)
     try:
         report = run_evaluation()
     except FileNotFoundError as exc:
@@ -523,14 +693,17 @@ def evaluation_run() -> dict:
 
 
 @app.post("/api/evaluation/retrieval")
-def retrieval_evaluation() -> dict:
+def retrieval_evaluation(body: KnowledgeSessionAccess, request: Request) -> dict:
+    require_admin(request)
+    _require_knowledge_token(body.workflow_session_id, body.knowledge_token, allow_consumed=True)
     report = run_retrieval_evaluation()
     write_json(workspace_file("retrieval_report.json"), report)
     return report
 
 
 @app.get("/api/evaluation/report")
-def evaluation_report() -> dict:
+def evaluation_report(request: Request) -> dict:
+    require_admin(request)
     report_file = workspace_file("evaluation_report.json")
     if not report_file.exists():
         raise HTTPException(status_code=404, detail="No report yet.")

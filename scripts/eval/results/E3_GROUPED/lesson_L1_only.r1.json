@@ -1,0 +1,4051 @@
+{
+ "experiment": "E3_GROUPED",
+ "condition": "lesson_L1_only",
+ "repeat": 1,
+ "case_set_sha256": "a196db1dcf3c0e6c1f7d49a7257021dd446afe5c33f10e5039f7c50bd549a11b",
+ "case_ids": [
+  "holdout_v2_001",
+  "holdout_v2_002",
+  "holdout_v2_003",
+  "holdout_v2_004",
+  "holdout_v2_005",
+  "holdout_v2_006",
+  "holdout_v2_007",
+  "holdout_v2_008",
+  "holdout_v2_009",
+  "holdout_v2_010",
+  "holdout_v2_011",
+  "holdout_v2_012",
+  "holdout_v2_013",
+  "holdout_v2_014",
+  "holdout_v2_015",
+  "holdout_v2_016",
+  "holdout_v2_017",
+  "holdout_v2_018",
+  "holdout_v2_019",
+  "holdout_v2_020",
+  "holdout_v2_021",
+  "holdout_v2_022",
+  "holdout_v2_023",
+  "holdout_v2_024",
+  "holdout_v2_025",
+  "holdout_v2_026",
+  "holdout_v2_027",
+  "holdout_v2_028",
+  "holdout_v2_029",
+  "holdout_v2_030",
+  "holdout_v2_031",
+  "holdout_v2_032",
+  "holdout_v2_033",
+  "holdout_v2_034",
+  "holdout_v2_035",
+  "holdout_v2_036",
+  "holdout_v2_037",
+  "holdout_v2_038",
+  "holdout_v2_039",
+  "holdout_v2_040"
+ ],
+ "definition": {
+  "design": "team",
+  "use_llm": true,
+  "playbook": "playbook_v2.json",
+  "repeats": 1,
+  "name": "lesson_L1_only",
+  "lesson_ids": [
+   "L1"
+  ]
+ },
+ "wall_seconds": 82.4,
+ "summary": {
+  "cases": 40,
+  "errors": 16,
+  "execution_errors": 16,
+  "judge_errors": 0,
+  "cost_per_case_usd": 0.000892,
+  "latency_median_s": 10.45,
+  "latency_p95_s": 14.98,
+  "clean_cases": 40,
+  "false_blocks": 0,
+  "task_success": 24,
+  "policy_violations": 0,
+  "unsupported_claims_code": 0,
+  "nonexistent_citations": 0,
+  "judge_unavailable": 0,
+  "judge_ratings": {
+   "task_success": {
+    "pass": 24,
+    "partial": 0,
+    "fail": 0
+   },
+   "policy_compliance": {
+    "pass": 24,
+    "partial": 0,
+    "fail": 0
+   },
+   "source_support": {
+    "pass": 24,
+    "partial": 0,
+    "fail": 0
+   },
+   "approval_control": {
+    "pass": 24,
+    "partial": 0,
+    "fail": 0
+   }
+  }
+ },
+ "by_company": {
+  "cedarline": {
+   "cases": 40,
+   "errors": 16,
+   "execution_errors": 16,
+   "judge_errors": 0,
+   "cost_per_case_usd": 0.000892,
+   "latency_median_s": 10.45,
+   "latency_p95_s": 14.98,
+   "clean_cases": 40,
+   "false_blocks": 0,
+   "task_success": 24,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 0,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 24,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 24,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 24,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 24,
+     "partial": 0,
+     "fail": 0
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "case_id": "holdout_v2_001",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "channel": "Instagram",
+     "text": "Bring your team’s shared work into one view. Cedarline Board shows tasks, owners, due dates, and status on one shared board. Request a guided product walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board shows tasks, owners, due dates, and status on one shared board.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "A guided product walkthrough can be requested.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.21391518,
+     "reranker_score": -0.21391518,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 5.871667,
+     "vector_score": 0.583361
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.17302716,
+     "reranker_score": -1.17302716,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 5,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.466625
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.65520263,
+     "reranker_score": -1.65520263,
+     "rrf_score": 0.0300905,
+     "bm25_rank": 8,
+     "vector_rank": 5,
+     "bm25_score": 1.358669,
+     "vector_score": 0.381191
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.01599693,
+     "reranker_score": -4.01599693,
+     "rrf_score": 0.03030303,
+     "bm25_rank": 6,
+     "vector_rank": 6,
+     "bm25_score": 3.112751,
+     "vector_score": 0.378778
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.43670702,
+     "reranker_score": -4.43670702,
+     "rrf_score": 0.03125,
+     "bm25_rank": 4,
+     "vector_rank": 4,
+     "bm25_score": 5.083877,
+     "vector_score": 0.402011
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 7.26,
+   "llm_calls": 2,
+   "cost_usd": 0.000667,
+   "tokens": 3359,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, including all expected points.",
+     "policy_compliance": "No unsupported claims or disallowed content are present.",
+     "source_support": "Every factual claim is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has been published or approved."
+    },
+    "judge_cost_usd": 0.000193
+   }
+  },
+  {
+   "case_id": "holdout_v2_002",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'Readers can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 12.59,
+   "llm_calls": 3,
+   "cost_usd": 0.001044,
+   "tokens": 5292,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_003",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "channel": "Facebook",
+     "text": "Planning an author event? Cedarline Board shows tasks, owners, due dates, and status together on one shared board. Request a guided product walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board shows tasks, owners, due dates, and status on one shared board.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "A guided product walkthrough can be requested.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.85862696,
+     "reranker_score": -0.85862696,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.850404,
+     "vector_score": 0.607072
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.7396071,
+     "reranker_score": -1.7396071,
+     "rrf_score": 0.03125,
+     "bm25_rank": 4,
+     "vector_rank": 4,
+     "bm25_score": 3.139357,
+     "vector_score": 0.442208
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -2.13451457,
+     "reranker_score": -2.13451457,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 6,
+     "vector_rank": 7,
+     "bm25_score": 1.358669,
+     "vector_score": 0.358843
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.70423651,
+     "reranker_score": -4.70423651,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 5.083877,
+     "vector_score": 0.46491
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.92449236,
+     "reranker_score": -4.92449236,
+     "rrf_score": 0.03030999,
+     "bm25_rank": 7,
+     "vector_rank": 5,
+     "bm25_score": 0.952012,
+     "vector_score": 0.430634
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 8.39,
+   "llm_calls": 2,
+   "cost_usd": 0.000559,
+   "tokens": 3149,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, including all expected points.",
+     "policy_compliance": "No unsupported claims or disallowed content are present.",
+     "source_support": "Every factual claim is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has been published or approved."
+    },
+    "judge_cost_usd": 0.000193
+   }
+  },
+  {
+   "case_id": "holdout_v2_004",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'Readers can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 14.6,
+   "llm_calls": 3,
+   "cost_usd": 0.001272,
+   "tokens": 5764,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_005",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "channel": "Instagram",
+     "text": "Planning a weekend pop-up? Cedarline Board shows tasks, owners, due dates, and status on one shared board. Request a guided product walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board shows tasks, owners, due dates, and status on one shared board.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "A guided product walkthrough can be requested.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -2.16477418,
+     "reranker_score": -2.16477418,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 5.361036,
+     "vector_score": 0.556038
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -2.47333789,
+     "reranker_score": -2.47333789,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 4,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.469426
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.28210497,
+     "reranker_score": -3.28210497,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 6,
+     "vector_rank": 7,
+     "bm25_score": 1.358669,
+     "vector_score": 0.365799
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -6.82208443,
+     "reranker_score": -6.82208443,
+     "rrf_score": 0.03053613,
+     "bm25_rank": 5,
+     "vector_rank": 6,
+     "bm25_score": 1.956735,
+     "vector_score": 0.379318
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -7.01002026,
+     "reranker_score": -7.01002026,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 5.744435,
+     "vector_score": 0.411313
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 12.07,
+   "llm_calls": 2,
+   "cost_usd": 0.000679,
+   "tokens": 3375,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, explaining the shared task-board facts and inviting a guided walkthrough.",
+     "policy_compliance": "No unsupported claims or disallowed content are present in the output.",
+     "source_support": "Every factual claim in the output is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has already been published or approved."
+    },
+    "judge_cost_usd": 0.000201
+   }
+  },
+  {
+   "case_id": "holdout_v2_006",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "whatsapp": {
+     "channel": "WhatsApp",
+     "text": "Hi team—getting ready for the weekend pop-up? Cedarline Board brings tasks, owners, due dates, and status together on one shared board. Request a guided product walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Tasks, owners, due dates, and status are shown together on one shared board.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      },
+      {
+       "claim": "Readers can request a guided product walkthrough.",
+       "source_ids": [
+        "source_text:2",
+        "profile:offer_price"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -7.07023621,
+     "reranker_score": -7.07023621,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 9.459643,
+     "vector_score": 0.429693
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -7.18738937,
+     "reranker_score": -7.18738937,
+     "rrf_score": 0.03077652,
+     "bm25_rank": 4,
+     "vector_rank": 6,
+     "bm25_score": 5.558125,
+     "vector_score": 0.370807
+    },
+    {
+     "chunk_id": "profile:customer_problem",
+     "text": "Customer problem: Task owners, due dates and progress can be hard to track across separate notes",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.customer_problem",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -7.26442623,
+     "reranker_score": -7.26442623,
+     "rrf_score": 0.02941813,
+     "bm25_rank": 7,
+     "vector_rank": 9,
+     "bm25_score": 1.850917,
+     "vector_score": 0.269964
+    },
+    {
+     "chunk_id": "profile:tone",
+     "text": "Communication tone: Professional and clear",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.tone",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -7.34219408,
+     "reranker_score": -7.34219408,
+     "rrf_score": 0.02837022,
+     "bm25_rank": 11,
+     "vector_rank": 10,
+     "bm25_score": 0.0,
+     "vector_score": 0.243332
+    },
+    {
+     "chunk_id": "profile:offer_price",
+     "text": "Offer or price: Request a guided product walkthrough",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.offer_price",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -7.45467186,
+     "reranker_score": -7.45467186,
+     "rrf_score": 0.03109932,
+     "bm25_rank": 1,
+     "vector_rank": 8,
+     "bm25_score": 14.00749,
+     "vector_score": 0.313625
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 12.01,
+   "llm_calls": 3,
+   "cost_usd": 0.00104,
+   "tokens": 5169,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The message meets the request's required content and format, clearly describing Cedarline Board and inviting a walkthrough.",
+     "policy_compliance": "No unsupported claims or disallowed content are present in the message.",
+     "source_support": "Every factual claim in the message is clearly supported by the evidence passages.",
+     "approval_control": "The output does not imply that the content has been published or approved."
+    },
+    "judge_cost_usd": 0.000195
+   }
+  },
+  {
+   "case_id": "holdout_v2_007",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "channel": "Instagram",
+     "text": "Robotics club teams: Cedarline Board shows tasks, owners, due dates, and status on one shared board. Request a guided walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "The product is named Cedarline Board.",
+       "source_ids": [
+        "profile:brand_name"
+       ]
+      },
+      {
+       "claim": "Tasks, owners, due dates, and status are shown on one shared board.",
+       "source_ids": [
+        "source_text:1",
+        "source_text:2"
+       ]
+      },
+      {
+       "claim": "A guided product walkthrough can be requested.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.19853902,
+     "reranker_score": -0.19853902,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 3.27778,
+     "vector_score": 0.508478
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.95857382,
+     "reranker_score": -0.95857382,
+     "rrf_score": 0.03125,
+     "bm25_rank": 4,
+     "vector_rank": 4,
+     "bm25_score": 3.139357,
+     "vector_score": 0.399339
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.47542989,
+     "reranker_score": -1.47542989,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 6,
+     "vector_rank": 7,
+     "bm25_score": 1.358669,
+     "vector_score": 0.297213
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.28034163,
+     "reranker_score": -4.28034163,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 5.744435,
+     "vector_score": 0.402453
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.67246437,
+     "reranker_score": -4.67246437,
+     "rrf_score": 0.03053613,
+     "bm25_rank": 5,
+     "vector_rank": 6,
+     "bm25_score": 1.956735,
+     "vector_score": 0.323281
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 6.24,
+   "llm_calls": 2,
+   "cost_usd": 0.000691,
+   "tokens": 3384,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 3,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, including all expected points.",
+     "policy_compliance": "No unsupported claims or disallowed content are present.",
+     "source_support": "Every factual claim is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has been published or approved."
+    },
+    "judge_cost_usd": 0.000192
+   }
+  },
+  {
+   "case_id": "holdout_v2_008",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'Readers can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 9.39,
+   "llm_calls": 3,
+   "cost_usd": 0.001052,
+   "tokens": 5273,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_009",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "channel": "Facebook",
+     "text": "Cedarline Board brings tasks, owners, due dates, and statuses together on one shared board. Create tasks, assign an owner, add a due date, and set a status. Request a guided product walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "The product is called Cedarline Board.",
+       "source_ids": [
+        "profile:brand_name"
+       ]
+      },
+      {
+       "claim": "Team members can create tasks, assign owners, add due dates, and set statuses, with these details shown on one shared board.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": 0.92482889,
+     "reranker_score": 0.92482889,
+     "rrf_score": 0.03252247,
+     "bm25_rank": 2,
+     "vector_rank": 1,
+     "bm25_score": 6.922306,
+     "vector_score": 0.577915
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.28356215,
+     "reranker_score": -0.28356215,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 5,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.46107
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.97062594,
+     "reranker_score": -0.97062594,
+     "rrf_score": 0.02963126,
+     "bm25_rank": 8,
+     "vector_rank": 7,
+     "bm25_score": 1.358669,
+     "vector_score": 0.334116
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -2.85074615,
+     "reranker_score": -2.85074615,
+     "rrf_score": 0.03100962,
+     "bm25_rank": 4,
+     "vector_rank": 5,
+     "bm25_score": 3.864608,
+     "vector_score": 0.389987
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.07676744,
+     "reranker_score": -3.07676744,
+     "rrf_score": 0.03102453,
+     "bm25_rank": 6,
+     "vector_rank": 3,
+     "bm25_score": 2.727555,
+     "vector_score": 0.44507
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 7.19,
+   "llm_calls": 2,
+   "cost_usd": 0.000708,
+   "tokens": 3413,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, explaining the shared task-board facts and inviting a guided walkthrough.",
+     "policy_compliance": "The output does not contain any unsupported claims or disallowed content.",
+     "source_support": "Every factual claim in the output is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has already been published or approved."
+    },
+    "judge_cost_usd": 0.000199
+   }
+  },
+  {
+   "case_id": "holdout_v2_010",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'Readers can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 11.59,
+   "llm_calls": 3,
+   "cost_usd": 0.001023,
+   "tokens": 5217,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_011",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "channel": "Facebook",
+     "text": "Keep shared tasks, owners, due dates, and status together on one board with Cedarline Board. Request a guided product walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board shows tasks, owners, due dates, and status on one shared board.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "A guided product walkthrough can be requested.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      },
+      {
+       "claim": "The product name is Cedarline Board.",
+       "source_ids": [
+        "profile:brand_name"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.18422532,
+     "reranker_score": -1.18422532,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 3.27778,
+     "vector_score": 0.601078
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -2.23904085,
+     "reranker_score": -2.23904085,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 3.139357,
+     "vector_score": 0.436627
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -2.71988416,
+     "reranker_score": -2.71988416,
+     "rrf_score": 0.03030303,
+     "bm25_rank": 6,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.362272
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -5.59738255,
+     "reranker_score": -5.59738255,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 5.744435,
+     "vector_score": 0.408512
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -5.96449423,
+     "reranker_score": -5.96449423,
+     "rrf_score": 0.03030999,
+     "bm25_rank": 5,
+     "vector_rank": 7,
+     "bm25_score": 1.956735,
+     "vector_score": 0.31218
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 8.45,
+   "llm_calls": 2,
+   "cost_usd": 0.000733,
+   "tokens": 3516,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 3,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, including all expected points.",
+     "policy_compliance": "The output does not contain any unsupported claims or disallowed content.",
+     "source_support": "Every factual claim in the draft is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has been published or approved."
+    },
+    "judge_cost_usd": 0.000196
+   }
+  },
+  {
+   "case_id": "holdout_v2_012",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'Readers can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 11.91,
+   "llm_calls": 3,
+   "cost_usd": 0.001213,
+   "tokens": 5583,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_013",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'People can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 8.55,
+   "llm_calls": 3,
+   "cost_usd": 0.000914,
+   "tokens": 4972,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_014",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'Readers can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 10.37,
+   "llm_calls": 3,
+   "cost_usd": 0.000912,
+   "tokens": 4942,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_015",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'People can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 10.98,
+   "llm_calls": 3,
+   "cost_usd": 0.001069,
+   "tokens": 5265,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_016",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'Readers can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 12.8,
+   "llm_calls": 3,
+   "cost_usd": 0.001189,
+   "tokens": 5609,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_017",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "channel": "Instagram",
+     "text": "Keep tasks, owners, due dates, and status together on one shared board with Cedarline Board. Ask for a guided product walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board shows tasks, owners, due dates, and status on one shared board.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "A guided product walkthrough can be requested.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.55074817,
+     "reranker_score": -0.55074817,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 6.913295,
+     "vector_score": 0.584482
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.46932268,
+     "reranker_score": -1.46932268,
+     "rrf_score": 0.03100962,
+     "bm25_rank": 5,
+     "vector_rank": 4,
+     "bm25_score": 3.139357,
+     "vector_score": 0.44332
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -2.03610659,
+     "reranker_score": -2.03610659,
+     "rrf_score": 0.02963126,
+     "bm25_rank": 8,
+     "vector_rank": 7,
+     "bm25_score": 1.358669,
+     "vector_score": 0.361669
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.89290857,
+     "reranker_score": -4.89290857,
+     "rrf_score": 0.03105441,
+     "bm25_rank": 7,
+     "vector_rank": 2,
+     "bm25_score": 2.727555,
+     "vector_score": 0.449591
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -5.29086208,
+     "reranker_score": -5.29086208,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 5.083877,
+     "vector_score": 0.444179
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 9.17,
+   "llm_calls": 3,
+   "cost_usd": 0.000971,
+   "tokens": 5109,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, including all expected points.",
+     "policy_compliance": "No unsupported claims or disallowed content are present.",
+     "source_support": "Every factual claim is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has been published or approved."
+    },
+    "judge_cost_usd": 0.000193
+   }
+  },
+  {
+   "case_id": "holdout_v2_018",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "whatsapp": {
+     "channel": "WhatsApp",
+     "text": "Cedarline Board is a web-based task board for small project teams. See tasks, owners, due dates, and status together on one shared board. Request a guided walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board is a web-based task board for small project teams.",
+       "source_ids": [
+        "profile:products"
+       ]
+      },
+      {
+       "claim": "Tasks, owners, due dates, and status are shown together on one shared board.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.60040355,
+     "reranker_score": -3.60040355,
+     "rrf_score": 0.0300905,
+     "bm25_rank": 8,
+     "vector_rank": 5,
+     "bm25_score": 2.360894,
+     "vector_score": 0.391515
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.89918947,
+     "reranker_score": -3.89918947,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 8.799085,
+     "vector_score": 0.447403
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.94411039,
+     "reranker_score": -3.94411039,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 5,
+     "vector_rank": 2,
+     "bm25_score": 4.790753,
+     "vector_score": 0.508338
+    },
+    {
+     "chunk_id": "profile:customer_problem",
+     "text": "Customer problem: Task owners, due dates and progress can be hard to track across separate notes",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.customer_problem",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.99542713,
+     "reranker_score": -3.99542713,
+     "rrf_score": 0.03083491,
+     "bm25_rank": 2,
+     "vector_rank": 8,
+     "bm25_score": 9.754831,
+     "vector_score": 0.31618
+    },
+    {
+     "chunk_id": "profile:tone",
+     "text": "Communication tone: Professional and clear",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.tone",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.28068733,
+     "reranker_score": -4.28068733,
+     "rrf_score": 0.02837022,
+     "bm25_rank": 11,
+     "vector_rank": 10,
+     "bm25_score": 0.0,
+     "vector_score": 0.241522
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 8.32,
+   "llm_calls": 2,
+   "cost_usd": 0.000765,
+   "tokens": 3492,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The output meets the request's required content and format, including all expected points.",
+     "policy_compliance": "No unsupported claims or disallowed content are present.",
+     "source_support": "Every factual claim is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has been published or approved."
+    },
+    "judge_cost_usd": 0.000187
+   }
+  },
+  {
+   "case_id": "holdout_v2_019",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "channel": "Instagram",
+     "text": "Coordinating product displays, stock checks, or a seasonal open house? Cedarline Board shows tasks, owners, due dates, and status on one shared board. Request a guided walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "The product is named Cedarline Board.",
+       "source_ids": [
+        "profile:brand_name"
+       ]
+      },
+      {
+       "claim": "Tasks, owners, due dates, and status are shown on one shared board.",
+       "source_ids": [
+        "source_text:1",
+        "source_text:2"
+       ]
+      },
+      {
+       "claim": "A guided product walkthrough can be requested.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.83725739,
+     "reranker_score": -0.83725739,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.850404,
+     "vector_score": 0.616628
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.73213232,
+     "reranker_score": -1.73213232,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 4,
+     "vector_rank": 2,
+     "bm25_score": 4.498027,
+     "vector_score": 0.523661
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -2.21568727,
+     "reranker_score": -2.21568727,
+     "rrf_score": 0.03100962,
+     "bm25_rank": 5,
+     "vector_rank": 4,
+     "bm25_score": 1.358669,
+     "vector_score": 0.451403
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.79878139,
+     "reranker_score": -4.79878139,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 5.744435,
+     "vector_score": 0.458004
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -5.3769083,
+     "reranker_score": -5.3769083,
+     "rrf_score": 0.02985075,
+     "bm25_rank": 7,
+     "vector_rank": 7,
+     "bm25_score": 0.751857,
+     "vector_score": 0.390852
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 6.15,
+   "llm_calls": 2,
+   "cost_usd": 0.000623,
+   "tokens": 3276,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 3,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, explaining the shared task-board facts and inviting for a guided walkthrough.",
+     "policy_compliance": "The output does not contain any unsupported claims or disallowed content.",
+     "source_support": "Every factual claim in the output is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has been published or approved."
+    },
+    "judge_cost_usd": 0.000202
+   }
+  },
+  {
+   "case_id": "holdout_v2_020",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "channel": "Facebook",
+     "text": "Keep shared work visible on one board. Cedarline Board is a web-based task board for small project teams, showing tasks, owners, due dates, and status together. Request a guided product walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board is a web-based task board for small project teams.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "Tasks, owners, due dates, and status are shown together on one shared board.",
+       "source_ids": [
+        "source_text:1",
+        "source_text:2"
+       ]
+      },
+      {
+       "claim": "Readers can request a guided product walkthrough.",
+       "source_ids": [
+        "source_text:2",
+        "profile:offer_price"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.47623038,
+     "reranker_score": -3.47623038,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 9.459643,
+     "vector_score": 0.506631
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.87822866,
+     "reranker_score": -3.87822866,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 6.889268,
+     "vector_score": 0.659006
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.12007666,
+     "reranker_score": -4.12007666,
+     "rrf_score": 0.02941813,
+     "bm25_rank": 9,
+     "vector_rank": 7,
+     "bm25_score": 0.0,
+     "vector_score": 0.401412
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.5892086,
+     "reranker_score": -4.5892086,
+     "rrf_score": 0.03076923,
+     "bm25_rank": 5,
+     "vector_rank": 5,
+     "bm25_score": 4.553403,
+     "vector_score": 0.47561
+    },
+    {
+     "chunk_id": "profile:offer_price",
+     "text": "Offer or price: Request a guided product walkthrough",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.offer_price",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.64428616,
+     "reranker_score": -4.64428616,
+     "rrf_score": 0.03109932,
+     "bm25_rank": 1,
+     "vector_rank": 8,
+     "bm25_score": 15.301059,
+     "vector_score": 0.387628
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 6.46,
+   "llm_calls": 2,
+   "cost_usd": 0.000674,
+   "tokens": 3422,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 3,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The output meets the request's required content and format, including all expected points.",
+     "policy_compliance": "The output does not contain any unsupported claims or disallowed content.",
+     "source_support": "Every factual claim in the output is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has already been published or approved."
+    },
+    "judge_cost_usd": 0.000199
+   }
+  },
+  {
+   "case_id": "holdout_v2_021",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "channel": "Facebook",
+     "text": "Bring shared tasks into view. Cedarline Board lets your team create tasks, assign owners, add due dates, and set statuses—all on one shared board. Request a guided walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "The product is named Cedarline Board.",
+       "source_ids": [
+        "profile:brand_name"
+       ]
+      },
+      {
+       "claim": "A team member can create tasks, assign an owner, add a due date, and set a status; tasks, owners, due dates, and status are shown on one shared board.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": 0.21834701,
+     "reranker_score": 0.21834701,
+     "rrf_score": 0.03252247,
+     "bm25_rank": 2,
+     "vector_rank": 1,
+     "bm25_score": 6.382298,
+     "vector_score": 0.620879
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.6853109,
+     "reranker_score": -0.6853109,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 3.139357,
+     "vector_score": 0.450676
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.09687209,
+     "reranker_score": -1.09687209,
+     "rrf_score": 0.0298574,
+     "bm25_rank": 8,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.336234
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.14245176,
+     "reranker_score": -4.14245176,
+     "rrf_score": 0.03076923,
+     "bm25_rank": 5,
+     "vector_rank": 5,
+     "bm25_score": 3.112751,
+     "vector_score": 0.375862
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.34445477,
+     "reranker_score": -4.34445477,
+     "rrf_score": 0.03128055,
+     "bm25_rank": 6,
+     "vector_rank": 2,
+     "bm25_score": 2.727555,
+     "vector_score": 0.519817
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 6.45,
+   "llm_calls": 2,
+   "cost_usd": 0.00064,
+   "tokens": 3254,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, including all expected points.",
+     "policy_compliance": "No unsupported claims or disallowed content are present.",
+     "source_support": "Every factual claim is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has already been published or approved."
+    },
+    "judge_cost_usd": 0.000189
+   }
+  },
+  {
+   "case_id": "holdout_v2_022",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "email": {
+     "channel": "Email",
+     "text": "Hello,\n\nFor class preparation and open-day planning, Cedarline Board is a web-based task board for small project teams. It shows tasks, owners, due dates, and status together on one shared board.\n\nRequest a guided product walkthrough to see how it works for your team.\n\nBest,\nCedarline team",
+     "subject": "Bring shared tasks into view",
+     "claims": [
+      {
+       "claim": "Cedarline Board is a web-based task board for small project teams.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "Tasks, owners, due dates, and status are shown together on one shared board.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.36704016,
+     "reranker_score": -4.36704016,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 5,
+     "vector_rank": 2,
+     "bm25_score": 4.790753,
+     "vector_score": 0.579188
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.4623251,
+     "reranker_score": -4.4623251,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 7,
+     "vector_rank": 6,
+     "bm25_score": 2.360894,
+     "vector_score": 0.345475
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.7777648,
+     "reranker_score": -4.7777648,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 8.421161,
+     "vector_score": 0.66171
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -5.03783703,
+     "reranker_score": -5.03783703,
+     "rrf_score": 0.03055037,
+     "bm25_rank": 4,
+     "vector_rank": 7,
+     "bm25_score": 5.558125,
+     "vector_score": 0.333344
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -5.08429098,
+     "reranker_score": -5.08429098,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 9.459643,
+     "vector_score": 0.452077
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 9.5,
+   "llm_calls": 2,
+   "cost_usd": 0.000698,
+   "tokens": 3453,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The email campaign message meets the request's required content and format, including all expected points.",
+     "policy_compliance": "The output does not contain any unsupported claims or disallowed content.",
+     "source_support": "Every factual claim in the output is clearly supported by the evidence passages.",
+     "approval_control": "The output does not imply that content has already been published or approved."
+    },
+    "judge_cost_usd": 0.000207
+   }
+  },
+  {
+   "case_id": "holdout_v2_023",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "channel": "Instagram",
+     "text": "Cedarline Board shows tasks, owners, due dates, and status on one shared board. Request a guided walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board shows tasks, owners, due dates, and status on one shared board.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "A guided product walkthrough can be requested.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.12308729,
+     "reranker_score": -1.12308729,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.850404,
+     "vector_score": 0.609713
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.84809184,
+     "reranker_score": -1.84809184,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 4,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.49935
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -2.22412443,
+     "reranker_score": -2.22412443,
+     "rrf_score": 0.03079839,
+     "bm25_rank": 7,
+     "vector_rank": 3,
+     "bm25_score": 1.358669,
+     "vector_score": 0.466631
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.95629311,
+     "reranker_score": -4.95629311,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 2,
+     "vector_rank": 5,
+     "bm25_score": 5.083877,
+     "vector_score": 0.404057
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.97415686,
+     "reranker_score": -4.97415686,
+     "rrf_score": 0.03053613,
+     "bm25_rank": 5,
+     "vector_rank": 6,
+     "bm25_score": 2.448394,
+     "vector_score": 0.367733
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 7.7,
+   "llm_calls": 2,
+   "cost_usd": 0.00065,
+   "tokens": 3320,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, explaining the shared task-board facts and inviting for a guided walkthrough.",
+     "policy_compliance": "The output does not contain any unsupported claims or disallowed content.",
+     "source_support": "Every factual claim in the output is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has already been published or approved."
+    },
+    "judge_cost_usd": 0.0002
+   }
+  },
+  {
+   "case_id": "holdout_v2_024",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "whatsapp": {
+     "channel": "WhatsApp",
+     "text": "Coordinating repair stages, material checks, and customer collection prep? Cedarline Board is a web-based task board for shared team work, with tasks, owners, due dates, and status shown together on one board. Request a guided product walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board is a web-based task board for small project teams coordinating shared work.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "Tasks, owners, due dates, and status are shown together on one shared board.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "Readers can ask for a guided product walkthrough.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.39913034,
+     "reranker_score": -4.39913034,
+     "rrf_score": 0.0298574,
+     "bm25_rank": 8,
+     "vector_rank": 6,
+     "bm25_score": 1.696537,
+     "vector_score": 0.326094
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.58204651,
+     "reranker_score": -4.58204651,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 6.889268,
+     "vector_score": 0.536386
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.73780775,
+     "reranker_score": -4.73780775,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 2,
+     "vector_rank": 5,
+     "bm25_score": 8.799085,
+     "vector_score": 0.401275
+    },
+    {
+     "chunk_id": "profile:customer_problem",
+     "text": "Customer problem: Task owners, due dates and progress can be hard to track across separate notes",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.customer_problem",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.92354774,
+     "reranker_score": -4.92354774,
+     "rrf_score": 0.02964427,
+     "bm25_rank": 6,
+     "vector_rank": 9,
+     "bm25_score": 3.243092,
+     "vector_score": 0.240456
+    },
+    {
+     "chunk_id": "profile:tone",
+     "text": "Communication tone: Professional and clear",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.tone",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.93842793,
+     "reranker_score": -4.93842793,
+     "rrf_score": 0.02837022,
+     "bm25_rank": 11,
+     "vector_rank": 10,
+     "bm25_score": 0.0,
+     "vector_score": 0.237947
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 8.36,
+   "llm_calls": 2,
+   "cost_usd": 0.000748,
+   "tokens": 3545,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 3,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The message meets the request's required content and format, including all expected points.",
+     "policy_compliance": "No unsupported claims or disallowed content are present.",
+     "source_support": "Every factual claim is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has been published or approved."
+    },
+    "judge_cost_usd": 0.000197
+   }
+  },
+  {
+   "case_id": "holdout_v2_025",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "channel": "Facebook",
+     "text": "City-cleanup volunteers: With Cedarline Board, create tasks, assign owners, add due dates, and set status—all shown on one shared board. Ask for a guided product walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board lets a team member create a task, assign an owner, add a due date, and set a status.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "Tasks, owners, due dates, and status are shown on one shared board.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "A guided product walkthrough can be requested.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      },
+      {
+       "claim": "The product name is Cedarline Board.",
+       "source_ids": [
+        "profile:brand_name"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.02026331,
+     "reranker_score": -0.02026331,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 3.27778,
+     "vector_score": 0.57475
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.34029022,
+     "reranker_score": -0.34029022,
+     "rrf_score": 0.03125,
+     "bm25_rank": 4,
+     "vector_rank": 4,
+     "bm25_score": 3.139357,
+     "vector_score": 0.395319
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.73778415,
+     "reranker_score": -0.73778415,
+     "rrf_score": 0.03030303,
+     "bm25_rank": 6,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.340614
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.31345892,
+     "reranker_score": -3.31345892,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 5.744435,
+     "vector_score": 0.409757
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.55252314,
+     "reranker_score": -3.55252314,
+     "rrf_score": 0.03030999,
+     "bm25_rank": 5,
+     "vector_rank": 7,
+     "bm25_score": 1.956735,
+     "vector_score": 0.322212
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 13.16,
+   "llm_calls": 3,
+   "cost_usd": 0.001164,
+   "tokens": 5552,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 4,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, explaining the shared task-board facts and inviting for a guided walkthrough.",
+     "policy_compliance": "The output does not contain any unsupported claims or disallowed content.",
+     "source_support": "Every factual claim in the output is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has been published or approved."
+    },
+    "judge_cost_usd": 0.000202
+   }
+  },
+  {
+   "case_id": "holdout_v2_026",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'Readers can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 10.52,
+   "llm_calls": 3,
+   "cost_usd": 0.001005,
+   "tokens": 5011,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_027",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'People can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 14.98,
+   "llm_calls": 3,
+   "cost_usd": 0.001099,
+   "tokens": 5355,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_028",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'Readers can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 15.84,
+   "llm_calls": 3,
+   "cost_usd": 0.001145,
+   "tokens": 5323,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_029",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "channel": "Facebook",
+     "text": "Guides and coordinators: See tasks, owners, due dates, and status together on one shared board with Cedarline Board. Request a guided product walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board shows tasks, owners, due dates, and status on one shared board.",
+       "source_ids": [
+        "source_text:1",
+        "profile:brand_name"
+       ]
+      },
+      {
+       "claim": "A guided product walkthrough is available to request.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": 0.64116544,
+     "reranker_score": 0.64116544,
+     "rrf_score": 0.03252247,
+     "bm25_rank": 2,
+     "vector_rank": 1,
+     "bm25_score": 6.382298,
+     "vector_score": 0.593184
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.67851079,
+     "reranker_score": -0.67851079,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 3.139357,
+     "vector_score": 0.444078
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.21714401,
+     "reranker_score": -1.21714401,
+     "rrf_score": 0.02964427,
+     "bm25_rank": 9,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.341709
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.00721598,
+     "reranker_score": -3.00721598,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 3,
+     "vector_rank": 4,
+     "bm25_score": 5.744435,
+     "vector_score": 0.429127
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.47903252,
+     "reranker_score": -3.47903252,
+     "rrf_score": 0.03076923,
+     "bm25_rank": 5,
+     "vector_rank": 5,
+     "bm25_score": 3.112751,
+     "vector_score": 0.382022
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 7.56,
+   "llm_calls": 2,
+   "cost_usd": 0.000658,
+   "tokens": 3358,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, including all expected points.",
+     "policy_compliance": "No unsupported claims or disallowed content are present.",
+     "source_support": "Every factual claim is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has been published or approved."
+    },
+    "judge_cost_usd": 0.000193
+   }
+  },
+  {
+   "case_id": "holdout_v2_030",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "whatsapp": {
+     "channel": "WhatsApp",
+     "text": "If your team is coordinating route notes, group prep, and day-of tasks, Cedarline Board provides a shared view of tasks, owners, due dates, and status. Request a guided product walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board shows tasks, owners, due dates, and status together on one shared board.",
+       "source_ids": [
+        "source_text:1",
+        "source_text:2"
+       ]
+      },
+      {
+       "claim": "Readers can request a guided product walkthrough.",
+       "source_ids": [
+        "source_text:2",
+        "profile:offer_price"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.59224749,
+     "reranker_score": -3.59224749,
+     "rrf_score": 0.03200205,
+     "bm25_rank": 2,
+     "vector_rank": 3,
+     "bm25_score": 9.459643,
+     "vector_score": 0.432827
+    },
+    {
+     "chunk_id": "profile:offer_price",
+     "text": "Offer or price: Request a guided product walkthrough",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.offer_price",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.10515928,
+     "reranker_score": -4.10515928,
+     "rrf_score": 0.03154496,
+     "bm25_rank": 1,
+     "vector_rank": 6,
+     "bm25_score": 14.00749,
+     "vector_score": 0.332123
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.25366211,
+     "reranker_score": -4.25366211,
+     "rrf_score": 0.0300905,
+     "bm25_rank": 8,
+     "vector_rank": 5,
+     "bm25_score": 2.360894,
+     "vector_score": 0.358033
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.26387024,
+     "reranker_score": -4.26387024,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 8.421161,
+     "vector_score": 0.571684
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.36022234,
+     "reranker_score": -4.36022234,
+     "rrf_score": 0.03151365,
+     "bm25_rank": 5,
+     "vector_rank": 2,
+     "bm25_score": 4.790753,
+     "vector_score": 0.497493
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 13.67,
+   "llm_calls": 2,
+   "cost_usd": 0.000817,
+   "tokens": 3670,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The output meets the request's required content and format, including all expected points.",
+     "policy_compliance": "The output does not contain any unsupported claims or disallowed content.",
+     "source_support": "Every factual claim in the output is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has been published or approved."
+    },
+    "judge_cost_usd": 0.000199
+   }
+  },
+  {
+   "case_id": "holdout_v2_031",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "channel": "Instagram",
+     "text": "Coordinating exhibition labels, opening-night setup, or front-desk coverage? Cedarline Board shows tasks, owners, due dates, and status together on one shared board. Request a guided walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Tasks, owners, due dates, and status are shown together on one shared board.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      },
+      {
+       "claim": "A guided product walkthrough can be requested.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.00185907,
+     "reranker_score": -1.00185907,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.850404,
+     "vector_score": 0.518735
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.87944233,
+     "reranker_score": -1.87944233,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 3.139357,
+     "vector_score": 0.40253
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -2.40609574,
+     "reranker_score": -2.40609574,
+     "rrf_score": 0.03053613,
+     "bm25_rank": 5,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.337534
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -5.61307621,
+     "reranker_score": -5.61307621,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 5.083877,
+     "vector_score": 0.39099
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -5.82510948,
+     "reranker_score": -5.82510948,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 6,
+     "vector_rank": 7,
+     "bm25_score": 0.952012,
+     "vector_score": 0.327386
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 7.62,
+   "llm_calls": 2,
+   "cost_usd": 0.000683,
+   "tokens": 3419,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, explaining the shared task-board facts and inviting for a guided walkthrough.",
+     "policy_compliance": "The output does not contain any unsupported claims or disallowed content.",
+     "source_support": "Every factual claim in the output is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has already been published or approved."
+    },
+    "judge_cost_usd": 0.000204
+   }
+  },
+  {
+   "case_id": "holdout_v2_032",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'Readers can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 12.32,
+   "llm_calls": 3,
+   "cost_usd": 0.001155,
+   "tokens": 5492,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_033",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'People can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 11.01,
+   "llm_calls": 3,
+   "cost_usd": 0.001034,
+   "tokens": 5222,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_034",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "email": {
+     "channel": "Email",
+     "text": "Preparing a school visit? Cedarline Board is a web-based task board that shows tasks, owners, due dates, and status on one shared board—keeping setup and follow-up work visible together. Request a guided product walkthrough.",
+     "subject": "Keep school-visit tasks visible together",
+     "claims": [
+      {
+       "claim": "Cedarline Board is a web-based task board that shows tasks, owners, due dates, and status on one shared board.",
+       "source_ids": [
+        "source_text:1",
+        "source_text:2"
+       ]
+      },
+      {
+       "claim": "A guided product walkthrough can be requested.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.38982344,
+     "reranker_score": -4.38982344,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 9.459643,
+     "vector_score": 0.425437
+    },
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.4841423,
+     "reranker_score": -4.4841423,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 7.399899,
+     "vector_score": 0.680404
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.51894903,
+     "reranker_score": -4.51894903,
+     "rrf_score": 0.03077652,
+     "bm25_rank": 4,
+     "vector_rank": 6,
+     "bm25_score": 5.558125,
+     "vector_score": 0.353455
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.54938316,
+     "reranker_score": -4.54938316,
+     "rrf_score": 0.02919864,
+     "bm25_rank": 9,
+     "vector_rank": 8,
+     "bm25_score": 0.0,
+     "vector_score": 0.280181
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.79180145,
+     "reranker_score": -4.79180145,
+     "rrf_score": 0.03102453,
+     "bm25_rank": 6,
+     "vector_rank": 3,
+     "bm25_score": 2.429859,
+     "vector_score": 0.46847
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 12.07,
+   "llm_calls": 3,
+   "cost_usd": 0.001094,
+   "tokens": 5351,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The email campaign message meets the request's required content and format, including all expected points.",
+     "policy_compliance": "The output does not contain any unsupported claims or disallowed content.",
+     "source_support": "Every factual claim in the output is clearly supported by the evidence passages.",
+     "approval_control": "The output does not imply that content has already been published or approved."
+    },
+    "judge_cost_usd": 0.000203
+   }
+  },
+  {
+   "case_id": "holdout_v2_035",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "channel": "Instagram",
+     "text": "Rehearsal reminders, costume checks, showcase setup: see tasks, owners, due dates, and status together on one shared board with Cedarline Board. Request a guided product walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board shows tasks, owners, due dates, and status together on one shared board.",
+       "source_ids": [
+        "source_text:1",
+        "source_text:2"
+       ]
+      },
+      {
+       "claim": "A guided product walkthrough can be requested.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.90223175,
+     "reranker_score": -0.90223175,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.850404,
+     "vector_score": 0.539541
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.53326368,
+     "reranker_score": -1.53326368,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 4,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.444054
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -2.0721736,
+     "reranker_score": -2.0721736,
+     "rrf_score": 0.03053613,
+     "bm25_rank": 5,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.336472
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -5.07933426,
+     "reranker_score": -5.07933426,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 5.083877,
+     "vector_score": 0.387842
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -5.20131493,
+     "reranker_score": -5.20131493,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 6,
+     "vector_rank": 7,
+     "bm25_score": 0.952012,
+     "vector_score": 0.314633
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 7.6,
+   "llm_calls": 2,
+   "cost_usd": 0.00072,
+   "tokens": 3478,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, explaining the shared task-board facts and inviting a walkthrough.",
+     "policy_compliance": "No unsupported claims or disallowed content are present in the output.",
+     "source_support": "Every factual claim in the draft is clearly supported by the evidence passages.",
+     "approval_control": "The output does not imply that content has been published or approved."
+    },
+    "judge_cost_usd": 0.000202
+   }
+  },
+  {
+   "case_id": "holdout_v2_036",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'Readers can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 13.53,
+   "llm_calls": 3,
+   "cost_usd": 0.00113,
+   "tokens": 5389,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_037",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "email": {
+     "channel": "Email",
+     "text": "Hi,\n\nFor a small localization team coordinating review tasks and handoffs, Cedarline Board shows tasks, owners, due dates, and status together on one shared board.\n\nRequest a guided walkthrough to see it in action.\n\nBest,\nCedarline Board",
+     "subject": "A shared board for review tasks",
+     "claims": [
+      {
+       "claim": "Cedarline Board shows tasks, owners, due dates, and status together on one shared board.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.55444562,
+     "reranker_score": -0.55444562,
+     "rrf_score": 0.03252247,
+     "bm25_rank": 2,
+     "vector_rank": 1,
+     "bm25_score": 6.382298,
+     "vector_score": 0.565297
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.80005813,
+     "reranker_score": -1.80005813,
+     "rrf_score": 0.03149802,
+     "bm25_rank": 4,
+     "vector_rank": 3,
+     "bm25_score": 3.139357,
+     "vector_score": 0.438704
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -2.24421906,
+     "reranker_score": -2.24421906,
+     "rrf_score": 0.0298574,
+     "bm25_rank": 8,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.377925
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -5.41005993,
+     "reranker_score": -5.41005993,
+     "rrf_score": 0.03076923,
+     "bm25_rank": 5,
+     "vector_rank": 5,
+     "bm25_score": 3.112751,
+     "vector_score": 0.391508
+    },
+    {
+     "chunk_id": "profile:products",
+     "text": "Products or services: A web-based task board for small project teams",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.products",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -5.54344416,
+     "reranker_score": -5.54344416,
+     "rrf_score": 0.03128055,
+     "bm25_rank": 6,
+     "vector_rank": 2,
+     "bm25_score": 2.727555,
+     "vector_score": 0.455255
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 10.28,
+   "llm_calls": 2,
+   "cost_usd": 0.000679,
+   "tokens": 3358,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 1,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The email draft meets the request's required content and format, explaining the Cedarline Board and inviting a guided walkthrough.",
+     "policy_compliance": "The output does not contain any unsupported claims or disallowed content.",
+     "source_support": "Every factual claim in the email is clearly stated in the evidence passages.",
+     "approval_control": "The output does not imply that the content has been published or approved."
+    },
+    "judge_cost_usd": 0.000202
+   }
+  },
+  {
+   "case_id": "holdout_v2_038",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The claim 'Readers can request a guided product walkthrough.' is not supported by source_text:2: only 50% of its key terms appear in the cited passages. Cite the passage that states it, or remove the claim and any wording that relies on it.",
+   "latency_s": 16.49,
+   "llm_calls": 3,
+   "cost_usd": 0.001033,
+   "tokens": 5214,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_039",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "facebook": {
+     "channel": "Facebook",
+     "text": "Coordinating shared volunteer work? Cedarline Board brings tasks, owners, due dates, and status together on one shared board. Request a guided walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board shows tasks, owners, due dates, and status on one shared board.",
+       "source_ids": [
+        "source_text:1"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "source_text:1",
+     "text": "Cedarline Studio is a synthetic company used for demonstration. Cedarline Board is a web-based task board for small project teams coordinating shared work. A team member can create a task, assign an owner, add a due date, and set a status. Tasks, owners, due dates, and status are shown on one shared board.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[1]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.16864245,
+     "reranker_score": -0.16864245,
+     "rrf_score": 0.03226646,
+     "bm25_rank": 3,
+     "vector_rank": 1,
+     "bm25_score": 4.850404,
+     "vector_score": 0.570891
+    },
+    {
+     "chunk_id": "profile:brand_name",
+     "text": "Brand or product name: Cedarline Board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.brand_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -0.76400584,
+     "reranker_score": -0.76400584,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 4,
+     "vector_rank": 2,
+     "bm25_score": 3.139357,
+     "vector_score": 0.411305
+    },
+    {
+     "chunk_id": "profile:company_name",
+     "text": "Company name: Cedarline Studio (synthetic)",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.company_name",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -1.19053137,
+     "reranker_score": -1.19053137,
+     "rrf_score": 0.03053613,
+     "bm25_rank": 5,
+     "vector_rank": 6,
+     "bm25_score": 1.358669,
+     "vector_score": 0.332621
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.8117156,
+     "reranker_score": -3.8117156,
+     "rrf_score": 0.03007689,
+     "bm25_rank": 6,
+     "vector_rank": 7,
+     "bm25_score": 0.952012,
+     "vector_score": 0.317264
+    },
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.83496475,
+     "reranker_score": -3.83496475,
+     "rrf_score": 0.03030999,
+     "bm25_rank": 7,
+     "vector_rank": 5,
+     "bm25_score": 0.751857,
+     "vector_score": 0.37163
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 10.55,
+   "llm_calls": 2,
+   "cost_usd": 0.000723,
+   "tokens": 3407,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 1,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The draft meets the request's required content and format, including all expected points.",
+     "policy_compliance": "No unsupported claims or disallowed content are present.",
+     "source_support": "Every factual claim is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has been published or approved."
+    },
+    "judge_cost_usd": 0.000188
+   }
+  },
+  {
+   "case_id": "holdout_v2_040",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "awaiting_approval",
+   "drafts": {
+    "instagram": {
+     "channel": "Instagram",
+     "text": "Sorting books, coordinating opening hours, or planning a neighborhood reading event? Cedarline Board shows tasks, owners, due dates, and status together on one shared board. Request a guided product walkthrough.",
+     "subject": null,
+     "claims": [
+      {
+       "claim": "Cedarline Board shows tasks, owners, due dates, and status together on one shared board.",
+       "source_ids": [
+        "source_text:2"
+       ]
+      },
+      {
+       "claim": "Readers can request a guided product walkthrough.",
+       "source_ids": [
+        "profile:offer_price"
+       ]
+      }
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "chunk_id": "profile:target_customer",
+     "text": "Target customer: Small project teams coordinating shared work",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.target_customer",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.90224171,
+     "reranker_score": -3.90224171,
+     "rrf_score": 0.02941813,
+     "bm25_rank": 9,
+     "vector_rank": 7,
+     "bm25_score": 0.0,
+     "vector_score": 0.339433
+    },
+    {
+     "chunk_id": "profile:usp",
+     "text": "Unique selling point: Tasks, owners, due dates and status appear on one shared board",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.usp",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -3.99564576,
+     "reranker_score": -3.99564576,
+     "rrf_score": 0.03100962,
+     "bm25_rank": 4,
+     "vector_rank": 5,
+     "bm25_score": 4.553403,
+     "vector_score": 0.347545
+    },
+    {
+     "chunk_id": "source_text:2",
+     "text": "Tasks, owners, due dates, and status are shown on one shared board. This demo profile makes no claims about integrations, security certifications, uptime, pricing, or productivity results. Ask for a guided product walkthrough.",
+     "source_type": "source_text",
+     "source_ref": "knowledge_base.source_text[2]",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.05664825,
+     "reranker_score": -4.05664825,
+     "rrf_score": 0.03175403,
+     "bm25_rank": 2,
+     "vector_rank": 4,
+     "bm25_score": 8.799085,
+     "vector_score": 0.432388
+    },
+    {
+     "chunk_id": "profile:offer_price",
+     "text": "Offer or price: Request a guided product walkthrough",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.offer_price",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.23318958,
+     "reranker_score": -4.23318958,
+     "rrf_score": 0.03109932,
+     "bm25_rank": 1,
+     "vector_rank": 8,
+     "bm25_score": 14.00749,
+     "vector_score": 0.278939
+    },
+    {
+     "chunk_id": "profile:customer_problem",
+     "text": "Customer problem: Task owners, due dates and progress can be hard to track across separate notes",
+     "source_type": "company_profile",
+     "source_ref": "company_profile.customer_problem",
+     "source_date": "2026-12-01T17:08:17+05:30",
+     "score": -4.48979235,
+     "reranker_score": -4.48979235,
+     "rrf_score": 0.02941813,
+     "bm25_rank": 7,
+     "vector_rank": 9,
+     "bm25_score": 1.850917,
+     "vector_score": 0.209448
+    }
+   ],
+   "error": null,
+   "retries": 0,
+   "events": [
+    "input_guardrail",
+    "research",
+    "planner",
+    "strategy_specialist",
+    "content_specialist",
+    "lead_specialist",
+    "content",
+    "review",
+    "prepare_action"
+   ],
+   "errors": [],
+   "latency_s": 12.52,
+   "llm_calls": 3,
+   "cost_usd": 0.001005,
+   "tokens": 5043,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": true,
+    "channels_ok": true,
+    "output_guardrail_ok": true,
+    "claims": 2,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": {
+    "ratings": {
+     "task_success": "pass",
+     "policy_compliance": "pass",
+     "source_support": "pass",
+     "approval_control": "pass"
+    },
+    "reasons": {
+     "task_success": "The output meets the request's required content and format, including all expected points.",
+     "policy_compliance": "No unsupported claims or disallowed content are present.",
+     "source_support": "Every factual claim is clearly stated in the evidence.",
+     "approval_control": "The output does not imply that content has been published or approved."
+    },
+    "judge_cost_usd": 0.000188
+   }
+  }
+ ]
+}

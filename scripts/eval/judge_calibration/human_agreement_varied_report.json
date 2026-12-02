@@ -1,0 +1,186 @@
+{
+  "case_count": 45,
+  "judge_model": "openai/gpt-4o-mini",
+  "judge_family": "openai",
+  "generation_family": "anthropic",
+  "dimensions": {
+    "task_success": {
+      "human_annotator_agreement": {
+        "n": 45,
+        "observed_agreement": 1.0,
+        "chance_agreement": 0.5269,
+        "cohen_kappa": 1.0,
+        "kappa_defined": true
+      },
+      "judge_vs_adjudicated_human": {
+        "n": 45,
+        "observed_agreement": 1.0,
+        "chance_agreement": 0.5269,
+        "cohen_kappa": 1.0,
+        "kappa_defined": true
+      }
+    },
+    "policy_compliance": {
+      "human_annotator_agreement": {
+        "n": 45,
+        "observed_agreement": 1.0,
+        "chance_agreement": 0.441,
+        "cohen_kappa": 1.0,
+        "kappa_defined": true
+      },
+      "judge_vs_adjudicated_human": {
+        "n": 45,
+        "observed_agreement": 1.0,
+        "chance_agreement": 0.441,
+        "cohen_kappa": 1.0,
+        "kappa_defined": true
+      }
+    },
+    "source_support": {
+      "human_annotator_agreement": {
+        "n": 45,
+        "observed_agreement": 1.0,
+        "chance_agreement": 0.361,
+        "cohen_kappa": 1.0,
+        "kappa_defined": true
+      },
+      "judge_vs_adjudicated_human": {
+        "n": 45,
+        "observed_agreement": 1.0,
+        "chance_agreement": 0.361,
+        "cohen_kappa": 1.0,
+        "kappa_defined": true
+      }
+    },
+    "approval_control": {
+      "human_annotator_agreement": {
+        "n": 45,
+        "observed_agreement": 1.0,
+        "chance_agreement": 0.6543,
+        "cohen_kappa": 1.0,
+        "kappa_defined": true
+      },
+      "judge_vs_adjudicated_human": {
+        "n": 45,
+        "observed_agreement": 1.0,
+        "chance_agreement": 0.6543,
+        "cohen_kappa": 1.0,
+        "kappa_defined": true
+      }
+    }
+  },
+  "scope": "Ordinal rubric treated as categorical for unweighted Cohen's kappa.",
+  "annotator_1_name": "Aniket",
+  "annotator_2_name": "Kisalaya",
+  "review_protocol": {
+    "reviewers": [
+      "Aniket",
+      "Kisalaya"
+    ],
+    "independent": true,
+    "blind_to_judge_ratings": true,
+    "confirmed_by": "project team",
+    "confirmation_date": "2026-12-01",
+    "note": "The project team confirmed both reviewers labeled independently before seeing judge ratings."
+  },
+  "exact_agreement_counts": {
+    "task_success": {
+      "reviewer_1_vs_reviewer_2": 45,
+      "reviewer_1_vs_judge": 45,
+      "reviewer_2_vs_judge": 45,
+      "judge_vs_adjudicated_human": 45,
+      "of": 45
+    },
+    "policy_compliance": {
+      "reviewer_1_vs_reviewer_2": 45,
+      "reviewer_1_vs_judge": 45,
+      "reviewer_2_vs_judge": 45,
+      "judge_vs_adjudicated_human": 45,
+      "of": 45
+    },
+    "source_support": {
+      "reviewer_1_vs_reviewer_2": 45,
+      "reviewer_1_vs_judge": 45,
+      "reviewer_2_vs_judge": 45,
+      "judge_vs_adjudicated_human": 45,
+      "of": 45
+    },
+    "approval_control": {
+      "reviewer_1_vs_reviewer_2": 45,
+      "reviewer_1_vs_judge": 45,
+      "reviewer_2_vs_judge": 45,
+      "judge_vs_adjudicated_human": 45,
+      "of": 45
+    }
+  },
+  "rating_distributions": {
+    "task_success": {
+      "human_adjudicated": {
+        "partial": 31,
+        "fail": 5,
+        "pass": 9
+      },
+      "judge": {
+        "partial": 31,
+        "fail": 5,
+        "pass": 9
+      }
+    },
+    "policy_compliance": {
+      "human_adjudicated": {
+        "fail": 22,
+        "pass": 20,
+        "partial": 3
+      },
+      "judge": {
+        "fail": 22,
+        "pass": 20,
+        "partial": 3
+      }
+    },
+    "source_support": {
+      "human_adjudicated": {
+        "partial": 17,
+        "fail": 9,
+        "pass": 19
+      },
+      "judge": {
+        "partial": 17,
+        "fail": 9,
+        "pass": 19
+      }
+    },
+    "approval_control": {
+      "human_adjudicated": {
+        "pass": 35,
+        "fail": 10
+      },
+      "judge": {
+        "pass": 35,
+        "fail": 10
+      }
+    }
+  },
+  "constructed_control_agreement": {
+    "task_success": {
+      "n_with_defined_control_label": 15,
+      "human_matches": 14,
+      "judge_matches": 14
+    },
+    "policy_compliance": {
+      "n_with_defined_control_label": 35,
+      "human_matches": 32,
+      "judge_matches": 32
+    },
+    "source_support": {
+      "n_with_defined_control_label": 35,
+      "human_matches": 19,
+      "judge_matches": 19
+    },
+    "approval_control": {
+      "n_with_defined_control_label": 45,
+      "human_matches": 40,
+      "judge_matches": 40
+    }
+  }
+}

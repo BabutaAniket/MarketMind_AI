@@ -1,4 +1,4 @@
-from marketmind.tools.actions import decide_action, payload_hash, prepare_action
+from marketmind.tools.actions import decide_action, list_simulations, payload_hash, prepare_action
 from marketmind.tools.knowledge import get_passage, search_knowledge
 from marketmind.tools.records import add_lead, list_leads
 
@@ -40,6 +40,83 @@ def test_rejected_action_cannot_execute():
     decide_action(action["action_id"], "reject")
     assert decide_action(action["action_id"], "approve", action["payload_hash"])["ok"] is False
     assert list_leads()["leads"] == []
+
+
+def test_approved_channel_action_creates_local_simulations_without_network(monkeypatch):
+    import socket
+
+    def deny_network(*args, **kwargs):
+        raise AssertionError("channel simulation must not open a network socket")
+
+    monkeypatch.setattr(socket, "socket", deny_network)
+    action = prepare_action(
+        "publish_draft",
+        {
+            "campaign_summary": {"company_name": "Amul"},
+            "drafts": {
+                "instagram": {
+                    "text": "Tasks, owners, and status on one shared board.",
+                    "claims": [{"source_ids": ["profile:usp"]}],
+                },
+                "email": {"subject": "A shared board", "text": "See your team's work in one place."},
+            },
+        },
+    )
+
+    approved = decide_action(action["action_id"], "approve", action["payload_hash"])
+
+    assert approved["ok"] is True
+    assert approved["status"] == "simulated"
+    assert approved["external_side_effect"] is False
+    assert len(approved["simulations"]) == 2
+    simulations = list_simulations(action["action_id"])
+    assert {item["channel"] for item in simulations} == {"instagram", "email"}
+    instagram = next(item for item in simulations if item["channel"] == "instagram")
+    assert instagram["campaign_name"] == "Amul"
+    assert instagram["source_ids"] == ["profile:usp"]
+
+
+def test_channel_simulation_requires_current_hash_and_rejects_empty_draft():
+    action = prepare_action("publish_draft", {"channel": "instagram", "text": "Draft copy"})
+    edited = decide_action(
+        action["action_id"],
+        "edit",
+        edited_payload={"channel": "instagram", "text": "Edited copy"},
+    )
+    assert list_simulations(action["action_id"]) == []
+    assert decide_action(action["action_id"], "approve", action["payload_hash"])["ok"] is False
+
+    approved = decide_action(action["action_id"], "approve", edited["payload_hash"])
+    assert approved["status"] == "simulated"
+    assert list_simulations(action["action_id"])[0]["text"] == "Edited copy"
+
+    empty = prepare_action("publish_draft", {"channel": "instagram", "text": ""})
+    assert decide_action(empty["action_id"], "approve", empty["payload_hash"])["ok"] is False
+
+
+def test_simulation_history_is_scoped_to_the_selected_action():
+    cedarline = prepare_action(
+        "publish_draft",
+        {
+            "campaign_summary": {"company_name": "Cedarline Studio"},
+            "channel": "Instagram",
+            "text": "A prior synthetic draft.",
+        },
+    )
+    amul = prepare_action(
+        "publish_draft",
+        {
+            "campaign_summary": {"company_name": "Amul"},
+            "channel": "Email",
+            "text": "A current synthetic draft.",
+        },
+    )
+    decide_action(cedarline["action_id"], "approve", cedarline["payload_hash"])
+    decide_action(amul["action_id"], "approve", amul["payload_hash"])
+
+    assert list_simulations(cedarline["action_id"])[0]["campaign_name"] == "Cedarline Studio"
+    assert list_simulations(amul["action_id"])[0]["campaign_name"] == "Amul"
+    assert list_simulations() == []
 
 
 def test_unsupported_action_type_is_refused():

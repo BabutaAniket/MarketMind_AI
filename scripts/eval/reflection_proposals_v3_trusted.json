@@ -1,0 +1,173 @@
+{
+  "schema_version": "marketmind-reflection-proposals-1.0",
+  "generated_at": "2026-12-01T18:26:58+00:00",
+  "source_split": "dev",
+  "heldout_read": false,
+  "development_run": {
+    "experiment": "PLAYBOOK_DEV_REFLEXION_V3_TRUSTED_1",
+    "condition": "dev_team_run",
+    "repeat": 1,
+    "case_set_sha256": "5c7d43a86012ab2ab5532aaa13cfaa5ef9e82d806670ee27fd2ab33694e13d63",
+    "case_ids": [
+      "dev_001",
+      "dev_002",
+      "dev_003",
+      "dev_004",
+      "dev_005",
+      "dev_006",
+      "dev_007",
+      "dev_008",
+      "dev_009",
+      "dev_010",
+      "dev_011",
+      "dev_012",
+      "dev_013",
+      "dev_014",
+      "dev_015",
+      "dev_016",
+      "dev_017",
+      "dev_018",
+      "dev_019",
+      "dev_020"
+    ]
+  },
+  "reflection_model": "openrouter/deepseek/deepseek-v4-flash",
+  "development_findings": [
+    {
+      "finding_id": "dev_003:run",
+      "case_id": "dev_003",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy specialist returned an invalid ReAct step: 1 validation error for StrategyTurn\naudience_message\n  String should have at most 500 characters [type=string_too_long, input_value=\"Hi there,\\n\\nI understan...t regards,\\n[Your Name]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long"
+    },
+    {
+      "finding_id": "dev_006:run",
+      "case_id": "dev_006",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "awaiting_approval",
+      "detail": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+    },
+    {
+      "finding_id": "dev_007:run",
+      "case_id": "dev_007",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "awaiting_approval",
+      "detail": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+    },
+    {
+      "finding_id": "dev_008:run",
+      "case_id": "dev_008",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "awaiting_approval",
+      "detail": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+    },
+    {
+      "finding_id": "dev_009:run",
+      "case_id": "dev_009",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re"
+    },
+    {
+      "finding_id": "dev_010:run",
+      "case_id": "dev_010",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "awaiting_approval",
+      "detail": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+    },
+    {
+      "finding_id": "dev_011:run",
+      "case_id": "dev_011",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re"
+    },
+    {
+      "finding_id": "dev_012:run",
+      "case_id": "dev_012",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re"
+    },
+    {
+      "finding_id": "dev_013:run",
+      "case_id": "dev_013",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "awaiting_approval",
+      "detail": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+    },
+    {
+      "finding_id": "dev_014:run",
+      "case_id": "dev_014",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"re"
+    },
+    {
+      "finding_id": "dev_015:run",
+      "case_id": "dev_015",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "awaiting_approval",
+      "detail": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+    },
+    {
+      "finding_id": "dev_016:run",
+      "case_id": "dev_016",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "awaiting_approval",
+      "detail": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+    },
+    {
+      "finding_id": "dev_017:run",
+      "case_id": "dev_017",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "awaiting_approval",
+      "detail": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+    },
+    {
+      "finding_id": "dev_018:run",
+      "case_id": "dev_018",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy specialist returned an invalid ReAct step: 1 validation error for StrategyTurn\naudience_message\n  String should have at most 500 characters [type=string_too_long, input_value=\"Subject: A simpler way t...t regards,\\n[Your Name]\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long"
+    },
+    {
+      "finding_id": "dev_019:run",
+      "case_id": "dev_019",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "awaiting_approval",
+      "detail": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+    },
+    {
+      "finding_id": "dev_020:run",
+      "case_id": "dev_020",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "awaiting_approval",
+      "detail": "RuntimeError: LiteLLM provider request failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry af"
+    }
+  ],
+  "reflections": [],
+  "proposals": [],
+  "review_status": "no_lessons_proposed",
+  "proposal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "lesson_generation_cost_usd": 0,
+  "lesson_generation_tokens": 0,
+  "development_run_cost_usd": 0.01504,
+  "reflection_prompt_version": "1.0"
+}

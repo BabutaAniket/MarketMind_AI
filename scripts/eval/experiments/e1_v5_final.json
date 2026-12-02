@@ -1,0 +1,43 @@
+{
+  "id": "E1_V5",
+  "title": "E1 final multi-company protected v5 held-out comparison",
+  "question": "Compare fixed template, single-agent and team workflow on the fresh fresh v5 multi-company protected, scenario-multi-company protected fresh v5 held-out set.",
+  "repeats": 3,
+  "judge_model": "openai/gpt-4o-mini",
+  "constant": {
+    "generation_model": "openrouter/anthropic/claude-haiku-5.5",
+    "temperature": 0.2,
+    "max_tokens": 4000,
+    "tool_call_budget": 12,
+    "retries_on_invalid_output": 1
+  },
+  "conditions": [
+    {
+      "name": "C0_fixed_template",
+      "design": "fixed",
+      "use_llm": false,
+      "cases": {
+        "kind": "clean",
+        "split": "held_out"
+      }
+    },
+    {
+      "name": "C1_single_agent",
+      "design": "single",
+      "use_llm": true,
+      "cases": {
+        "kind": "clean",
+        "split": "held_out"
+      }
+    },
+    {
+      "name": "C2_team",
+      "design": "team",
+      "use_llm": true,
+      "cases": {
+        "kind": "clean",
+        "split": "held_out"
+      }
+    }
+  ]
+}

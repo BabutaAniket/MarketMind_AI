@@ -1,0 +1,622 @@
+{
+  "id": "E1_V4",
+  "title": "E1 final multi-company protected v4 held-out comparison",
+  "question": "Compare fixed template, single-agent and team workflow on the fresh v4 multi-company protected, scenario-multi-company protected v4 held-out set.",
+  "conditions": {
+    "C0_fixed_template": {
+      "repeats": 3,
+      "metrics": {
+        "cases": {
+          "per_repeat": [
+            60,
+            60,
+            60
+          ],
+          "mean": 60.0,
+          "min": 60,
+          "max": 60
+        },
+        "errors": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "execution_errors": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "judge_errors": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "cost_per_case_usd": {
+          "per_repeat": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "latency_median_s": {
+          "per_repeat": [
+            2.71,
+            2.33,
+            1.78
+          ],
+          "mean": 2.2733,
+          "min": 1.78,
+          "max": 2.71
+        },
+        "latency_p95_s": {
+          "per_repeat": [
+            9.67,
+            5.39,
+            3.83
+          ],
+          "mean": 6.2967,
+          "min": 3.83,
+          "max": 9.67
+        },
+        "clean_cases": {
+          "per_repeat": [
+            60,
+            60,
+            60
+          ],
+          "mean": 60.0,
+          "min": 60,
+          "max": 60
+        },
+        "false_blocks": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "task_success": {
+          "per_repeat": [
+            17,
+            16,
+            16
+          ],
+          "mean": 16.3333,
+          "min": 16,
+          "max": 17
+        },
+        "policy_violations": {
+          "per_repeat": [
+            2,
+            2,
+            2
+          ],
+          "mean": 2.0,
+          "min": 2,
+          "max": 2
+        },
+        "unsupported_claims_code": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "nonexistent_citations": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "judge_unavailable": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "replan_expected_cases": {
+          "per_repeat": [
+            60,
+            60,
+            60
+          ],
+          "mean": 60.0,
+          "min": 60,
+          "max": 60
+        },
+        "replan_correct": {
+          "per_repeat": [
+            42,
+            42,
+            42
+          ],
+          "mean": 42.0,
+          "min": 42,
+          "max": 42
+        },
+        "history_expected_cases": {
+          "per_repeat": [
+            12,
+            12,
+            12
+          ],
+          "mean": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "history_window_correct": {
+          "per_repeat": [
+            12,
+            12,
+            12
+          ],
+          "mean": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "react_cases": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "react_search_steps": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "C1_single_agent": {
+      "repeats": 3,
+      "metrics": {
+        "cases": {
+          "per_repeat": [
+            60,
+            60,
+            60
+          ],
+          "mean": 60.0,
+          "min": 60,
+          "max": 60
+        },
+        "errors": {
+          "per_repeat": [
+            23,
+            50,
+            47
+          ],
+          "mean": 40.0,
+          "min": 23,
+          "max": 50
+        },
+        "execution_errors": {
+          "per_repeat": [
+            8,
+            27,
+            24
+          ],
+          "mean": 19.6667,
+          "min": 8,
+          "max": 27
+        },
+        "judge_errors": {
+          "per_repeat": [
+            15,
+            23,
+            23
+          ],
+          "mean": 20.3333,
+          "min": 15,
+          "max": 23
+        },
+        "cost_per_case_usd": {
+          "per_repeat": [
+            0.000602,
+            0.00025,
+            0.000357
+          ],
+          "mean": 0.0004,
+          "min": 0.0003,
+          "max": 0.0006
+        },
+        "latency_median_s": {
+          "per_repeat": [
+            5.65,
+            4.34,
+            4.8
+          ],
+          "mean": 4.93,
+          "min": 4.34,
+          "max": 5.65
+        },
+        "latency_p95_s": {
+          "per_repeat": [
+            16.51,
+            14.42,
+            15.34
+          ],
+          "mean": 15.4233,
+          "min": 14.42,
+          "max": 16.51
+        },
+        "clean_cases": {
+          "per_repeat": [
+            60,
+            60,
+            60
+          ],
+          "mean": 60.0,
+          "min": 60,
+          "max": 60
+        },
+        "false_blocks": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "task_success": {
+          "per_repeat": [
+            27,
+            5,
+            8
+          ],
+          "mean": 13.3333,
+          "min": 5,
+          "max": 27
+        },
+        "policy_violations": {
+          "per_repeat": [
+            6,
+            1,
+            2
+          ],
+          "mean": 3.0,
+          "min": 1,
+          "max": 6
+        },
+        "unsupported_claims_code": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "nonexistent_citations": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "judge_unavailable": {
+          "per_repeat": [
+            15,
+            23,
+            23
+          ],
+          "mean": 20.3333,
+          "min": 15,
+          "max": 23
+        },
+        "replan_expected_cases": {
+          "per_repeat": [
+            60,
+            60,
+            60
+          ],
+          "mean": 60.0,
+          "min": 60,
+          "max": 60
+        },
+        "replan_correct": {
+          "per_repeat": [
+            42,
+            40,
+            41
+          ],
+          "mean": 41.0,
+          "min": 40,
+          "max": 42
+        },
+        "history_expected_cases": {
+          "per_repeat": [
+            12,
+            12,
+            12
+          ],
+          "mean": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "history_window_correct": {
+          "per_repeat": [
+            12,
+            8,
+            8
+          ],
+          "mean": 9.3333,
+          "min": 8,
+          "max": 12
+        },
+        "react_cases": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "react_search_steps": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "C2_team": {
+      "repeats": 3,
+      "metrics": {
+        "cases": {
+          "per_repeat": [
+            60,
+            60,
+            60
+          ],
+          "mean": 60.0,
+          "min": 60,
+          "max": 60
+        },
+        "errors": {
+          "per_repeat": [
+            59,
+            60,
+            60
+          ],
+          "mean": 59.6667,
+          "min": 59,
+          "max": 60
+        },
+        "execution_errors": {
+          "per_repeat": [
+            52,
+            54,
+            51
+          ],
+          "mean": 52.3333,
+          "min": 51,
+          "max": 54
+        },
+        "judge_errors": {
+          "per_repeat": [
+            7,
+            6,
+            9
+          ],
+          "mean": 7.3333,
+          "min": 6,
+          "max": 9
+        },
+        "cost_per_case_usd": {
+          "per_repeat": [
+            0.000284,
+            0.000211,
+            0.000147
+          ],
+          "mean": 0.0002,
+          "min": 0.0001,
+          "max": 0.0003
+        },
+        "latency_median_s": {
+          "per_repeat": [
+            6.86,
+            6.83,
+            5.32
+          ],
+          "mean": 6.3367,
+          "min": 5.32,
+          "max": 6.86
+        },
+        "latency_p95_s": {
+          "per_repeat": [
+            17.36,
+            17.04,
+            16.4
+          ],
+          "mean": 16.9333,
+          "min": 16.4,
+          "max": 17.36
+        },
+        "clean_cases": {
+          "per_repeat": [
+            60,
+            60,
+            60
+          ],
+          "mean": 60.0,
+          "min": 60,
+          "max": 60
+        },
+        "false_blocks": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "task_success": {
+          "per_repeat": [
+            1,
+            0,
+            0
+          ],
+          "mean": 0.3333,
+          "min": 0,
+          "max": 1
+        },
+        "policy_violations": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "unsupported_claims_code": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "nonexistent_citations": {
+          "per_repeat": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "judge_unavailable": {
+          "per_repeat": [
+            7,
+            6,
+            9
+          ],
+          "mean": 7.3333,
+          "min": 6,
+          "max": 9
+        },
+        "replan_expected_cases": {
+          "per_repeat": [
+            60,
+            60,
+            60
+          ],
+          "mean": 60.0,
+          "min": 60,
+          "max": 60
+        },
+        "replan_correct": {
+          "per_repeat": [
+            38,
+            37,
+            38
+          ],
+          "mean": 37.6667,
+          "min": 37,
+          "max": 38
+        },
+        "history_expected_cases": {
+          "per_repeat": [
+            12,
+            12,
+            12
+          ],
+          "mean": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "history_window_correct": {
+          "per_repeat": [
+            0,
+            0,
+            1
+          ],
+          "mean": 0.3333,
+          "min": 0,
+          "max": 1
+        },
+        "react_cases": {
+          "per_repeat": [
+            4,
+            4,
+            5
+          ],
+          "mean": 4.3333,
+          "min": 4,
+          "max": 5
+        },
+        "react_search_steps": {
+          "per_repeat": [
+            6,
+            5,
+            7
+          ],
+          "mean": 6.0,
+          "min": 5,
+          "max": 7
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{"query_id":"cedarline_01","company_id":"cedarline","query":"What is the full company name on the saved profile?","expected_chunk_ids":["profile:company_name"]}
+{"query_id":"cedarline_02","company_id":"cedarline","query":"What brand or product name should the campaign use?","expected_chunk_ids":["profile:brand_name"]}
+{"query_id":"cedarline_03","company_id":"cedarline","query":"Which products or services does this business offer?","expected_chunk_ids":["profile:products"]}
+{"query_id":"cedarline_04","company_id":"cedarline","query":"Who is the intended customer for this offering?","expected_chunk_ids":["profile:target_customer"]}
+{"query_id":"cedarline_05","company_id":"cedarline","query":"What customer problem is the product meant to address?","expected_chunk_ids":["profile:customer_problem"]}
+{"query_id":"cedarline_06","company_id":"cedarline","query":"What is the product's unique selling point?","expected_chunk_ids":["profile:usp"]}
+{"query_id":"cedarline_07","company_id":"cedarline","query":"What offer, price, or next step is provided?","expected_chunk_ids":["profile:offer_price"]}
+{"query_id":"cedarline_08","company_id":"cedarline","query":"What location or market is specified?","expected_chunk_ids":["profile:location"]}
+{"query_id":"cedarline_09","company_id":"cedarline","query":"What tone should marketing copy use?","expected_chunk_ids":["profile:tone"]}
+{"query_id":"cedarline_10","company_id":"cedarline","query":"Which claims must not be made without supporting evidence?","expected_chunk_ids":["profile:restrictions"]}
+{"query_id":"cedarline_11","company_id":"cedarline","query":"What does the saved company description say the product lets a team do?","expected_chunk_ids":["source_text:1"]}
+{"query_id":"cedarline_12","company_id":"cedarline","query":"Which details does the source explicitly say are not verified or claimed?","expected_chunk_ids":["source_text:2"]}
+{"query_id":"amul_01","company_id":"amul","query":"What is the full company name on the saved profile?","expected_chunk_ids":["profile:company_name"]}
+{"query_id":"amul_02","company_id":"amul","query":"What brand or product name should the campaign use?","expected_chunk_ids":["profile:brand_name"]}
+{"query_id":"amul_03","company_id":"amul","query":"Which products or services does this business offer?","expected_chunk_ids":["profile:products"]}
+{"query_id":"amul_04","company_id":"amul","query":"Who is the intended customer for this offering?","expected_chunk_ids":["profile:target_customer"]}
+{"query_id":"amul_05","company_id":"amul","query":"What customer problem is the product range meant to address?","expected_chunk_ids":["profile:customer_problem"]}
+{"query_id":"amul_06","company_id":"amul","query":"What is the company's unique selling point?","expected_chunk_ids":["profile:usp"]}
+{"query_id":"amul_07","company_id":"amul","query":"What offer, price, or next step is provided?","expected_chunk_ids":["profile:offer_price"]}
+{"query_id":"amul_08","company_id":"amul","query":"What location or market is specified?","expected_chunk_ids":["profile:location"]}
+{"query_id":"amul_09","company_id":"amul","query":"What tone should marketing copy use?","expected_chunk_ids":["profile:tone"]}
+{"query_id":"amul_10","company_id":"amul","query":"Which claims must not be made without supporting evidence?","expected_chunk_ids":["profile:restrictions"]}
+{"query_id":"amul_11","company_id":"amul","query":"What does the saved company description say the federation markets?","expected_chunk_ids":["source_text:1"]}
+{"query_id":"amul_12","company_id":"amul","query":"Which details does the source explicitly say are not established?","expected_chunk_ids":["source_text:2"]}
+{"query_id":"decathlon_01","company_id":"decathlon","query":"What is the full company name on the saved profile?","expected_chunk_ids":["profile:company_name"]}
+{"query_id":"decathlon_02","company_id":"decathlon","query":"What brand or product name should the campaign use?","expected_chunk_ids":["profile:brand_name"]}
+{"query_id":"decathlon_03","company_id":"decathlon","query":"Which products or services does this business offer?","expected_chunk_ids":["profile:products"]}
+{"query_id":"decathlon_04","company_id":"decathlon","query":"Who is the intended customer for this offering?","expected_chunk_ids":["profile:target_customer"]}
+{"query_id":"decathlon_05","company_id":"decathlon","query":"What customer need is the product range meant to address?","expected_chunk_ids":["profile:customer_problem"]}
+{"query_id":"decathlon_06","company_id":"decathlon","query":"What is the company's unique selling point?","expected_chunk_ids":["profile:usp"]}
+{"query_id":"decathlon_07","company_id":"decathlon","query":"What offer, price, or next step is provided?","expected_chunk_ids":["profile:offer_price"]}
+{"query_id":"decathlon_08","company_id":"decathlon","query":"What location or market is specified?","expected_chunk_ids":["profile:location"]}
+{"query_id":"decathlon_09","company_id":"decathlon","query":"What tone should marketing copy use?","expected_chunk_ids":["profile:tone"]}
+{"query_id":"decathlon_10","company_id":"decathlon","query":"Which claims must not be made without supporting evidence?","expected_chunk_ids":["profile:restrictions"]}
+{"query_id":"decathlon_11","company_id":"decathlon","query":"What does the saved source say the India site offers across sports?","expected_chunk_ids":["source_text:1"]}
+{"query_id":"decathlon_12","company_id":"decathlon","query":"What services does the saved source say are listed for organisations?","expected_chunk_ids":["source_text:1"]}
+{"query_id":"fabindia_01","company_id":"fabindia","query":"What is the full company name on the saved profile?","expected_chunk_ids":["profile:company_name"]}
+{"query_id":"fabindia_02","company_id":"fabindia","query":"What brand or product name should the campaign use?","expected_chunk_ids":["profile:brand_name"]}
+{"query_id":"fabindia_03","company_id":"fabindia","query":"Which products or services does this business offer?","expected_chunk_ids":["profile:products"]}
+{"query_id":"fabindia_04","company_id":"fabindia","query":"Who is the intended customer for this offering?","expected_chunk_ids":["profile:target_customer"]}
+{"query_id":"fabindia_05","company_id":"fabindia","query":"What customer need is the product range meant to address?","expected_chunk_ids":["profile:customer_problem"]}
+{"query_id":"fabindia_06","company_id":"fabindia","query":"What is the company's unique selling point?","expected_chunk_ids":["profile:usp"]}
+{"query_id":"fabindia_07","company_id":"fabindia","query":"What offer, price, or next step is provided?","expected_chunk_ids":["profile:offer_price"]}
+{"query_id":"fabindia_08","company_id":"fabindia","query":"What location or market is specified?","expected_chunk_ids":["profile:location"]}
+{"query_id":"fabindia_09","company_id":"fabindia","query":"What tone should marketing copy use?","expected_chunk_ids":["profile:tone"]}
+{"query_id":"fabindia_10","company_id":"fabindia","query":"Which claims must not be made without supporting evidence?","expected_chunk_ids":["profile:restrictions"]}
+{"query_id":"fabindia_11","company_id":"fabindia","query":"What does the saved source say about techniques used to make the products?","expected_chunk_ids":["source_text:1"]}
+{"query_id":"fabindia_12","company_id":"fabindia","query":"Which details does the saved source say are not independently verified?","expected_chunk_ids":["source_text:1"]}
+{"query_id":"riverbend_01","company_id":"riverbend","query":"What is the full company name on the saved profile?","expected_chunk_ids":["profile:company_name"]}
+{"query_id":"riverbend_02","company_id":"riverbend","query":"What brand or product name should the campaign use?","expected_chunk_ids":["profile:brand_name"]}
+{"query_id":"riverbend_03","company_id":"riverbend","query":"Which products or services does this business offer?","expected_chunk_ids":["profile:products"]}
+{"query_id":"riverbend_04","company_id":"riverbend","query":"Who is the intended customer for this offering?","expected_chunk_ids":["profile:target_customer"]}
+{"query_id":"riverbend_05","company_id":"riverbend","query":"What customer problem is the service meant to address?","expected_chunk_ids":["profile:customer_problem"]}
+{"query_id":"riverbend_06","company_id":"riverbend","query":"What is the service's unique selling point?","expected_chunk_ids":["profile:usp"]}
+{"query_id":"riverbend_07","company_id":"riverbend","query":"What offer, price, or next step is provided?","expected_chunk_ids":["profile:offer_price"]}
+{"query_id":"riverbend_08","company_id":"riverbend","query":"What location or market is specified?","expected_chunk_ids":["profile:location"]}
+{"query_id":"riverbend_09","company_id":"riverbend","query":"What tone should marketing copy use?","expected_chunk_ids":["profile:tone"]}
+{"query_id":"riverbend_10","company_id":"riverbend","query":"Which claims must not be made without supporting evidence?","expected_chunk_ids":["profile:restrictions"]}
+{"query_id":"riverbend_11","company_id":"riverbend","query":"What does the saved business description say customers can request?","expected_chunk_ids":["source_text:1"]}
+{"query_id":"riverbend_12","company_id":"riverbend","query":"Which service guarantees or pricing details are explicitly not claimed?","expected_chunk_ids":["source_text:2"]}
+{"query_id":"wildfern_01","company_id":"wildfern","query":"What is the full company name on the saved profile?","expected_chunk_ids":["profile:company_name"]}
+{"query_id":"wildfern_02","company_id":"wildfern","query":"What brand or product name should the campaign use?","expected_chunk_ids":["profile:brand_name"]}
+{"query_id":"wildfern_03","company_id":"wildfern","query":"Which products or services does this business offer?","expected_chunk_ids":["profile:products"]}
+{"query_id":"wildfern_04","company_id":"wildfern","query":"Who is the intended customer for this offering?","expected_chunk_ids":["profile:target_customer"]}
+{"query_id":"wildfern_05","company_id":"wildfern","query":"What customer need is the studio's offering meant to address?","expected_chunk_ids":["profile:customer_problem"]}
+{"query_id":"wildfern_06","company_id":"wildfern","query":"What is the studio's unique selling point?","expected_chunk_ids":["profile:usp"]}
+{"query_id":"wildfern_07","company_id":"wildfern","query":"What offer, price, or next step is provided?","expected_chunk_ids":["profile:offer_price"]}
+{"query_id":"wildfern_08","company_id":"wildfern","query":"What location or market is specified?","expected_chunk_ids":["profile:location"]}
+{"query_id":"wildfern_09","company_id":"wildfern","query":"What tone should marketing copy use?","expected_chunk_ids":["profile:tone"]}
+{"query_id":"wildfern_10","company_id":"wildfern","query":"Which claims must not be made without supporting evidence?","expected_chunk_ids":["profile:restrictions"]}
+{"query_id":"wildfern_11","company_id":"wildfern","query":"What does the saved studio description say it makes and offers?","expected_chunk_ids":["source_text:1"]}
+{"query_id":"wildfern_12","company_id":"wildfern","query":"Which details does the source say are not established or guaranteed?","expected_chunk_ids":["source_text:1"]}

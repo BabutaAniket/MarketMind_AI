@@ -1,0 +1,391 @@
+{
+  "dataset": "eval/retrieval_golden.jsonl",
+  "profile": "data/sample/sample_company.json",
+  "query_count": 30,
+  "labeled_passages": 58,
+  "before": {
+    "method": "0.60 normalized BM25 + 0.40 normalized TF-IDF cosine",
+    "k": 5,
+    "retrieved_relevant": 42,
+    "relevant_total": 58,
+    "recall": 0.7241,
+    "per_query": [
+      {
+        "query_id": "rq001",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq002",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq003",
+        "relevant": 2,
+        "retrieved_relevant": 1,
+        "recall": 0.5
+      },
+      {
+        "query_id": "rq004",
+        "relevant": 2,
+        "retrieved_relevant": 1,
+        "recall": 0.5
+      },
+      {
+        "query_id": "rq005",
+        "relevant": 2,
+        "retrieved_relevant": 1,
+        "recall": 0.5
+      },
+      {
+        "query_id": "rq006",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq007",
+        "relevant": 2,
+        "retrieved_relevant": 1,
+        "recall": 0.5
+      },
+      {
+        "query_id": "rq008",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq009",
+        "relevant": 2,
+        "retrieved_relevant": 1,
+        "recall": 0.5
+      },
+      {
+        "query_id": "rq010",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq011",
+        "relevant": 2,
+        "retrieved_relevant": 1,
+        "recall": 0.5
+      },
+      {
+        "query_id": "rq012",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq013",
+        "relevant": 2,
+        "retrieved_relevant": 0,
+        "recall": 0.0
+      },
+      {
+        "query_id": "rq014",
+        "relevant": 2,
+        "retrieved_relevant": 0,
+        "recall": 0.0
+      },
+      {
+        "query_id": "rq015",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq016",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq017",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq018",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq019",
+        "relevant": 1,
+        "retrieved_relevant": 0,
+        "recall": 0.0
+      },
+      {
+        "query_id": "rq020",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq021",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq022",
+        "relevant": 3,
+        "retrieved_relevant": 1,
+        "recall": 0.3333
+      },
+      {
+        "query_id": "rq023",
+        "relevant": 2,
+        "retrieved_relevant": 1,
+        "recall": 0.5
+      },
+      {
+        "query_id": "rq024",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq025",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq026",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq027",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq028",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq029",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq030",
+        "relevant": 2,
+        "retrieved_relevant": 0,
+        "recall": 0.0
+      }
+    ]
+  },
+  "after": {
+    "method": "FastEmbed vectors in local-memory Qdrant + BM25 Reciprocal Rank Fusion + content-word rerank",
+    "k": 5,
+    "retrieved_relevant": 50,
+    "relevant_total": 58,
+    "recall": 0.8621,
+    "per_query": [
+      {
+        "query_id": "rq001",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq002",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq003",
+        "relevant": 2,
+        "retrieved_relevant": 1,
+        "recall": 0.5
+      },
+      {
+        "query_id": "rq004",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq005",
+        "relevant": 2,
+        "retrieved_relevant": 1,
+        "recall": 0.5
+      },
+      {
+        "query_id": "rq006",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq007",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq008",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq009",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq010",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq011",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq012",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq013",
+        "relevant": 2,
+        "retrieved_relevant": 0,
+        "recall": 0.0
+      },
+      {
+        "query_id": "rq014",
+        "relevant": 2,
+        "retrieved_relevant": 1,
+        "recall": 0.5
+      },
+      {
+        "query_id": "rq015",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq016",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq017",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq018",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq019",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq020",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq021",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq022",
+        "relevant": 3,
+        "retrieved_relevant": 2,
+        "recall": 0.6667
+      },
+      {
+        "query_id": "rq023",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq024",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq025",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq026",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq027",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq028",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq029",
+        "relevant": 2,
+        "retrieved_relevant": 2,
+        "recall": 1.0
+      },
+      {
+        "query_id": "rq030",
+        "relevant": 2,
+        "retrieved_relevant": 0,
+        "recall": 0.0
+      }
+    ]
+  },
+  "change": 0.138,
+  "limitations": [
+    "Labels cover the included fictional Cedarline sample profile only.",
+    "The original ranking is reimplemented from the prior code, not a contemporaneous saved run.",
+    "The Qdrant collection is in-memory and rebuilt for each query.",
+    "Content-word overlap reranking is deterministic, not a cross-encoder."
+  ]
+}

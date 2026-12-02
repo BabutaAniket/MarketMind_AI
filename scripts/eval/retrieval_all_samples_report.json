@@ -1,0 +1,1894 @@
+{
+  "dataset": "eval\\retrieval_golden_all_samples.jsonl",
+  "sample_profiles": 6,
+  "query_count": 72,
+  "labeled_passages": 72,
+  "before": {
+    "method": "0.60 normalized BM25 + 0.40 normalized TF-IDF cosine",
+    "k": 5,
+    "retrieved_relevant": 70,
+    "relevant_total": 72,
+    "recall": 0.9722,
+    "per_query": [
+      {
+        "query_id": "cedarline_01",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_02",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_03",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_04",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_05",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_06",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_07",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_08",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_09",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_10",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_11",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_12",
+        "relevant": 1,
+        "retrieved_relevant": 0,
+        "recall": 0.0
+      },
+      {
+        "query_id": "amul_01",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_02",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_03",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_04",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_05",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_06",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_07",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_08",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_09",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_10",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_11",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_12",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_01",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_02",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_03",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_04",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_05",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_06",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_07",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_08",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_09",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_10",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_11",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_12",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_01",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_02",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_03",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_04",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_05",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_06",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_07",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_08",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_09",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_10",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_11",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_12",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_01",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_02",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_03",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_04",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_05",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_06",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_07",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_08",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_09",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_10",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_11",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_12",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_01",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_02",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_03",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_04",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_05",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_06",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_07",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_08",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_09",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_10",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_11",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_12",
+        "relevant": 1,
+        "retrieved_relevant": 0,
+        "recall": 0.0
+      }
+    ]
+  },
+  "after": {
+    "method": "FastEmbed vectors in persistent workspace-scoped Qdrant + BM25 RRF + FastEmbed cross-encoder",
+    "k": 5,
+    "retrieved_relevant": 71,
+    "relevant_total": 72,
+    "recall": 0.9861,
+    "per_query": [
+      {
+        "query_id": "cedarline_01",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_02",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_03",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_04",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_05",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_06",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_07",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_08",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_09",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_10",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_11",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "cedarline_12",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_01",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_02",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_03",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_04",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_05",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_06",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_07",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_08",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_09",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_10",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_11",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "amul_12",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_01",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_02",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_03",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_04",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_05",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_06",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_07",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_08",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_09",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_10",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_11",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "decathlon_12",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_01",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_02",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_03",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_04",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_05",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_06",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_07",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_08",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_09",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_10",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_11",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "fabindia_12",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_01",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_02",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_03",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_04",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_05",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_06",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_07",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_08",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_09",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_10",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_11",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "riverbend_12",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_01",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_02",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_03",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_04",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_05",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_06",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_07",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_08",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_09",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_10",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_11",
+        "relevant": 1,
+        "retrieved_relevant": 1,
+        "recall": 1.0
+      },
+      {
+        "query_id": "wildfern_12",
+        "relevant": 1,
+        "retrieved_relevant": 0,
+        "recall": 0.0
+      }
+    ]
+  },
+  "change": 0.0139,
+  "by_company": {
+    "cedarline": {
+      "profile": "data/sample/sample_company.json",
+      "query_count": 12,
+      "labeled_passages": 12,
+      "before": {
+        "k": 5,
+        "retrieved_relevant": 11,
+        "relevant_total": 12,
+        "recall": 0.9167,
+        "per_query": [
+          {
+            "query_id": "cedarline_01",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_02",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_03",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_04",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_05",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_06",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_07",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_08",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_09",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_10",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_11",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_12",
+            "relevant": 1,
+            "retrieved_relevant": 0,
+            "recall": 0.0
+          }
+        ]
+      },
+      "after": {
+        "k": 5,
+        "retrieved_relevant": 12,
+        "relevant_total": 12,
+        "recall": 1.0,
+        "per_query": [
+          {
+            "query_id": "cedarline_01",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_02",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_03",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_04",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_05",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_06",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_07",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_08",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_09",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_10",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_11",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "cedarline_12",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          }
+        ]
+      },
+      "change": 0.0833
+    },
+    "amul": {
+      "profile": "data/sample/sample_company_amul.json",
+      "query_count": 12,
+      "labeled_passages": 12,
+      "before": {
+        "k": 5,
+        "retrieved_relevant": 12,
+        "relevant_total": 12,
+        "recall": 1.0,
+        "per_query": [
+          {
+            "query_id": "amul_01",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_02",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_03",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_04",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_05",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_06",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_07",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_08",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_09",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_10",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_11",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_12",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          }
+        ]
+      },
+      "after": {
+        "k": 5,
+        "retrieved_relevant": 12,
+        "relevant_total": 12,
+        "recall": 1.0,
+        "per_query": [
+          {
+            "query_id": "amul_01",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_02",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_03",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_04",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_05",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_06",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_07",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_08",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_09",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_10",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_11",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "amul_12",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          }
+        ]
+      },
+      "change": 0.0
+    },
+    "decathlon": {
+      "profile": "data/sample/sample_company_decathlon.json",
+      "query_count": 12,
+      "labeled_passages": 12,
+      "before": {
+        "k": 5,
+        "retrieved_relevant": 12,
+        "relevant_total": 12,
+        "recall": 1.0,
+        "per_query": [
+          {
+            "query_id": "decathlon_01",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_02",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_03",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_04",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_05",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_06",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_07",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_08",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_09",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_10",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_11",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_12",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          }
+        ]
+      },
+      "after": {
+        "k": 5,
+        "retrieved_relevant": 12,
+        "relevant_total": 12,
+        "recall": 1.0,
+        "per_query": [
+          {
+            "query_id": "decathlon_01",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_02",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_03",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_04",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_05",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_06",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_07",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_08",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_09",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_10",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_11",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "decathlon_12",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          }
+        ]
+      },
+      "change": 0.0
+    },
+    "fabindia": {
+      "profile": "data/sample/sample_company_fabindia.json",
+      "query_count": 12,
+      "labeled_passages": 12,
+      "before": {
+        "k": 5,
+        "retrieved_relevant": 12,
+        "relevant_total": 12,
+        "recall": 1.0,
+        "per_query": [
+          {
+            "query_id": "fabindia_01",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_02",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_03",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_04",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_05",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_06",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_07",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_08",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_09",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_10",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_11",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_12",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          }
+        ]
+      },
+      "after": {
+        "k": 5,
+        "retrieved_relevant": 12,
+        "relevant_total": 12,
+        "recall": 1.0,
+        "per_query": [
+          {
+            "query_id": "fabindia_01",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_02",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_03",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_04",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_05",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_06",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_07",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_08",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_09",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_10",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_11",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "fabindia_12",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          }
+        ]
+      },
+      "change": 0.0
+    },
+    "riverbend": {
+      "profile": "data/sample/sample_company_riverbend.json",
+      "query_count": 12,
+      "labeled_passages": 12,
+      "before": {
+        "k": 5,
+        "retrieved_relevant": 12,
+        "relevant_total": 12,
+        "recall": 1.0,
+        "per_query": [
+          {
+            "query_id": "riverbend_01",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_02",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_03",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_04",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_05",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_06",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_07",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_08",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_09",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_10",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_11",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_12",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          }
+        ]
+      },
+      "after": {
+        "k": 5,
+        "retrieved_relevant": 12,
+        "relevant_total": 12,
+        "recall": 1.0,
+        "per_query": [
+          {
+            "query_id": "riverbend_01",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_02",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_03",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_04",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_05",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_06",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_07",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_08",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_09",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_10",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_11",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "riverbend_12",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          }
+        ]
+      },
+      "change": 0.0
+    },
+    "wildfern": {
+      "profile": "data/sample/sample_company_wildfern.json",
+      "query_count": 12,
+      "labeled_passages": 12,
+      "before": {
+        "k": 5,
+        "retrieved_relevant": 11,
+        "relevant_total": 12,
+        "recall": 0.9167,
+        "per_query": [
+          {
+            "query_id": "wildfern_01",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_02",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_03",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_04",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_05",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_06",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_07",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_08",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_09",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_10",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_11",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_12",
+            "relevant": 1,
+            "retrieved_relevant": 0,
+            "recall": 0.0
+          }
+        ]
+      },
+      "after": {
+        "k": 5,
+        "retrieved_relevant": 11,
+        "relevant_total": 12,
+        "recall": 0.9167,
+        "per_query": [
+          {
+            "query_id": "wildfern_01",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_02",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_03",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_04",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_05",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_06",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_07",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_08",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_09",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_10",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_11",
+            "relevant": 1,
+            "retrieved_relevant": 1,
+            "recall": 1.0
+          },
+          {
+            "query_id": "wildfern_12",
+            "relevant": 1,
+            "retrieved_relevant": 0,
+            "recall": 0.0
+          }
+        ]
+      },
+      "change": 0.0
+    }
+  },
+  "limitations": [
+    "Each checked-in sample profile has 12 manually labeled queries; per-company results are exploratory.",
+    "The set covers six demo profiles, not a representative sample of real customer corpora.",
+    "Three profiles are synthetic and three are public-fact summaries; the public-company profiles do not imply endorsement.",
+    "The previous ranking is reimplemented from prior code, not taken from a contemporaneous saved run.",
+    "The benchmark labels are author-created and have not been independently reviewed."
+  ]
+}

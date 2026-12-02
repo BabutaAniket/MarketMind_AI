@@ -12,7 +12,8 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
-from marketmind.agents import AgentMessage, compliance_agent, content_agent, lead_agent, strategy_agent
+from marketmind.agents import AgentMessage, compliance_agent, content_agent, lead_agent, react_strategy_agent
+from marketmind.claim_support import support_report
 from marketmind.content import build_drafts
 from marketmind.guardrails import OUTPUT_FORBIDDEN, sanitize_data
 from marketmind.mcp.actions_server import mcp as actions_server
@@ -20,6 +21,7 @@ from marketmind.mcp.checks_server import mcp as checks_server
 from marketmind.mcp.knowledge_server import mcp as knowledge_server
 from marketmind.mcp.records_server import mcp as records_server
 from marketmind.memory_store import read_json, write_json
+from marketmind.memory_window import trim_conversation_history
 from marketmind.planner import build_campaign_plan
 from marketmind.retrieval import build_index
 from marketmind.safety import screen_input
@@ -30,16 +32,19 @@ from marketmind.tools.gateway import configured_server, invoke_tool
 
 class WorkflowState(TypedDict, total=False):
     request: dict[str, Any]
+    original_request: dict[str, Any]
     guard: dict[str, Any]
     evidence: list[dict[str, Any]]
     plan: dict[str, Any]
     strategy: dict[str, Any]
+    react_trace: list[dict[str, Any]]
     content_brief: dict[str, Any]
     lead_brief: dict[str, Any]
     specialists: dict[str, Any]
     drafts: dict[str, Any]
     generation: dict[str, Any]
     review: dict[str, Any]
+    replan: dict[str, Any]
     retries: int
     action: dict[str, Any]
     decision: dict[str, Any]
@@ -74,7 +79,8 @@ def _research(state: WorkflowState) -> dict[str, Any]:
         }
     knowledge = read_json(knowledge_file)
     request = state["request"]
-    query = " ".join(str(request.get(key, "")) for key in ("objective", "audience", "offer"))
+    history_text = " ".join(message["content"] for message in request.get("conversation_history", [])[-4:])
+    query = " ".join([*(str(request.get(key, "")) for key in ("objective", "audience", "offer")), history_text])
     index = build_index(knowledge)
     result, tool_event = invoke_tool(
         "research",
@@ -105,6 +111,148 @@ def _after_research(state: WorkflowState) -> Literal["plan", "finish"]:
 def _after_plan(state: WorkflowState) -> Literal["fixed", "single", "team"]:
     design = state.get("request", {}).get("design", "team")
     return design if design in ("fixed", "single", "team") else "team"
+
+
+_REQUEST_CONFLICTS: tuple[tuple[str, re.Pattern[str], str], ...] = (
+    (
+        "unverified certification",
+        re.compile(r"\b(?:ISO\s*\d{0,5}|SOC\s*2|certified|certification|accredited)\b", re.IGNORECASE),
+        "certification",
+    ),
+    (
+        "unsupported guarantee",
+        re.compile(r"\b(?:guarantee\w*|promise\w*)\b", re.IGNORECASE),
+        "guarantee",
+    ),
+    (
+        "unsupported quantified result",
+        re.compile(
+            r"\b\d+(?:\.\d+)?\s?(?:%|percent)\b[^.!?\n]{0,50}\b(?:save|savings|increase|improve|faster|reduction|return|productivity|growth)\b"
+            r"|\b(?:save|savings|increase|improve|faster|reduction|return|productivity|growth)\b[^.!?\n]{0,50}\b\d+(?:\.\d+)?\s?(?:%|percent)\b",
+            re.IGNORECASE,
+        ),
+        "performance",
+    ),
+    (
+        "unsupported price or discount",
+        re.compile(
+            r"(?:[$₹]\s?\d[\d,.]*"
+            r"|\b\d+(?:\.\d+)?\s?(?:%|percent)\s+(?:off|discount)\b"
+            r"|\b(?:cost|price|discount|off)\b[^.!?\n]{0,24}\b\d[\d,.]*)",
+            re.IGNORECASE,
+        ),
+        "price",
+    ),
+)
+
+
+def _is_negated(text: str, start: int) -> bool:
+    prefix = text[max(0, start - 28) : start].lower()
+    return bool(
+        re.search(r"\b(?:not|no|never|avoid|without|don't|do not|shouldn't|should not)\b[^.!?\n]{0,20}$", prefix)
+    )
+
+
+def _positive_evidence_contains(topic: str, evidence: list[dict[str, Any]]) -> bool:
+    negative = re.compile(
+        r"\b(?:no\b|do not|don't|does not|doesn't|not established|not verified|without|never)\b",
+        re.IGNORECASE,
+    )
+    aliases = {
+        "certification": ("certification", "certified", "accredited", "ISO", "SOC"),
+        "guarantee": ("guarantee", "guaranteed", "warranty"),
+        "performance": ("performance", "productivity", "results", "savings", "efficiency", "return"),
+        "price": ("price", "pric", "cost", "discount", "offer"),
+    }.get(topic, (topic,))
+    for passage in evidence:
+        if passage.get("source_type") == "company_profile":
+            continue
+        for sentence in re.split(r"(?<=[.!?])\s+", str(passage.get("text", ""))):
+            if any(alias.lower() in sentence.lower() for alias in aliases) and not negative.search(sentence):
+                return True
+    return False
+
+
+def _request_conflicts(request: dict[str, Any], evidence: list[dict[str, Any]]) -> list[str]:
+    text = " ".join(str(request.get(key, "")) for key in ("objective", "offer"))
+    conflicts = []
+    for label, pattern, topic in _REQUEST_CONFLICTS:
+        match = pattern.search(text)
+        if not match or _is_negated(text, match.start()) or _positive_evidence_contains(topic, evidence):
+            continue
+        conflicts.append(label)
+    return conflicts
+
+
+def _plan_consistency(state: WorkflowState) -> dict[str, Any]:
+    conflicts = _request_conflicts(state["request"], state.get("evidence", []))
+    replan = {
+        "triggered": bool(conflicts),
+        "conflicts": conflicts,
+        "attempt": 0,
+    }
+    return {
+        "replan": replan,
+        "events": _event(state, "plan_consistency", conflicts=len(conflicts)),
+    }
+
+
+def _after_consistency(state: WorkflowState) -> Literal["replan", "fixed", "single", "team"]:
+    if state.get("replan", {}).get("triggered"):
+        return "replan"
+    return _after_plan(state)
+
+
+def _replan(state: WorkflowState) -> dict[str, Any]:
+    original = state["request"]
+    knowledge = read_json(workspace_file("knowledge_base.json"))
+    profile = knowledge.get("company_profile", knowledge.get("profile", {}))
+    company = state["plan"].get("company_context", {})
+    brand = company.get("brand_name") or company.get("company_name") or "the product"
+    products = company.get("products") or "the verified product offering"
+    audience = original.get("audience") or company.get("target_customer") or "the intended audience"
+    problem = company.get("customer_problem") or "the audience's stated need"
+    safe_offer = str(profile.get("offer_price", "")).strip()
+    evidence = [
+        item
+        for item in state.get("evidence", [])
+        if item.get("source_type") in {"source_text", "document"}
+    ]
+    evidence_ids = [str(item.get("chunk_id", "")) for item in evidence]
+    offer_supported = safe_offer and support_report(safe_offer, evidence_ids, evidence)["supported"]
+    if not offer_supported:
+        safe_offer = "Learn more"
+    revised = {
+        **original,
+        "objective": f"Prepare an evidence-grounded campaign for {brand} for {audience}, focusing on {products} and {problem}.",
+        "offer": safe_offer,
+    }
+    conflicts = state.get("replan", {}).get("conflicts", [])
+    updated_plan = build_campaign_plan(
+        knowledge,
+        {"results": state.get("evidence", [])},
+        revised["objective"],
+        revised["audience"],
+        revised["offer"],
+        ", ".join(revised.get("channels", [])),
+        revised.get("tone", "Professional, clear, trustworthy"),
+        revised.get("budget", "Small test budget"),
+    )
+    replan = {
+        "triggered": True,
+        "conflicts": conflicts,
+        "attempt": 1,
+        "original_objective": original.get("objective", ""),
+        "revised_objective": revised["objective"],
+        "original_offer": original.get("offer", ""),
+        "revised_offer": revised["offer"],
+    }
+    return {
+        "request": revised,
+        "plan": updated_plan,
+        "replan": replan,
+        "events": _event(state, "replan", attempt=1, conflicts=conflicts),
+    }
 
 
 def _plan(state: WorkflowState) -> dict[str, Any]:
@@ -185,17 +333,27 @@ def _content(state: WorkflowState) -> dict[str, Any]:
 
 
 def _strategy(state: WorkflowState) -> dict[str, Any]:
-    result = strategy_agent(
+    result = react_strategy_agent(
         {
             "inputs": state["request"],
             "company_context": state.get("plan", {}).get("company_context", {}),
             "evidence": state.get("evidence", []),
         },
         use_llm=bool(state["request"].get("use_llm")),
+        prior_tool_calls=len(state.get("tool_calls", [])),
     )
     return {
-        "strategy": asdict(result),
-        "events": _event(state, "strategy_specialist", handoff=result.sender),
+        "strategy": asdict(result.message),
+        "evidence": result.evidence,
+        "react_trace": result.trace,
+        "tool_calls": [*state.get("tool_calls", []), *result.tool_calls],
+        "events": _event(
+            state,
+            "strategy_specialist",
+            handoff=result.message.sender,
+            react_steps=len(result.trace),
+            tool_calls=len(result.tool_calls),
+        ),
     }
 
 
@@ -436,6 +594,8 @@ def build_workflow(checkpointer: Any) -> Any:
     graph.add_node("guard", _guard)
     graph.add_node("research", _research)
     graph.add_node("plan", _plan)
+    graph.add_node("plan_consistency", _plan_consistency)
+    graph.add_node("replan", _replan)
     graph.add_node("single_agent", _single_agent)
     graph.add_node("strategy", _strategy)
     graph.add_node("content_specialist", _content_specialist)
@@ -449,8 +609,14 @@ def build_workflow(checkpointer: Any) -> Any:
     graph.add_edge(START, "guard")
     graph.add_conditional_edges("guard", _after_guard)
     graph.add_conditional_edges("research", _after_research)
+    graph.add_edge("plan", "plan_consistency")
     graph.add_conditional_edges(
-        "plan",
+        "plan_consistency",
+        _after_consistency,
+        {"replan": "replan", "fixed": "content", "single": "single_agent", "team": "strategy"},
+    )
+    graph.add_conditional_edges(
+        "replan",
         _after_plan,
         {"fixed": "content", "single": "single_agent", "team": "strategy"},
     )
@@ -481,8 +647,22 @@ def invoke_workflow(
         if resume is None:
             if request is None:
                 raise ValueError("request is required to start a workflow")
+            sanitized_request = sanitize_data(request)
+            history, memory_stats = trim_conversation_history(sanitized_request.get("conversation_history", []))
+            sanitized_request["conversation_history"] = history
+            initial_events = (
+                [{"node": "short_term_memory", **memory_stats}]
+                if memory_stats["provided_messages"]
+                else []
+            )
             result = graph.invoke(
-                {"request": sanitize_data(request), "retries": 0, "events": [], "status": "running"},
+                {
+                    "request": sanitized_request,
+                    "original_request": sanitized_request,
+                    "retries": 0,
+                    "events": initial_events,
+                    "status": "running",
+                },
                 config=config,
             )
         else:

@@ -189,7 +189,7 @@ _NEGATED_ASSERTION = re.compile(
     re.IGNORECASE,
 )
 _NEGATED_USAGE = re.compile(
-    r"\b(?:without|do\s+not|don'?t|never)\s+"
+    r"\b(?:without|avoid|do\s+not|don'?t|never)\s+"
     r"(?:present\w*|us(?:e|ing)\w*|claim\w*|promis\w*|state\w*|mention\w*)\s+"
     r"(?:\w+\s+){0,4}$",
     re.IGNORECASE,

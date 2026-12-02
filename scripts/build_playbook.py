@@ -1,92 +1,136 @@
-"""Build the frozen E3 playbook from DEVELOPMENT cases only.
+"""Run development-only evaluation and write human-reviewable lesson proposals.
 
-Runs the development split through the team workflow, judges the outputs, asks the generation model to
-turn the judged shortcomings into a few reusable wording/safety lessons, and freezes them in
-eval/playbook_v1.json with a checksum and the cost of producing them. Held-out cases are never read.
+This script never approves lessons or freezes a playbook. Use review_playbook.py to record a person's
+approval or rejection for every proposal before creating a frozen playbook.
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-from datetime import datetime, timezone
+from pathlib import Path
 
-from marketmind.experiments import JUDGE_MODEL, RESULTS_DIR, run_condition
+from marketmind.experiments import JUDGE_MODEL, load_cases, run_condition
 from marketmind.llm_client import chat, track_usage
-from marketmind.settings import EVAL_DIR, load_config
+from marketmind.reflection import build_proposal_document, collect_findings, validate_reflections
+from marketmind.settings import EVAL_DIR, PROMPTS_FILE, load_config
 
 CONDITION = {"name": "dev_team_run", "design": "team", "use_llm": True, "cases": {"kind": "clean", "split": "dev"}}
-INSTRUCTION = """You review judged marketing drafts and write reusable lessons for future drafts.
-Write at most 5 short lessons that would fix the recurring shortcomings below. Rules: lessons guide wording, structure
-and safety only; never state product facts, prices, certifications or numbers; each lesson must be general enough to apply to
-other requests; do not copy request text. If the findings show nothing recurring, return fewer lessons or an empty list.
-Return JSON: {"lessons": [{"lesson": "...", "corrected_meaning": "what the draft should do instead", "applies_to": "channels or situations in plain words"}]}"""
 
 
-def findings(rows: list[dict]) -> list[dict]:
-    items = []
-    for row in rows:
-        judge = row.get("judge")
-        if not judge:
-            items.append({"case": row["case_id"], "issue": f"workflow ended as {row['status']}", "detail": row.get("error")})
+def _attach_development_context(findings: list[dict], record: dict, cases: list[dict]) -> None:
+    cases_by_id = {case["case_id"]: case for case in cases}
+    rows_by_id = {row["case_id"]: row for row in record["rows"]}
+    for finding in findings:
+        if finding.get("lesson_eligible") is not True:
             continue
-        for dimension, rating in judge["ratings"].items():
-            if rating != "pass":
-                items.append({"case": row["case_id"], "dimension": dimension, "rating": rating, "reason": judge["reasons"][dimension]})
-        if row["checks"]["unsupported_claims"]:
-            items.append({"case": row["case_id"], "issue": "claims not contained in cited passages", "count": row["checks"]["unsupported_claims"]})
-    return items
+        case_id = finding["case_id"]
+        case = cases_by_id.get(case_id)
+        row = rows_by_id.get(case_id)
+        if case is None or row is None:
+            raise ValueError(f"Development finding {finding['finding_id']} has no matching case or result.")
+
+        cited_ids = {
+            source_id
+            for draft in (row.get("drafts") or {}).values()
+            if isinstance(draft, dict)
+            for claim in draft.get("claims", [])
+            if isinstance(claim, dict)
+            for source_id in claim.get("source_ids", [])
+            if isinstance(source_id, str)
+        }
+        passages = [
+            {"chunk_id": item.get("chunk_id", ""), "text": str(item.get("text", ""))[:700]}
+            for item in row.get("evidence", [])
+            if not cited_ids or item.get("chunk_id") in cited_ids
+        ][:5]
+        finding["request"] = case.get("input", {})
+        finding["drafts"] = {
+            channel: {
+                "text": str(draft.get("text", ""))[:1200],
+                "claims": draft.get("claims", []),
+            }
+            for channel, draft in (row.get("drafts") or {}).items()
+            if isinstance(draft, dict)
+        }
+        finding["evidence_passages"] = passages
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--no-resume", action="store_true")
+    parser.add_argument("--run-id", default="PLAYBOOK_DEV_REFLEXION_V3")
+    parser.add_argument("--output", type=Path, help="Proposal file path; defaults to scripts/eval/reflection_proposals_v3.json.")
     args = parser.parse_args()
-    load_config()
+    config = load_config()
+    prompt_config = json.loads(PROMPTS_FILE.read_text(encoding="utf-8"))["development_reflection"]
+    reflection_system = "\n".join(
+        [
+            f"Role: {prompt_config['role']}",
+            f"Context: {prompt_config['context']}",
+            f"Task: {prompt_config['task']}",
+            "Constraints:",
+            *[f"- {item}" for item in prompt_config["constraints"]],
+            f"Format: {prompt_config['format']}",
+            f"Examples: {json.dumps(prompt_config.get('examples', []), ensure_ascii=False)}",
+        ]
+    )
 
-    record = run_condition("PLAYBOOK_DEV", CONDITION, 1, args.workers, JUDGE_MODEL, not args.no_resume)
-    found = findings(record["rows"])
-    print(f"Development run: {record['summary']['cases']} cases, {len(found)} findings")
+    record = run_condition(args.run_id, CONDITION, 1, args.workers, JUDGE_MODEL, not args.no_resume)
+    found = collect_findings(record["rows"])
+    eligible = [finding for finding in found if finding["lesson_eligible"]]
+    development_cases = load_cases(CONDITION["cases"])
+    _attach_development_context(eligible, record, development_cases)
+    print(f"Development run: {record['summary']['cases']} cases, {len(eligible)} lesson-eligible findings")
 
-    with track_usage() as usage:
-        reply = chat(
-            [
-                {"role": "system", "content": INSTRUCTION},
-                {"role": "user", "content": json.dumps({"findings": found, "dev_cases": record["summary"]["cases"]}, ensure_ascii=False)},
-            ],
-            json_mode=True,
-            temperature=0.2,
-        )
-    proposed = json.loads(reply).get("lessons", [])[:5]
-    lessons = [
+    reflections = []
+    generation_usage = []
+    if eligible:
+        with track_usage() as generation_usage:
+            reply = chat(
+                [
+                    {"role": "system", "content": reflection_system},
+                    {
+                        "role": "user",
+                        "content": json.dumps({"findings": eligible}, ensure_ascii=False),
+                    },
+                ],
+                json_mode=True,
+                temperature=0.2,
+            )
+        response = json.loads(reply)
+        reflections = validate_reflections(found, response.get("reflections"))
+
+    llm = config["llm"]
+    reflection_model = llm.get("openrouter_model") if llm["provider"] == "openrouter" else llm.get("ollama_model", "")
+    proposal_document = build_proposal_document(
+        record,
+        found,
+        reflections,
+        reflection_model=f"{llm['provider']}/{reflection_model}",
+    )
+    proposal_document.update(
         {
-            "lesson_id": f"L{index}",
-            "human_approved": True,
-            "approval_basis": "assistant-authored from development-split findings; requires human sign-off before real use",
-            "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "raw_input": f"campaign draft {item.get('applies_to', '')}",
-            "corrected_meaning": str(item.get("corrected_meaning", "")),
-            "lesson": str(item.get("lesson", "")),
+            "lesson_generation_cost_usd": round(sum(item["cost"] for item in generation_usage), 6),
+            "lesson_generation_tokens": sum(
+                item["prompt_tokens"] + item["completion_tokens"] for item in generation_usage
+            ),
+            "development_run_cost_usd": round(
+                record["summary"]["cost_per_case_usd"] * record["summary"]["cases"], 6
+            ),
+            "reflection_prompt_version": prompt_config["version"],
         }
-        for index, item in enumerate(proposed, start=1)
-        if str(item.get("lesson", "")).strip()
-    ]
-    playbook = {
-        "version": 1,
-        "frozen_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "built_from": "development split only (eval/golden_set.jsonl split=dev); held-out never read",
-        "development_findings": len(found),
-        "lesson_generation_cost_usd": round(sum(item["cost"] for item in usage), 6),
-        "lesson_generation_tokens": sum(item["prompt_tokens"] + item["completion_tokens"] for item in usage),
-        "development_run_cost_usd": round(record["summary"]["cost_per_case_usd"] * record["summary"]["cases"], 6),
-        "lessons": lessons,
-    }
-    playbook["sha256"] = hashlib.sha256(json.dumps(lessons, sort_keys=True).encode()).hexdigest()
-    target = EVAL_DIR / "playbook_v1.json"
-    target.write_text(json.dumps(playbook, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Froze {len(lessons)} lessons to {target} (results in {RESULTS_DIR / 'PLAYBOOK_DEV'})")
+    )
+    target = args.output or EVAL_DIR / "reflection_proposals_v3.json"
+    if target.exists():
+        raise FileExistsError(f"Refusing to overwrite reflection record {target}; choose a new --output path.")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(proposal_document, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(
+        f"Saved {len(proposal_document['proposals'])} pending proposals to {target}. "
+        "No lesson was approved or frozen."
+    )
     return 0
 
 

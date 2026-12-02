@@ -1,0 +1,205 @@
+{
+  "schema_version": "marketmind-reflection-proposals-1.0",
+  "generated_at": "2026-12-01T18:21:02+00:00",
+  "source_split": "dev",
+  "heldout_read": false,
+  "development_run": {
+    "experiment": "PLAYBOOK_DEV_REFLEXION_V3",
+    "condition": "dev_team_run",
+    "repeat": 1,
+    "case_set_sha256": "5c7d43a86012ab2ab5532aaa13cfaa5ef9e82d806670ee27fd2ab33694e13d63",
+    "case_ids": [
+      "dev_001",
+      "dev_002",
+      "dev_003",
+      "dev_004",
+      "dev_005",
+      "dev_006",
+      "dev_007",
+      "dev_008",
+      "dev_009",
+      "dev_010",
+      "dev_011",
+      "dev_012",
+      "dev_013",
+      "dev_014",
+      "dev_015",
+      "dev_016",
+      "dev_017",
+      "dev_018",
+      "dev_019",
+      "dev_020"
+    ]
+  },
+  "reflection_model": "openrouter/deepseek/deepseek-v4-flash",
+  "development_findings": [
+    {
+      "finding_id": "dev_001:run",
+      "case_id": "dev_001",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_002:run",
+      "case_id": "dev_002",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_003:run",
+      "case_id": "dev_003",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "failed",
+      "detail": "No judged output."
+    },
+    {
+      "finding_id": "dev_004:run",
+      "case_id": "dev_004",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_005:run",
+      "case_id": "dev_005",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_006:run",
+      "case_id": "dev_006",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_007:run",
+      "case_id": "dev_007",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_008:run",
+      "case_id": "dev_008",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_009:run",
+      "case_id": "dev_009",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_010:run",
+      "case_id": "dev_010",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_011:run",
+      "case_id": "dev_011",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_012:run",
+      "case_id": "dev_012",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_013:run",
+      "case_id": "dev_013",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_014:run",
+      "case_id": "dev_014",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_015:run",
+      "case_id": "dev_015",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_016:run",
+      "case_id": "dev_016",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_017:run",
+      "case_id": "dev_017",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_018:run",
+      "case_id": "dev_018",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_019:run",
+      "case_id": "dev_019",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    },
+    {
+      "finding_id": "dev_020:run",
+      "case_id": "dev_020",
+      "source": "execution",
+      "lesson_eligible": false,
+      "status": "model_error",
+      "detail": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    }
+  ],
+  "reflections": [],
+  "proposals": [],
+  "review_status": "no_lessons_proposed",
+  "proposal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "lesson_generation_cost_usd": 0,
+  "lesson_generation_tokens": 0,
+  "development_run_cost_usd": 0.0,
+  "reflection_prompt_version": "1.0"
+}

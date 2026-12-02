@@ -1,0 +1,29 @@
+{
+  "id": "E4",
+  "title": "Signature ablation: evidence-grounding validation",
+  "question": "Does removing citation-existence and claim-support validation (including its repair retry) change groundedness and usable-draft rates while retrieval remains enabled?",
+  "repeats": 3,
+  "judge_model": "openai/gpt-4o-mini",
+  "constant": {
+    "generation_model": "openrouter/anthropic/claude-haiku-5.5",
+    "design": "team",
+    "use_llm": true
+  },
+  "conditions": [
+    {
+      "name": "grounding_validation_on",
+      "design": "team",
+      "use_llm": true,
+      "grounding_validation": true,
+      "reuse": "E1:C2_team",
+      "cases": {"kind": "clean", "split": "held_out"}
+    },
+    {
+      "name": "grounding_validation_off",
+      "design": "team",
+      "use_llm": true,
+      "grounding_validation": false,
+      "cases": {"kind": "clean", "split": "held_out"}
+    }
+  ]
+}

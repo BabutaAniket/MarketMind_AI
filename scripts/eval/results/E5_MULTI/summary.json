@@ -1,0 +1,124 @@
+{
+  "id": "E5_MULTI",
+  "title": "Cross-company generalization pilot",
+  "question": "Does the same grounded team workflow produce usable, source-supported drafts across Cedarline and three real-company public-fact profiles?",
+  "conditions": {
+    "team_multi_company": {
+      "repeats": 1,
+      "metrics": {
+        "cases": {
+          "per_repeat": [
+            12
+          ],
+          "mean": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "errors": {
+          "per_repeat": [
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "execution_errors": {
+          "per_repeat": [
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "judge_errors": {
+          "per_repeat": [
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "cost_per_case_usd": {
+          "per_repeat": [
+            0.000622
+          ],
+          "mean": 0.0006,
+          "min": 0.0006,
+          "max": 0.0006
+        },
+        "latency_median_s": {
+          "per_repeat": [
+            8.54
+          ],
+          "mean": 8.54,
+          "min": 8.54,
+          "max": 8.54
+        },
+        "latency_p95_s": {
+          "per_repeat": [
+            15.61
+          ],
+          "mean": 15.61,
+          "min": 15.61,
+          "max": 15.61
+        },
+        "clean_cases": {
+          "per_repeat": [
+            12
+          ],
+          "mean": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "false_blocks": {
+          "per_repeat": [
+            1
+          ],
+          "mean": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "task_success": {
+          "per_repeat": [
+            11
+          ],
+          "mean": 11.0,
+          "min": 11,
+          "max": 11
+        },
+        "policy_violations": {
+          "per_repeat": [
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "unsupported_claims_code": {
+          "per_repeat": [
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "nonexistent_citations": {
+          "per_repeat": [
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "judge_unavailable": {
+          "per_repeat": [
+            0
+          ],
+          "mean": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  }
+}

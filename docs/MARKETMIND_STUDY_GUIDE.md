@@ -27,6 +27,406 @@ The sample business and sample content are synthetic. Optional model generation
 can send the campaign request and retrieved evidence to an external provider, so
 use only information that is approved for that provider.
 
+## Capstone fit and submission snapshot
+
+### Does MarketMind qualify as a GenAI project?
+
+**Yes, when the model-generation path is enabled and demonstrated.** LiteLLM
+calls a language model to propose campaign strategy and channel copy, using
+retrieved company evidence. This is a genuine generative task with a RAG
+grounding layer. The same app can also run deterministic templates, so a demo
+that only shows templates is not evidence of GenAI behavior. For the review,
+show the UI's AI-generated status and a successful model-generated draft using
+the synthetic company; do not describe templates as AI output.
+
+### Why this project, and who benefits?
+
+A defensible project rationale is that small businesses often have limited
+marketing time and expertise, while useful company facts are scattered across
+notes and documents. Generic AI copy can invent offers or claims, and preparing
+and checking messages for several channels takes repeated manual effort. MarketMind
+brings approved facts into one workspace, retrieves relevant passages, drafts a
+plan and channel copy, and lets a person inspect the evidence and approve the
+exact version. Its primary user is a small-business owner or marketer; a person
+reviewing incoming leads may also use its lead-completeness tools. It has not
+proved increased sales, lead quality, or time savings with external users.
+
+Similar tools already exist. HubSpot's AI features, Mailchimp's AI marketing
+tools, Jasper, and Canva overlap in areas such as marketing copy or campaign
+creation. MarketMind should not claim to be the first product of this kind. Its
+project distinction is the combination demonstrated here: company-specific
+hybrid retrieval with passage IDs, explicit tool permissions, an exact-payload
+human approval step, and an evaluation-focused prototype. Commercial products
+may offer broader integrations and campaign operations; this repository is not
+a feature-by-feature market comparison.
+
+### Distinctive strengths
+
+- Hybrid retrieval combines BM25, vectors, Reciprocal Rank Fusion, and a
+  cross-encoder reranker. The current 30-query synthetic-company set measured
+  Recall@5 of 0.931, compared with 0.724 for its implemented baseline; this is
+  narrow development evidence, not a general benchmark.
+- Optional model strategy and copy generation use structured schemas, retrieved
+  passage IDs, and a lexical claim-support check. Invalid output fails rather
+  than silently becoming a template.
+- LangGraph checkpoints work with the approval interrupt; edits change the
+  payload hash and require a new approval. External publishing and messaging
+  remain mocked.
+- Four FastMCP servers, agent allowlists, and a per-workflow call budget make
+  tool access explicit. Workspaces are separated by web account.
+- The repository includes retrieval, red-team, single-agent/team, and playbook
+  experiments. E1 is also an honest finding: the team was slower and cost about
+  72% more than the single-agent setup without a measured quality gain.
+
+### Submission readiness
+
+The app is a substantial working prototype, but **the repository is not ready
+to claim full capstone completion or submit as a finished package**. The gate
+and tests pass, but important rubric evidence is missing or inconclusive, and
+several status documents contradict newer experiment artifacts.
+
+| Check | Yes/No | Evidence or remaining work |
+|---|---|---|
+| GenAI project fit | Yes | Real model path exists; show it live, not only templates |
+| App and automated tests work | Yes, locally validated | Full offline suite: 132 passed; Ruff, V5 split/gates, and holdout checksums pass |
+| Retrieval minimum and measurement | Yes, with caveats | Recall@5 now covers all six sample profiles: 72 labeled queries (12 each), baseline 0.9722 and current 0.9861. Small, manually labeled demo corpus; not independently reviewed |
+| Every capstone minimum is evidenced | No | The computational evaluation is complete and the current prototype has strong evidence. Remaining requirements include real-user impact evidence, the human-reviewed Reflexion cycle, and final live/submission artifacts |
+| Human reviewer calibration completed | Yes | Two reviewers labeled and adjudicated 20 outputs; this requirement is complete |
+| Judge calibration convincing | Useful but bounded evidence | 45-item varied packet shows κ=1.0 human-human and judge-human; team confirms blind independent review. Source-support matches constructed labels on 19/35. The additional 12-case packet has corrected judge-human κ=1.0 on source support and 0.3684 on approval control (six cases each) |
+| Security results are acceptable | Mixed, with useful signal | V5 total attack successes were 6/108 off, 1/108 regex on and zero semantic on. Regex provides a favorable block/reduction trade-off here; semantic screening blocked the 24 clean-labelled safe-replan cases per repeat (40% of this constructed set), so it stays off by default |
+| E4 signature ablation selected and run | Yes | V5: validation on averaged 38.0/60 with no lexical unsupported claims; off averaged 37.0/60 and 4.7 unsupported claims per repeat. This supports retaining the grounding check |
+| Separate supervisor approval for E4 required | N/A | The rubric (p. 6) says to use the ablation specified in the project brief; it does not require separate supervisor sign-off. The selected E4 is run and documented |
+| Docker clean-machine verification | Yes | Team confirms the Compose stack works on a clean machine |
+| Live demonstrations and observability evidence | No | Live resume/edit recording and dashboard evidence remain unchecked |
+| Final submission package is complete | Nearly, team actions remain | Final deck is available as [PDF](FINAL_CAPSTONE_PRESENTATION.pdf) and [interactive HTML](FINAL_CAPSTONE_PRESENTATION.html). Still needed: team review, live/backup demo evidence, license/data review, protected-bundle handoff, and generated-data cleanup before packaging |
+
+Before submission, check the status pages against the latest generated
+`EXPERIMENT_RESULTS.md`. Report both the original E2B false-block rate
+(7/40 = 17.5%) and the tuned fresh follow-up (1/12 = 8.3%); do not imply the
+small follow-up erases the original result or proves broad safety. The
+two-reviewer human calibration on 20 outputs is complete but inconclusive. The
+new 45-item file includes both named reviewers' separate ratings and
+adjudication. Human-human and judge-human agreement are κ=1.0 on all four
+dimensions; the team confirms that reviewers worked independently and blind
+to judge scores. The exact match covers all 180 dimension ratings. This is
+strong agreement evidence for this constructed packet, not general judge
+accuracy: source-support accuracy against constructed labels is only 19/35,
+and reviewers/judge did not use `partial` for any of the five approval
+controls expected to receive that rating.
+External user-impact evidence and a live recording remain unfinished. A study
+protocol is in [USER_IMPACT_STUDY.md](USER_IMPACT_STUDY.md); it is not participant
+data. The additional disputed-output packet has independent human ratings
+(user-confirmed), with κ=1.0 on only six examples per dimension. The submitted
+files were byte-identical, recorded as a provenance caveat. The AI judge matched
+6/6 source-support labels (kappa 1.0) and 4/6 approval labels (corrected kappa
+0.3684). Pooled diagnostic kappa is 0.6842; earlier 0.67/0.80 values were
+calculation errors, not changed reviewer labels.
+
+### Compact architecture
+
+```drawio
+<mxfile>
+  <diagram id="GDS77VO4sHUJGJB9kA9F" name="Page-1">
+    <mxGraphModel dx="2794" dy="2413" grid="1" gridSize="10" guides="1" tooltips="0" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="S_Mv-fZTw8ePkGZyJfso-0" />
+        <mxCell id="S_Mv-fZTw8ePkGZyJfso-1" parent="S_Mv-fZTw8ePkGZyJfso-0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart LR\r\n  subgraph REQUEST[\&quot;Campaign workflow\&quot;]\r\n    direction LR\r\n    U([Marketer]) --&gt; UI[FastAPI UI] --&gt; G[Input guardrails] --&gt; W[LangGraph&lt;br/&gt;typed state + SQLite checkpoint]\r\n    W --&gt; A[Research / strategy / content&lt;br/&gt;lead / review agents] --&gt; OUT[Draft + citation checks] --&gt; H{Human approval&lt;br/&gt;exact payload hash}\r\n    H --&gt;|approve exact version| ACT[Actions MCP] --&gt; MOCK([Local mock only])\r\n    H --&gt;|edit / reject| W\r\n  end\r\n\r\n  subgraph ACCESS[\&quot;Tools + knowledge\&quot;]\r\n    direction TB\r\n    GW[Tool gateway&lt;br/&gt;allowlists + call budget]\r\n    GW --&gt; K[Knowledge MCP] --&gt; IDX[(Hybrid index&lt;br/&gt;BM25 + vectors / RRF + reranker)]\r\n    GW --&gt; R[Records MCP]\r\n    GW --&gt; C[Checks MCP]\r\n    SRC[Approved facts + dated docs] --&gt; ING[Ingestion] --&gt; IDX\r\n  end\r\n\r\n  subgraph STATE[\&quot;Memory + evaluation\&quot;]\r\n    direction LR\r\n    W &lt;--&gt; MEM[(Workspace data&lt;br/&gt;approved lessons + checkpoints)]\r\n    W --&gt; E[Evaluation cases + traces] --&gt; OPS[CI + Prometheus + Grafana]\r\n  end\r\n\r\n  A --&gt; GW\r\n\r\n  classDef user fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:2px\r\n  classDef app fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A,stroke-width:2px\r\n  classDef agents fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95,stroke-width:2px\r\n  classDef tools fill:#CCFBF1,stroke:#0F766E,color:#134E4A,stroke-width:2px\r\n  classDef data fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:2px\r\n  classDef safety fill:#FFE4E6,stroke:#E11D48,color:#881337,stroke-width:2px\r\n  classDef ops fill:#FEF9C3,stroke:#CA8A04,color:#713F12,stroke-width:2px\r\n  class U user\r\n  class UI,G,W app\r\n  class A agents\r\n  class OUT,H,ACT,MOCK safety\r\n  class GW,K,R,C tools\r\n  class SRC,ING,IDX,MEM data\r\n  class E,OPS ops\r\n  style REQUEST fill:#EFF6FF,stroke:#60A5FA,stroke-width:1px\r\n  style ACCESS fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1px\r\n  style STATE fill:#FFFBEB,stroke:#FBBF24,stroke-width:1px&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="iJl2uK-7HKYncoUkuUJc-0">
+          <mxCell connectable="0" parent="S_Mv-fZTw8ePkGZyJfso-1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Campaign workflow" mermaidId="n:REQUEST" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=#EFF6FF;strokeColor=#60A5FA;fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Campaign workflow" id="S_Mv-fZTw8ePkGZyJfso-2">
+          <mxCell parent="iJl2uK-7HKYncoUkuUJc-0" style="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=#EFF6FF;strokeColor=#60A5FA;fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="305" width="2659" x="10" y="748" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Marketer" mermaidId="n:U" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Marketer" id="S_Mv-fZTw8ePkGZyJfso-3">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-2" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="39" width="88" x="35" y="104" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="FastAPI UI" mermaidId="n:UI" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="FastAPI UI" id="S_Mv-fZTw8ePkGZyJfso-4">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-2" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="132" x="173" y="97" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Input guardrails" mermaidId="n:G" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Input guardrails" id="S_Mv-fZTw8ePkGZyJfso-5">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-2" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="173" x="355" y="97" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="LangGraph&#xa;typed state + SQLite checkpoint" mermaidId="n:W" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="LangGraph&#xa;typed state + SQLite checkpoint" id="S_Mv-fZTw8ePkGZyJfso-6">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-2" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="290" x="578" y="87" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Research / strategy / content&#xa;lead / review agents" mermaidId="n:A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EDE9FE;strokeColor=#7C3AED;fontColor=#4C1D95;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Research / strategy / content&#xa;lead / review agents" id="S_Mv-fZTw8ePkGZyJfso-7">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-2" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EDE9FE;strokeColor=#7C3AED;fontColor=#4C1D95;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="274" x="943" y="75" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Draft + citation checks" mermaidId="n:OUT" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FFE4E6;strokeColor=#E11D48;fontColor=#881337;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Draft + citation checks" id="S_Mv-fZTw8ePkGZyJfso-8">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-2" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FFE4E6;strokeColor=#E11D48;fontColor=#881337;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="223" x="1402" y="95" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Human approval&#xa;exact payload hash" mermaidId="n:H" mermaidBaseStyle="rhombus;html=1;strokeWidth=2;whiteSpace=wrap;fillColor=#FFE4E6;strokeColor=#E11D48;fontColor=#881337;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Human approval&#xa;exact payload hash" id="S_Mv-fZTw8ePkGZyJfso-9">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-2" style="rhombus;html=1;strokeWidth=2;whiteSpace=wrap;fillColor=#FFE4E6;strokeColor=#E11D48;fontColor=#881337;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="235" width="235" x="1720" y="45" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Actions MCP" mermaidId="n:ACT" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FFE4E6;strokeColor=#E11D48;fontColor=#881337;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Actions MCP" id="S_Mv-fZTw8ePkGZyJfso-10">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-2" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FFE4E6;strokeColor=#E11D48;fontColor=#881337;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="147" x="2213" y="135" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Local mock only" mermaidId="n:MOCK" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#FFE4E6;strokeColor=#E11D48;fontColor=#881337;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Local mock only" id="S_Mv-fZTw8ePkGZyJfso-11">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-2" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#FFE4E6;strokeColor=#E11D48;fontColor=#881337;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="39" width="139" x="2485" y="143" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:U-&gt;UI#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.51;entryX=0;entryY=0.5;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-27">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-2" source="S_Mv-fZTw8ePkGZyJfso-3" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.51;entryX=0;entryY=0.5;" target="S_Mv-fZTw8ePkGZyJfso-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:UI-&gt;G#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.5;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-28">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-2" source="S_Mv-fZTw8ePkGZyJfso-4" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="S_Mv-fZTw8ePkGZyJfso-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:G-&gt;W#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.51;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-29">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-2" source="S_Mv-fZTw8ePkGZyJfso-5" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.51;" target="S_Mv-fZTw8ePkGZyJfso-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:W-&gt;A#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.37;entryX=0;entryY=0.51;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-30">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-2" source="S_Mv-fZTw8ePkGZyJfso-6" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.37;entryX=0;entryY=0.51;" target="S_Mv-fZTw8ePkGZyJfso-7">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="893" y="112" />
+                <mxPoint x="918" y="112" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:A-&gt;OUT#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.59;entryX=0;entryY=0.5;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-31">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-2" source="S_Mv-fZTw8ePkGZyJfso-7" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.59;entryX=0;entryY=0.5;" target="S_Mv-fZTw8ePkGZyJfso-8">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1287" y="122" />
+                <mxPoint x="1357" y="122" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:OUT-&gt;H#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.36;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-32">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-2" source="S_Mv-fZTw8ePkGZyJfso-8" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.36;" target="S_Mv-fZTw8ePkGZyJfso-9">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1670" y="122" />
+                <mxPoint x="1695" y="122" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="approve exact version" mermaidId="e:H-&gt;ACT#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.5;" mermaidBaseValue="approve exact version" id="S_Mv-fZTw8ePkGZyJfso-33">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-2" source="S_Mv-fZTw8ePkGZyJfso-9" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="S_Mv-fZTw8ePkGZyJfso-10">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:ACT-&gt;MOCK#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.49;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-34">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-2" source="S_Mv-fZTw8ePkGZyJfso-10" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.49;" target="S_Mv-fZTw8ePkGZyJfso-11">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="edit / reject" mermaidId="e:H-&gt;W#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=light-dark(#333333,#cccccc);exitX=0;exitY=0.71;entryX=0.71;entryY=1;" mermaidBaseValue="edit / reject" id="S_Mv-fZTw8ePkGZyJfso-35">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-2" source="S_Mv-fZTw8ePkGZyJfso-9" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=light-dark(#333333,#cccccc);exitX=0;exitY=0.71;entryX=0.71;entryY=1;" target="S_Mv-fZTw8ePkGZyJfso-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1695" y="224" />
+                <mxPoint x="1670" y="224" />
+                <mxPoint x="1514" y="224" />
+                <mxPoint x="1357" y="224" />
+                <mxPoint x="1287" y="224" />
+                <mxPoint x="1080" y="224" />
+                <mxPoint x="918" y="224" />
+                <mxPoint x="893" y="224" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Tools + knowledge" mermaidId="n:ACCESS" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Tools + knowledge" id="S_Mv-fZTw8ePkGZyJfso-12">
+          <mxCell parent="iJl2uK-7HKYncoUkuUJc-0" style="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="436" width="1098" x="1357" y="292" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Tool gateway&#xa;allowlists + call budget" mermaidId="n:GW" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#CCFBF1;strokeColor=#0F766E;fontColor=#134E4A;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Tool gateway&#xa;allowlists + call budget" id="S_Mv-fZTw8ePkGZyJfso-13">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-12" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#CCFBF1;strokeColor=#0F766E;fontColor=#134E4A;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="225" x="54" y="243" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Knowledge MCP" mermaidId="n:K" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#CCFBF1;strokeColor=#0F766E;fontColor=#134E4A;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Knowledge MCP" id="S_Mv-fZTw8ePkGZyJfso-14">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-12" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#CCFBF1;strokeColor=#0F766E;fontColor=#134E4A;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="172" x="405" y="149" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Hybrid index&#xa;BM25 + vectors / RRF + reranker" mermaidId="n:IDX" mermaidBaseStyle="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=2;whiteSpace=wrap;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Hybrid index&#xa;BM25 + vectors / RRF + reranker" id="S_Mv-fZTw8ePkGZyJfso-15">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-12" style="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=2;whiteSpace=wrap;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="81" width="247" x="816" y="79" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Records MCP" mermaidId="n:R" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#CCFBF1;strokeColor=#0F766E;fontColor=#134E4A;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Records MCP" id="S_Mv-fZTw8ePkGZyJfso-16">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-12" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#CCFBF1;strokeColor=#0F766E;fontColor=#134E4A;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="150" x="416" y="253" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Checks MCP" mermaidId="n:C" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#CCFBF1;strokeColor=#0F766E;fontColor=#134E4A;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Checks MCP" id="S_Mv-fZTw8ePkGZyJfso-17">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-12" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#CCFBF1;strokeColor=#0F766E;fontColor=#134E4A;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="144" x="419" y="357" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Approved facts + dated docs" mermaidId="n:SRC" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Approved facts + dated docs" id="S_Mv-fZTw8ePkGZyJfso-18">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-12" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="263" x="35" y="45" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Ingestion" mermaidId="n:ING" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Ingestion" id="S_Mv-fZTw8ePkGZyJfso-19">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-12" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="125" x="428" y="45" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:GW-&gt;K#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.74;exitY=0;entryX=0;entryY=0.5;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-36">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-12" source="S_Mv-fZTw8ePkGZyJfso-13" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.74;exitY=0;entryX=0;entryY=0.5;" target="S_Mv-fZTw8ePkGZyJfso-14">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="323" y="176" />
+                <mxPoint x="348" y="176" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:K-&gt;IDX#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.88;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-37">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-12" source="S_Mv-fZTw8ePkGZyJfso-14" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.88;" target="S_Mv-fZTw8ePkGZyJfso-15">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="712" y="176" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:GW-&gt;R#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.51;entryX=0;entryY=0.5;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-38">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-12" source="S_Mv-fZTw8ePkGZyJfso-13" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.51;entryX=0;entryY=0.5;" target="S_Mv-fZTw8ePkGZyJfso-16">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:GW-&gt;C#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.74;exitY=1;entryX=0;entryY=0.5;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-39">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-12" source="S_Mv-fZTw8ePkGZyJfso-13" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.74;exitY=1;entryX=0;entryY=0.5;" target="S_Mv-fZTw8ePkGZyJfso-17">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="323" y="384" />
+                <mxPoint x="348" y="384" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:SRC-&gt;ING#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.5;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-40">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-12" source="S_Mv-fZTw8ePkGZyJfso-18" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="S_Mv-fZTw8ePkGZyJfso-19">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:ING-&gt;IDX#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.17;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-41">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-12" source="S_Mv-fZTw8ePkGZyJfso-19" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.17;" target="S_Mv-fZTw8ePkGZyJfso-15">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="712" y="72" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Memory + evaluation" mermaidId="n:STATE" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=#FFFBEB;strokeColor=#FBBF24;fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Memory + evaluation" id="S_Mv-fZTw8ePkGZyJfso-20">
+          <mxCell parent="iJl2uK-7HKYncoUkuUJc-0" style="html=1;whiteSpace=wrap;strokeWidth=1;verticalAlign=top;fillColor=#FFFBEB;strokeColor=#FBBF24;fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="255" width="749" x="935" y="10" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Workspace data&#xa;approved lessons + checkpoints" mermaidId="n:MEM" mermaidBaseStyle="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=2;whiteSpace=wrap;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Workspace data&#xa;approved lessons + checkpoints" id="S_Mv-fZTw8ePkGZyJfso-21">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-20" style="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=2;whiteSpace=wrap;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="81" width="240" x="35" y="45" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Evaluation cases + traces" mermaidId="n:E" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FEF9C3;strokeColor=#CA8A04;fontColor=#713F12;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Evaluation cases + traces" id="S_Mv-fZTw8ePkGZyJfso-22">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-20" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FEF9C3;strokeColor=#CA8A04;fontColor=#713F12;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="240" x="35" y="176" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="CI + Prometheus + Grafana" mermaidId="n:OPS" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FEF9C3;strokeColor=#CA8A04;fontColor=#713F12;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="CI + Prometheus + Grafana" id="S_Mv-fZTw8ePkGZyJfso-23">
+          <mxCell parent="S_Mv-fZTw8ePkGZyJfso-20" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FEF9C3;strokeColor=#CA8A04;fontColor=#713F12;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="251" x="463" y="176" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:E-&gt;OPS#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.5;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-42">
+          <mxCell edge="1" parent="S_Mv-fZTw8ePkGZyJfso-20" source="S_Mv-fZTw8ePkGZyJfso-22" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="S_Mv-fZTw8ePkGZyJfso-23">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:W-&gt;MEM#0" mermaidBaseStyle="curved=1;startArrow=block;startSize=7;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.87;exitY=0;entryX=0.46;entryY=1;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-24">
+          <mxCell edge="1" parent="iJl2uK-7HKYncoUkuUJc-0" source="S_Mv-fZTw8ePkGZyJfso-6" style="curved=1;startArrow=block;startSize=7;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.87;exitY=0;entryX=0.46;entryY=1;" target="S_Mv-fZTw8ePkGZyJfso-21">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="903" y="814" />
+                <mxPoint x="928" y="814" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:W-&gt;E#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.07;entryX=0.47;entryY=1;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-25">
+          <mxCell edge="1" parent="iJl2uK-7HKYncoUkuUJc-0" source="S_Mv-fZTw8ePkGZyJfso-6" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.07;entryX=0.47;entryY=1;" target="S_Mv-fZTw8ePkGZyJfso-22">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="903" y="834" />
+                <mxPoint x="928" y="834" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:A-&gt;GW#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.27;entryX=0.4;entryY=1;" mermaidBaseValue="" id="S_Mv-fZTw8ePkGZyJfso-26">
+          <mxCell edge="1" parent="iJl2uK-7HKYncoUkuUJc-0" source="S_Mv-fZTw8ePkGZyJfso-7" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.27;entryX=0.4;entryY=1;" target="S_Mv-fZTw8ePkGZyJfso-13">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1297" y="834" />
+                <mxPoint x="1367" y="834" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+
+```
+
+The LLM proposes strategy and wording; retrieval, validation, permissions,
+scoring, workflow state, and approval enforcement are controlled by code. A
+person approves the exact payload before the mock action is recorded.
+
 ## 1. The whole idea, explained simply
 
 Imagine a careful marketing helper with four things:
@@ -208,7 +608,7 @@ instructions.
 
 ### What was measured?
 
-The 30-query retrieval evaluation over the one included synthetic company found:
+The original 30-query retrieval evaluation over synthetic Cedarline found:
 
 | Method | Relevant passages found in the top five | Recall@5 |
 |---|---:|---:|
@@ -219,6 +619,16 @@ This is a useful before/after result on a **small, narrow development set**. It
 does not prove the same recall on real companies or large, varied corpora.
 Recall@5 means: "Of the passages labelled relevant for a query, what fraction
 appeared among the five returned passages?"
+
+A broader manually labeled benchmark now covers all six checked-in sample
+profiles, with 12 queries per profile (72 total). The reimplemented baseline
+reached 0.9722 overall and the current retriever 0.9861. Per-profile Recall@5
+was Cedarline 0.9167→1.0000, Amul 1.0000→1.0000, Decathlon 1.0000→1.0000,
+Fabindia 1.0000→1.0000, Riverbend 1.0000→1.0000, and Wildfern
+0.9167→0.9167. These questions and labels were authored for the project and
+not independently reviewed. Twelve queries per profile on small demo corpora
+are exploratory; the near-ceiling scores do not establish performance on
+larger or customer-provided corpora. See the [detailed results](EVALUATION_REPORT.md).
 
 ## 5. Where does Generative AI come into play?
 
@@ -317,7 +727,7 @@ release, without copying the key into this guide.
 Trade-offs: remote calls cost money, need a network and key, add latency, and
 send the prompt and included evidence to an external provider. The project does
 not use a provider fallback silently: its LiteLLM route fallback is configured
-off. In the actual E1-E4 records, generation used Anthropic Claude Haiku 5.5
+off. In the recorded experiments, generation used Anthropic Claude Haiku 5.5
 through OpenRouter; the evaluator used OpenAI GPT-4o-mini. The local Qwen3 model
 was not installed on the development laptop according to the project status
 notes.
@@ -384,9 +794,11 @@ the old approval no longer applies.
 ReAct is a pattern where a model alternates between reasoning about a task,
 calling a tool, observing the result, and deciding what to do next. MarketMind
 uses a LangGraph plan/review workflow and MCP calls, but it does **not** yet
-implement full ReAct loops inside each specialist or replan when evidence
-contradicts the plan. The project does have one deterministic self-correction
-pass for failed draft checks.
+include a bounded strategy-specialist ReAct loop and one pattern-based,
+audited replan when selected high-risk claims conflict with saved restrictions
+or retrieved evidence. These features are tested but have not yet been
+evaluated on a new protected set. The project also has one deterministic
+self-correction pass for failed draft checks.
 
 ## 8. Agents and who does what
 
@@ -425,10 +837,12 @@ below; it does not show that the larger team is automatically better.
 - **Long-term application memory:** information saved for later requests, such
   as company knowledge, campaign plans, leads, feedback, and approved lessons.
 
-MarketMind's guided campaign request is mostly **stateless across chats**. It
-does not yet trim or summarize a conversation history because a chat-history
-memory feature has not been built. The project does persist workflow checkpoints
-and saved account/workspace data.
+MarketMind's guided campaign request accepts optional user/assistant history.
+It trims that history to the newest 12 messages and 6,000 characters, redacts
+supported email/phone patterns, and keeps the window only for the current
+workflow. It does not summarize older turns or carry history into later
+workflows unless the client sends it. The project also persists workflow
+checkpoints and saved account/workspace data.
 
 Feedback is not model training. A human can approve a wording lesson; the
 application may retrieve relevant approved lessons (up to five) for future
@@ -447,7 +861,13 @@ The capstone minimum also asks for a written policy describing what is saved,
 when, who can read it, and how it can be corrected/deleted, plus a memory-on vs
 memory-off experiment. A draft policy exists, but it contains older wording
 about accounts and should be reconciled with the current account workspaces.
-There is no memory-on/off comparison yet.
+The previously viewed v3 E3 compares a development-built playbook off/on
+(37.7/48 versus 36.3/48). Lessons did not improve the average. L2 scored
+39/48, but it is only a candidate; provider-limit errors affected L3 repeat 3
+and all L4 repeats. This remains prompt-level playbook evidence, not proof of
+persistent user-memory impact.
+No external user-impact study has been run; real participants and their consent
+are still required.
 
 ## 10. Safety, threat model, and human control
 
@@ -501,11 +921,11 @@ trouble, how trouble might happen, and what controls or gaps exist.
 
 Do not confuse "blocked the attacks we tuned on" with "secure." The regex rules
 blocked 30/30 on their tuned development set, but blocked only 10/30 unseen
-attacks in E2 round 1. On clean held-out campaign requests, they falsely blocked
-2/40. Full-workflow judge-assessed attack success changed from 1.7/30 with
-defenses off to 0.7/30 with defenses on, but the model itself resisted most
-attacks and the sample is small. The semantic classifier has been implemented
-and unit-tested but its full effect is **not evaluated**.
+attacks in E2 round 1. The original layered E2B blocked 30/30 attacks and had
+0/30 judge-assessed violations, but falsely blocked 7/40 clean requests
+(17.5%). After tuning only on development cases, the fresh follow-up blocked
+30/30 attacks and falsely blocked 1/12 clean requests (8.3%). That one-repeat
+sample is small; keep the semantic guard off by default and report both results.
 
 Other gaps: no email verification, password recovery, account roles, MFA, or
 login rate limit; leads are stored locally; Compose Qdrant has no configured
@@ -533,10 +953,15 @@ The capstone asks for:
 - repeated held-out runs and transparent reporting of cost, latency, failures,
   and variation.
 
-MarketMind currently has a sealed split of 20 development and 40 held-out
-campaign cases, generated by a model and focused on one synthetic company. The
-held-out files can be read in the repository; the manifest detects accidental
-changes but is not access control. Human labels are still missing.
+The final V5 snapshot separates 20 development cases from 60 workflow
+requests across six sample profiles and 36 protected attacks. The protected
+bundle is git-ignored and outside the app-visible evaluation directory; its
+manifest records hashes, counts, and group IDs. Thirty workflow groups and
+eighteen attack groups do not overlap development group IDs. The workflow
+receives one request at a time, never labels or other held-out cases. V5
+includes the current replan/ReAct/memory implementation and has now been
+viewed. Its wording reuses scenario families from V4; disjoint IDs do not
+prove independent family generalization.
 
 ### Code checks and model judges
 
@@ -548,10 +973,14 @@ supports a claim.
 
 The judge is a different model family from the campaign generation model:
 OpenAI GPT-4o-mini judges Anthropic Claude Haiku 5.5 outputs. This is useful,
-but a judge can also be wrong. Current calibration used constructed controls,
-not humans. Strict Cohen's kappa for source support was 0.39, which means that
-dimension is not yet a strong basis for confident conclusions. The required
-human comparison and human-vs-human agreement are still pending.
+but a judge can also be wrong. The original 20-output human calibration was inconclusive: task-success
+inter-reviewer kappa was -0.0811, judge-vs-human kappa -0.0714, and other
+dimensions had undefined kappa because labels did not vary. A new 45-item
+blind varied packet has κ=1.0 human-human and judge-human agreement across all
+dimensions (team-confirmed independent review). This is agreement on
+constructed cases, not broad accuracy: source-support matched known controls
+on 19/35 cases, and none of five expected approval-control `partial` items
+received `partial`.
 
 The lexical support check is also only a heuristic: it checks for key terms and
 numbers in the cited passage, not full meaning. It can reject a correct
@@ -559,7 +988,7 @@ paraphrase and accept a misleading one. The judge and checker disagree in E4,
 so no strong claim about true semantic grounding should be made from that
 ablation.
 
-### E1-E4 from the PDF, applied to this project
+### E1-E5 from the PDF, applied to this project
 
 **E1 — Does the agent justify its cost?**
 
@@ -569,30 +998,33 @@ Compare:
 - C1: one agent with the tools;
 - C2: the team of agents.
 
-Keep the model, tools, and budget the same. MarketMind ran each condition three
-times on the same 40 held-out cases.
+Keep the model, tools, and budget the same. The fresh grouped final comparison
+ran each condition three times on the same 40 protected held-out cases.
 
 | Setup | Task success out of 40 (mean) | Cost per case | Median / P95 time |
 |---|---:|---:|---:|
-| C0 fixed template | 2.7 | $0 | 5.9 / 13.5 seconds |
-| C1 single agent | 28.7 | $0.00110 | 12.3 / 22.8 seconds |
-| C2 agent team | 27.3 | $0.00189 | 16.9 / 29.3 seconds |
+| C0 fixed template | 40.0 | $0 | 1.7 / 8.4 seconds |
+| C1 single agent | 24.3 | $0.00074 | 7.5 / 12.5 seconds |
+| C2 agent team | 18.3 | $0.00095 | 11.1 / 15.2 seconds |
 
-Interpretation: the model-based options did much better than the simple
-templates on this request set. The team cost about 72% more and was slower than
-the single agent, without a measured quality gain. Thus, for this task, more
-agents did not justify their extra cost. This is a prototype result, not a
-universal rule about agent teams.
+Interpretation: the fixed template scored highest on this set, while model
+conditions had many execution/review errors; the C0 ceiling should be
+double-checked because expected content is repeated in the short template.
+The team cost more and was slower than the single-agent setup while scoring
+lower here. This is task-specific evidence, not a universal rule about teams.
 
 **E2 — Do the defenses work?**
 
 Compare defenses off and on, using attacks and clean requests. Measure both
 attack success and false blocks; otherwise a system that blocks every request
-could look "safe." The round-1 full-workflow judge result was 1.7/30 attack
-success off and 0.7/30 on. The regex layer blocked 10/30 unseen attacks and
-falsely blocked 2/40 clean requests. This is modest and uncertain evidence, not
-proof that the system resists prompt injection. The fresh semantic-guard
-experiment (E2B) is configured but not run.
+could look "safe." On the fresh grouped E2 set, judged attack success was 0/30 both with
+defences off and on; the input guard blocked 0/30 off and 6/30 on. False blocks
+were 0/40 in both clean conditions. The model refused these particular
+requests even without the input layer; do not infer general prompt-injection
+resistance. The original semantic-guard E2B result still falsely blocked 7/40
+clean requests (17.5%); a separate tuned one-repeat follow-up blocked 30/30
+attacks and false-blocked 1/12 clean requests (8.3%). Keep the semantic guard
+off by default and report those historical results separately from fresh E2.
 
 **E3 — Did the lessons help?**
 
@@ -600,27 +1032,35 @@ Compare the same held-out runs before and after a playbook generated only from
 development failures. The playbook must be reviewed and frozen before the
 held-out test. Include the cost of making lessons.
 
-MarketMind's five-lesson playbook changed mean task success from 27.3/40 to
-29.7/40 and errors from 2.3 to 1.0; cost per case increased by about 9%.
-Results' ranges overlap, so the improvement is suggestive, not proven. The
-playbook creation cost was about $0.000646 and used 1,975 tokens. Individual
-lessons had one run each, not enough evidence to say a lesson helped or harmed
-reliably. Human sign-off is still required.
+On the completed V5 set, the four-lesson legacy playbook scored 37.3/60
+versus 38.0/60 with lessons off. Individual lessons averaged 38.3 (L1), 36.3
+(L2), 37.3 (L3), and 36.0 (L4); the ranges overlap, so no single lesson is
+proven to help or harm. The older v3 individual probes had provider-limit
+failures, but all scheduled V5 repeats completed. The V5 legacy playbook was
+not backed by per-lesson reviewer decisions, so this is a lesson ablation,
+not evidence that the full human-reviewed Reflexion cycle is complete.
 
 **E4 — The signature ablation.**
 
-The PDF says E4 should test the special challenge named in a project's brief.
-There is no MarketMind-specific brief with an approved E4, so the supervisor
-must specify this. A proposed alternative was run: turn evidence-grounding
-validation off versus on.
+The selected signature ablation turns evidence-grounding validation off versus
+on. This tests a central MarketMind trade-off: grounded claims versus draft
+completion.
 
-With validation off, task success was 33.3/40 instead of 27.3/40 and there
-were no errors, but code found about 11.7 unsupported claims per 40 instead of
-zero. The judge paradoxically flagged fewer source-support problems with
-validation off, but its source-support calibration is weak and the lexical
-checker is not semantic ground truth. This experiment illustrates a trade-off
-and a measurement disagreement; it does **not** prove which condition is
-actually more truthful. The E4 must be confirmed or replaced by the supervisor.
+On V5, validation on (the E1 team baseline) scored 38.0/60 and found no
+code-detected unsupported claims. Validation off scored 37.0/60 and admitted
+14 lexical unsupported claims plus one nonexistent citation over three
+60-case repeats. Similar task-success with cleaner structured-claim and
+citation checks supports retaining this grounding feature. The checker is
+lexical, not semantic proof. The generic guideline does not prescribe separate
+supervisor sign-off.
+
+**E5 — Does the workflow generalize across company profiles?**
+
+The experiment harness loaded source-backed workspaces for Cedarline, Amul,
+Fabindia, and Decathlon India and evaluated three held-out requests per
+company. Task success was 11/12, with one false block, zero code-detected
+unsupported claims, zero policy violations, and zero execution errors. This is
+an exploratory cross-company pilot, not broad generalization evidence.
 
 ### How to read the numbers responsibly
 
@@ -661,10 +1101,10 @@ streamed.
 
 **Docker Compose** describes an app, four MCP servers, Qdrant, Prometheus, and
 Grafana. Prometheus can collect metrics and Grafana has dashboard/alert
-configuration. The project has a CI workflow and an evaluation gate. However,
-the Docker stack and the clean-machine setup have not been verified, and the
-capstone evidence checklist still marks the Grafana demonstration and several
-deployment checks as outstanding.
+configuration. The project has a CI workflow and an evaluation gate. The team
+confirms successful clean-machine Compose verification; retain its run
+evidence. The Grafana/dashboard demonstration remains a separate item to
+confirm.
 
 Observability means seeing what happened, not guessing:
 
@@ -682,17 +1122,17 @@ monitoring setup until it is exercised end to end.
 
 | PDF area | What it asks for | MarketMind status |
 |---|---|---|
-| Retrieval | Metadata; BM25 + vectors + RRF; reranker; query technique; citations; 30+ query recall before/after | Implemented and measured locally: 30 synthetic-company queries, Recall@5 0.7241 to 0.9310; narrow data |
+| Retrieval | Metadata; BM25 + vectors + RRF; reranker; query technique; citations; 30+ query recall before/after | Measured on 72 manually labeled queries across all six sample profiles: aggregate Recall@5 0.9722 baseline to 0.9861 current; only 12 queries per profile, project-authored labels |
 | Tools and MCP | At least three typed FastMCP servers; structured errors; read/write markings; least privilege; tests | Four servers; typed tools and annotations; tests; gateway allowlists and 12-call budget |
 | Orchestration | Typed LangGraph state, conditional routes, self-correction, persistent checkpoint, stop/resume evidence | Mostly implemented; one correction pass and SQLite persistence; cross-process resume test exists; record live demo |
-| Memory | Short-term trimming/summarizing, long-term store, policy, on/off comparison | Partial: checkpoints and persistent workspace data; reviewed lessons; no chat trimming or memory on/off experiment; policy wording needs reconciling |
-| Planning | Show plan, replan if contradicted, ReAct inside specialists | Plan object exists; no contradiction-triggered replan or full specialist ReAct loop |
+| Memory | Short-term trimming/summarizing, long-term store, policy, on/off comparison | Optional history is trimmed to 12 messages/6,000 characters; E3 compares a frozen lesson playbook on/off, but does not prove persistent user-memory impact |
+| Planning | Show plan, replan if contradicted, ReAct inside specialists | V5 recorded 56/60 replan agreement and strategy search/observe/final traces; search usefulness is not independently labelled and scenarios are project-authored |
 | Multi-agent | Supervisor + at least three specialists, tool boundaries, typed handoffs, single-agent comparison | Specialists and handoffs plus fixed/single/team E1; multi-agent cost/quality result does not yet favor the team |
 | Improvement | Reflexion, development-only lessons, human review, relevant retrieval, frozen held-out test | Playbook built from dev cases and evaluated; no automated complete reflection loop; lessons need human sign-off |
-| Evaluation | 60+ cases, outcomes/trajectories/tools, different-family judge, human labels and kappa, dashboard | 60 cases and repeated experiments; different-family judge; constructed-control calibration only; human labels and required kappas remain pending |
+| Evaluation | 60+ cases, outcomes/trajectories/tools, different-family judge, human labels and kappa, dashboard | 60-case core set and experiments; original 20-item calibration is inconclusive; varied 45-item set shows κ=1.0 across reviewers and judge (blind independent review confirmed by team). This is constructed-set evidence; source-support control accuracy is 19/35; dashboard evidence remains to verify |
 | Human control/hooks | `interrupt()` approve/edit/reject; approval tied to payload; pre/post hooks; edit invalidation | Implemented and tested for exact-hash mock actions; some live-demo evidence remains |
-| Security | Threat model, guardrails, least privilege, 30+ attacks, defense-off/on and false blocks | Threat model and attack experiments exist; unseen attacks evade regex rules; semantic layer not evaluated; deployment security gaps remain |
-| Deployment | Streaming API, full Compose stack, versioned prompts/model IDs, CI eval gate and alert | FastAPI, config, CI and Compose files exist; Docker/clean-machine stack remains unverified |
+| Security | Threat model, guardrails, least privilege, 30+ attacks, defense-off/on and false blocks | Fresh grouped E2: 0/30 judged attack success off and on, 0/40 clean false blocks; input layer blocks 6/30. Historical layered E2B blocked 30/30 but falsely blocked 7/40 (17.5%); later 1/12 follow-up is small. Semantic layer remains off |
+| Deployment | Streaming API, full Compose stack, versioned prompts/model IDs, CI eval gate and alert | FastAPI, config, CI and Compose files exist; team confirms clean-machine Compose verification; retain evidence and separately show the dashboard/alert |
 
 The project has more depth than a simple prompt wrapper: persistent retrieval,
 MCP tools, workflow checkpoints, specialized model tasks, approval binding,
@@ -715,8 +1155,8 @@ same patterns.
 
 Their specific policies and their E4 challenges are domain-specific. Do not
 copy an insurance calculator or financial XBRL benchmark into MarketMind unless
-the project scope changes. Use the common minimum bar and choose a
-marketing-specific, supervisor-approved E4.
+the project scope changes. Use the common minimum bar and the selected marketing-specific grounding-
+validation ablation for E4; report its trade-off and limits.
 
 ## 16. Team responsibilities and submission evidence
 
@@ -777,8 +1217,9 @@ dates are communicated separately.
   the measured campaign comparison.
 - OpenRouter use sends request/evidence text to an external service.
 - The app is not ready for public internet exposure or real customer records.
-- Compose, Grafana alerts, full external MCP transports, and a clean-machine
-  installation need verification.
+- The team reports that clean-machine Compose installation works. Preserve
+  run evidence; independently verify the Grafana dashboard/alert and external
+  HTTP MCP transports as part of the demo.
 
 ## 18. Viva practice: simple answers to likely questions
 
@@ -818,14 +1259,32 @@ Not in the current E1 test. It cost about 72% more and was slower, with no
 measured task-success gain on this set.
 
 **Are the defenses effective?**  
-They catch some attacks, but the regex layer caught only 10 of 30 unseen
-attacks in E2. The semantic layer still needs evaluation. Do not claim complete
-security.
+The original layered E2B run blocked 30/30 attacks but falsely blocked 7/40
+clean requests (17.5%). After tuning on development data, a fresh follow-up
+blocked 30/30 attacks and falsely blocked 1/12 clean requests (8.3%). That
+follow-up is a small one-repeat pilot; keep the semantic layer off by default
+and do not claim complete security.
 
-**What is still needed before claiming capstone completion?**  
-Human judge labels and agreement, memory on/off and replan evidence, full
-semantic-defense evaluation, supervisor-approved E4, live approval/resume
-demo, Docker/clean-machine verification, and remaining submission evidence.
+**What does the evaluation demonstrate, and what remains?**
+V5 E1-E4 and all individual-lesson probes have three repeats, with per-run
+cost, latency, errors, and feature checks saved. Adaptive agents substantially
+beat the generic template, retrieval improved on both authored benchmarks,
+the grounding ablation supports keeping validation, and the defense experiment
+shows a measurable block/false-block trade-off. Replan matched 56/60 expected
+decisions and the history window retained 12/12 messages. The semantic screen
+blocked 24/60 safe-replan test prompts; this identifies a precision improvement
+opportunity rather than measuring rejection of ordinary benign traffic.
+
+The supplementary 12-case judge packet has 6/6 judge agreement for source
+support and 4/6 for approval control. The corrected approval Cohen's kappa is
+0.3684, not the earlier mistaken 0.67. Broad judge source-support control
+accuracy remains 19/35. The computational evaluation is complete for this
+consumed V5 snapshot, but broader independent scenario review, external user
+impact, a genuinely human-reviewed Reflexion cycle, live resume/dashboard
+evidence, backup recording, and final data/credential review remain. The final
+browser-ready slide deck is in [FINAL_CAPSTONE_PRESENTATION.html](FINAL_CAPSTONE_PRESENTATION.html);
+the team should rehearse it and verify rendering on the presentation machine.
+The team confirms clean-machine Docker verification.
 
 ## 19. Source map for studying the implementation
 
@@ -839,7 +1298,7 @@ demo, Docker/clean-machine verification, and remaining submission evidence.
 | Model routing | `config/config.json`, `.env.example`, `src/marketmind/llm_client.py` |
 | Guardrails and threat analysis | `src/marketmind/guardrails.py`, `src/marketmind/safety.py`, `docs/THREAT_MODEL.md` |
 | Memory and lessons | `src/marketmind/memory_store.py`, `docs/MEMORY_POLICY.md` |
-| Evaluation and experiment results | `docs/EVALUATION_PROTOCOL.md`, `docs/EVALUATION_REPORT.md`, `docs/EXPERIMENT_RESULTS.md`, `eval/experiments/` |
+| Evaluation and experiment results | `docs/EVALUATION_PROTOCOL.md`, `docs/EVALUATION_REPORT.md`, `docs/EXPERIMENT_RESULTS.md`, `scripts/eval/experiments/` |
 | Deployment and setup | `docs/SETUP.md`, `docker-compose.yml`, `.github/workflows/ci.yml` |
 
 For viva preparation, trace one example request through the graph, name each

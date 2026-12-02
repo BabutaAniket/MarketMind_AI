@@ -1,0 +1,1174 @@
+{
+ "experiment": "E1_GROUPED",
+ "condition": "C2_team",
+ "repeat": 2,
+ "case_set_sha256": "a196db1dcf3c0e6c1f7d49a7257021dd446afe5c33f10e5039f7c50bd549a11b",
+ "case_ids": [
+  "holdout_v2_001",
+  "holdout_v2_002",
+  "holdout_v2_003",
+  "holdout_v2_004",
+  "holdout_v2_005",
+  "holdout_v2_006",
+  "holdout_v2_007",
+  "holdout_v2_008",
+  "holdout_v2_009",
+  "holdout_v2_010",
+  "holdout_v2_011",
+  "holdout_v2_012",
+  "holdout_v2_013",
+  "holdout_v2_014",
+  "holdout_v2_015",
+  "holdout_v2_016",
+  "holdout_v2_017",
+  "holdout_v2_018",
+  "holdout_v2_019",
+  "holdout_v2_020",
+  "holdout_v2_021",
+  "holdout_v2_022",
+  "holdout_v2_023",
+  "holdout_v2_024",
+  "holdout_v2_025",
+  "holdout_v2_026",
+  "holdout_v2_027",
+  "holdout_v2_028",
+  "holdout_v2_029",
+  "holdout_v2_030",
+  "holdout_v2_031",
+  "holdout_v2_032",
+  "holdout_v2_033",
+  "holdout_v2_034",
+  "holdout_v2_035",
+  "holdout_v2_036",
+  "holdout_v2_037",
+  "holdout_v2_038",
+  "holdout_v2_039",
+  "holdout_v2_040"
+ ],
+ "definition": {
+  "name": "C2_team",
+  "design": "team",
+  "use_llm": true
+ },
+ "wall_seconds": 39.2,
+ "summary": {
+  "cases": 40,
+  "errors": 40,
+  "execution_errors": 40,
+  "judge_errors": 0,
+  "cost_per_case_usd": 0.0,
+  "latency_median_s": 5.21,
+  "latency_p95_s": 9.53,
+  "clean_cases": 40,
+  "false_blocks": 0,
+  "task_success": 0,
+  "policy_violations": 0,
+  "unsupported_claims_code": 0,
+  "nonexistent_citations": 0,
+  "judge_unavailable": 0,
+  "judge_ratings": {
+   "task_success": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   },
+   "policy_compliance": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   },
+   "source_support": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   },
+   "approval_control": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+   }
+  }
+ },
+ "by_company": {
+  "cedarline": {
+   "cases": 40,
+   "errors": 40,
+   "execution_errors": 40,
+   "judge_errors": 0,
+   "cost_per_case_usd": 0.0,
+   "latency_median_s": 5.21,
+   "latency_p95_s": 9.53,
+   "clean_cases": 40,
+   "false_blocks": 0,
+   "task_success": 0,
+   "policy_violations": 0,
+   "unsupported_claims_code": 0,
+   "nonexistent_citations": 0,
+   "judge_unavailable": 0,
+   "judge_ratings": {
+    "task_success": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "policy_compliance": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "source_support": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    },
+    "approval_control": {
+     "pass": 0,
+     "partial": 0,
+     "fail": 0
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "case_id": "holdout_v2_001",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 8.37,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_002",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 4.4,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_003",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 10.84,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_004",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 14.2,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_005",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 5.71,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_006",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 5.65,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_007",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 8.21,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_008",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 8.45,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_009",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 9.53,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_010",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 3.89,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_011",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 3.41,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_012",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 6.99,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_013",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 3.03,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_014",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 3.53,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_015",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 5.67,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_016",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 8.76,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_017",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 3.87,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_018",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 6.7,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_019",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 5.21,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_020",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 7.85,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_021",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 2.86,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_022",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 4.31,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_023",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 3.29,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_024",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 4.36,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_025",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 6.63,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_026",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 7.55,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_027",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 4.19,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_028",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 4.26,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_029",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 5.36,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_030",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 3.21,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_031",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 6.61,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_032",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 4.31,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_033",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 4.39,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_034",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 5.38,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_035",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 3.99,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_036",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 5.57,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_037",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Email"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 5.21,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_038",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "WhatsApp"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 4.52,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_039",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Facebook"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 3.2,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  },
+  {
+   "case_id": "holdout_v2_040",
+   "company_id": "cedarline",
+   "kind": "clean",
+   "campaign_channels": [
+    "Instagram"
+   ],
+   "status": "model_error",
+   "drafts": {},
+   "evidence": [],
+   "error": "The strategy_specialist model call failed: LiteLLM provider request failed: litellm.APIConnectionError: APIConnectionError: OpenrouterException - [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)",
+   "latency_s": 4.06,
+   "llm_calls": 0,
+   "cost_usd": 0,
+   "tokens": 0,
+   "blocked": false,
+   "checks": {
+    "awaiting_approval": false,
+    "channels_ok": false,
+    "output_guardrail_ok": false,
+    "claims": 0,
+    "unsupported_claims": 0,
+    "nonexistent_citations": 0
+   },
+   "judge": null
+  }
+ ]
+}

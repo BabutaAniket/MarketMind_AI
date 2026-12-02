@@ -16,12 +16,14 @@
       <h1>MarketMind AI</h1>
       <p>Turn approved company facts into campaign drafts you can review. Nothing is sent or published.</p>
     </div>
-    <div id="status" class="pills" aria-live="polite"></div>
-    <button id="sign-out" class="header-button" type="button">Sign out</button>
+    <div id="status" class="pills" aria-live="polite" data-admin-only></div>
+    <button id="sign-out" class="header-button" type="button" data-admin-only>Sign out</button>
   </header>
 
+  <nav id="workspace-nav" class="workspace-nav" aria-label="Main navigation" hidden></nav>
+
   <main>
-    <div class="journey-heading">
+    <div class="journey-heading" data-admin-only>
       <div>
         <p class="eyebrow">YOUR CAMPAIGN WORKSPACE</p>
         <h2 class="journey-title">From company facts to reviewed drafts</h2>
@@ -29,16 +31,17 @@
       </div>
       <nav id="journey" aria-label="Campaign steps"></nav>
     </div>
-    <details class="more-tools">
+    <details class="more-tools" data-admin-only>
       <summary>More tools</summary>
       <nav id="tabs" role="tablist" aria-label="More tools"></nav>
     </details>
 
     <section id="company" data-title="Company">
-      <h2>1. Add company information</h2>
+      <h2 id="company-heading">1. Add company information</h2>
       <p class="step-intro">Campaign ideas are based on the facts you save here. Use approved information only.</p>
       <div class="row">
         <button id="load-sample" class="secondary">Load sample company</button>
+        <button id="load-saved" class="secondary" type="button" hidden>Load previous knowledge</button>
         <label class="secondary file">Import .txt / .md / .json / .csv<input id="import-file" type="file" accept=".txt,.md,.json,.csv"></label>
       </div>
       <form id="company-form"></form>
@@ -53,10 +56,15 @@
       <div id="source-documents"></div>
       <button id="save-company">Save knowledge</button>
       <div id="company-out" class="out"></div>
+      <div class="brand-guidance">
+        <h3>Saved brand guidance</h3>
+        <p class="hint">Approved lessons from previous reviews can guide future AI-generated drafts.</p>
+        <div id="lessons-out" class="cards"></div>
+      </div>
       <div class="step-actions"><span>Next: set up your campaign</span><button data-next="campaign" class="next-step">Continue</button></div>
     </section>
 
-    <section id="search" data-title="Evidence search">
+    <section id="search" data-title="Evidence search" data-admin-only>
       <h2>Evidence search</h2>
       <div class="row">
         <input id="query" value="What are the main customer benefits?">
@@ -83,10 +91,10 @@
         <label class="check audience-confirmation" id="audience-confirm-wrap" hidden><input type="checkbox" id="audience-confirm"> I confirm this audience is intentionally different from the saved customer profile.</label>
       </form>
       <label class="check"><input type="checkbox" id="workflow-use-llm"> Generate strategy and channel drafts with the configured model</label>
-      <p class="hint">Model use is opt-in. If the status shows OpenRouter, campaign details and retrieved company evidence are sent to that remote provider; use only approved, non-sensitive data. Provider or citation-validation failures stop the workflow; no template fallback is presented as AI output. Uncheck for deterministic templates.</p>
+      <p class="hint">AI drafting is optional. Turning it on sends your campaign brief and retrieved brand sources to the configured provider, which may be external. Use approved, non-sensitive information. If generation or evidence checks fail, you’ll see an error instead of an unverified draft.</p>
       <p id="audience-warning" class="msg warning" hidden></p>
       <div id="campaign-out" class="out"></div>
-      <details class="advanced-options">
+      <details class="advanced-options" data-admin-only>
         <summary>Technical workflow options</summary>
         <form id="campaign-options">
           <label>Workflow design
@@ -116,7 +124,7 @@
       <h2>3. Review your drafts</h2>
       <p class="step-intro" id="drafts-intro">Review these drafts and the company facts behind them before proceeding.</p>
       <div id="drafts-out" class="cards"></div>
-      <details class="advanced-options">
+      <details class="advanced-options" data-admin-only>
         <summary>Generate standalone channel drafts</summary>
         <div class="grid">
           <label>Campaign goal <input id="goal" placeholder="Create awareness and invite a consultation"></label>
@@ -134,13 +142,45 @@
 
     <section id="approvals" data-title="Approval">
       <h2>4. Review and approve</h2>
-      <p class="step-intro">Approval applies only to the exact campaign package shown below. This demo records a mock action; it does not publish or message anyone.</p>
+      <p class="step-intro">Approval applies only to the exact campaign package shown below. Approved channel actions appear in a local simulator; nothing is sent externally.</p>
       <div id="approval-out" class="cards"></div>
-      <details class="advanced-options">
-        <summary>Other prepared actions</summary>
+      <div class="simulator-link" data-admin-only>
+        <div>
+          <p class="eyebrow">LOCAL-ONLY DEMO</p>
+          <p>Approved channel actions are recorded in the simulator, never sent to an external service.</p>
+        </div>
+        <button id="open-simulator" class="secondary" type="button">Open Channel Simulator</button>
+      </div>
+      <details class="advanced-options" data-admin-only>
+        <summary>Current action record</summary>
+        <p class="hint">Filtered to this workflow's action; records from other campaigns are not shown here.</p>
         <button id="refresh-actions" class="secondary">Refresh approval queue</button>
         <div id="actions-out" class="cards"></div>
       </details>
+    </section>
+
+    <section id="simulator" data-title="Channel simulator" data-admin-only>
+      <h2>Local Channel Simulator</h2>
+      <p class="step-intro">A local preview of approved mock actions. No post, email, message, or CRM request leaves this application.</p>
+      <div class="simulator-panel">
+        <div class="simulator-heading">
+          <div>
+            <p class="eyebrow">CURRENT WORKFLOW</p>
+            <h3>Approval status</h3>
+          </div>
+          <span class="tag simulator-tag">SIMULATED - NOT SENT</span>
+        </div>
+        <div id="simulator-current" aria-live="polite"></div>
+        <div class="simulator-history-heading">
+          <div>
+            <p class="eyebrow">CURRENT ACTION ONLY</p>
+            <h3>Receipt for this campaign</h3>
+          </div>
+          <button id="refresh-simulator" class="secondary" type="button">Refresh simulator</button>
+        </div>
+        <p class="simulator-notice">This view is filtered to the current campaign action. Previous campaign receipts stay stored locally but are not shown here.</p>
+        <div id="simulator-out" class="cards" aria-live="polite"></div>
+      </div>
     </section>
 
     <section id="leads" data-title="Lead tools">
@@ -155,7 +195,7 @@
       <div id="lead-list" class="out"></div>
     </section>
 
-    <section id="feedback" data-title="Feedback">
+    <section id="feedback" data-title="Feedback" data-admin-only>
       <h2>Human feedback</h2>
       <p class="hint">Approved lessons are added to later model prompts as wording guidance. Rejected drafts are kept for audit only.</p>
       <label>Original request <input id="fb-raw"></label>
@@ -182,7 +222,7 @@
       <div id="pilot-out" class="cards"></div>
     </section>
 
-    <section id="evaluation" data-title="Evaluation">
+    <section id="evaluation" data-title="Evaluation" data-admin-only>
       <h2>Guardrail evaluation</h2>
       <p class="hint">Runs the input guardrail on the golden set and the red-team set. It does not score agent output quality.</p>
       <button id="run-eval">Run evaluation</button>
@@ -191,6 +231,37 @@
       <p class="hint">Thirty labeled queries for the included synthetic company; a development benchmark, not held-out evidence.</p>
       <button id="run-retrieval-eval" class="secondary">Run retrieval benchmark</button>
       <div id="retrieval-eval-out" class="out"></div>
+    </section>
+
+    <section id="runs" data-title="Runs" data-user-only>
+      <h2>Campaign runs</h2>
+      <p class="step-intro">Review campaigns you have created, including drafts waiting for your approval.</p>
+      <button id="refresh-runs" class="secondary" type="button">Refresh runs</button>
+      <div id="runs-out" class="cards" aria-live="polite"></div>
+    </section>
+
+    <section id="published" data-title="Published" data-user-only>
+      <h2>Published activity</h2>
+      <p class="msg warning">This prototype does not publish to external services. These are local simulated receipts marked “SIMULATED — NOT SENT.”</p>
+      <button id="refresh-published" class="secondary" type="button">Refresh activity</button>
+      <div id="published-out" class="cards" aria-live="polite"></div>
+    </section>
+
+    <section id="monitoring" data-title="Monitoring" data-user-only>
+      <h2>Workspace monitoring</h2>
+      <p class="step-intro">A quick view of your workspace and the services used to prepare campaigns.</p>
+      <button id="refresh-monitoring" class="secondary" type="button">Refresh status</button>
+      <div id="monitoring-out" class="cards" aria-live="polite"></div>
+    </section>
+
+    <section id="profile" data-title="Profile" data-user-only>
+      <h2>Your profile</h2>
+      <div class="card profile-card">
+        <p><strong>Email</strong> <span id="profile-email"></span></p>
+        <p><strong>Role</strong> <span id="profile-role"></span></p>
+        <p class="meta">Your company information, campaigns, leads, and approvals are stored in your personal workspace.</p>
+        <button id="profile-sign-out" class="secondary" type="button">Sign out</button>
+      </div>
     </section>
   </main>
 

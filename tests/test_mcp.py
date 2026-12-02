@@ -153,8 +153,9 @@ def test_action_server_approves_only_prepared_hash():
             },
         )
     )
-    assert approved["ok"] and approved["status"] == "executed"
+    assert approved["ok"] and approved["status"] == "simulated"
     assert approved["external_side_effect"] is False
+    assert approved["simulations"][0]["status"] == "simulated"
 
 
 def test_tool_gateway_enforces_agent_allowlists_and_call_budget():

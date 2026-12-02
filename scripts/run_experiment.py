@@ -1,10 +1,10 @@
-"""Run one experiment from a JSON config in eval/experiments/ and save per-run results under eval/results/.
+"""Run one experiment from a JSON config in the evaluation data directory.
 
 Examples:
-    python scripts/run_experiment.py eval/experiments/e1_cost_justification.json
-    python scripts/run_experiment.py eval/experiments/e1_cost_justification.json --smoke 3
+    python scripts/run_experiment.py scripts/eval/experiments/e1_cost_justification.json
+    python scripts/run_experiment.py scripts/eval/experiments/e1_cost_justification.json --smoke 3
 
---smoke N runs only N development cases once (never the held-out set) into eval/results/<id>_smoke/.
+--smoke N runs only N development cases once (never the held-out set) into the evaluation results directory.
 Completed condition runs are reused on restart; pass --no-resume to repeat them.
 """
 
@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 
 from marketmind.experiments import RESULTS_DIR, run_experiment
-from marketmind.settings import EVAL_DIR, load_config
+from marketmind.settings import evaluation_path, load_config
 
 
 def main() -> int:
@@ -27,10 +27,11 @@ def main() -> int:
     parser.add_argument("--no-resume", action="store_true")
     args = parser.parse_args()
     load_config()
-    config = json.loads(args.config.read_text(encoding="utf-8"))
+    config_path = evaluation_path(args.config)
+    config = json.loads(config_path.read_text(encoding="utf-8"))
     template = config.get("per_lesson_template")
     if template:
-        playbook = json.loads((EVAL_DIR.parent / template["playbook"]).read_text(encoding="utf-8"))
+        playbook = json.loads(evaluation_path(template["playbook"]).read_text(encoding="utf-8"))
         for lesson in playbook["lessons"]:
             config["conditions"].append(
                 {**template, "name": f"lesson_{lesson['lesson_id']}_only", "lesson_ids": [lesson["lesson_id"]]}

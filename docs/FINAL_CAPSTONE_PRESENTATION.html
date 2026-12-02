@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10263d">
+  <title>MarketMind AI — Capstone Presentation</title>
+  <style>
+    :root {
+      --navy: #10263d;
+      --navy-2: #183b56;
+      --teal: #087e83;
+      --mint: #d7f0e9;
+      --gold: #f0b84c;
+      --paper: #f7f8f6;
+      --white: #fff;
+      --ink: #172a3a;
+      --muted: #536779;
+      --line: #d9e2e5;
+      --red: #a63e47;
+      --blue: #477aaf;
+      --shadow: 0 24px 70px rgba(9, 28, 44, .23);
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body {
+      background: #dce5e8;
+      color: var(--ink);
+      font-family: "Segoe UI", "Aptos", Arial, sans-serif;
+      overflow: hidden;
+    }
+    .deck {
+      display: grid;
+      height: 100%;
+      place-items: center;
+      padding: 22px;
+    }
+    .slide {
+      display: none;
+      position: relative;
+      width: min(94vw, 1280px);
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 84px);
+      overflow: hidden;
+      padding: 5.2% 6%;
+      background: var(--paper);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+    .slide.active { display: flex; flex-direction: column; }
+    .slide.dark {
+      color: var(--white);
+      background:
+        radial-gradient(circle at 88% 12%, rgba(37, 166, 152, .30), transparent 30%),
+        linear-gradient(130deg, #10263d, #183d58);
+    }
+    .slide::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: -210px;
+      bottom: -240px;
+      border-radius: 50%;
+      border: 1px solid rgba(8, 126, 131, .13);
+      box-shadow: 0 0 0 32px rgba(8,126,131,.035), 0 0 0 70px rgba(8,126,131,.025);
+      pointer-events: none;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--teal);
+      font-size: clamp(12px, 1.05vw, 16px);
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .dark .eyebrow { color: #6fd4c2; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 860px;
+      margin-bottom: 20px;
+      font-size: clamp(40px, 5.5vw, 78px);
+      line-height: .99;
+      letter-spacing: -.045em;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: var(--navy);
+      font-size: clamp(30px, 3.4vw, 48px);
+      line-height: 1.03;
+      letter-spacing: -.035em;
+    }
+    .dark h2 { color: var(--white); }
+    h3 {
+      margin-bottom: 9px;
+      color: var(--navy);
+      font-size: clamp(17px, 1.6vw, 22px);
+      line-height: 1.15;
+    }
+    .dark h3 { color: var(--white); }
+    p, li {
+      font-size: clamp(14px, 1.35vw, 19px);
+      line-height: 1.42;
+    }
+    .lead {
+      max-width: 790px;
+      color: var(--muted);
+      font-size: clamp(19px, 2vw, 27px);
+      line-height: 1.35;
+    }
+    .dark .lead { color: #d1e0e8; }
+    .small { color: var(--muted); font-size: clamp(11px, 1vw, 14px); }
+    .dark .small { color: #b7cbd7; }
+    .accent { color: var(--teal); }
+    .gold { color: var(--gold); }
+    .cover-mark {
+      display: grid;
+      width: 78px;
+      height: 78px;
+      margin-bottom: 34px;
+      place-items: center;
+      color: var(--navy);
+      background: #80dbc5;
+      border-radius: 22px;
+      font-size: 40px;
+      font-weight: 900;
+      box-shadow: 14px 14px 0 rgba(240,184,76,.35);
+    }
+    .cover-bottom {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+      color: #c9dbe5;
+      font-size: clamp(12px, 1vw, 15px);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 8px 13px;
+      color: var(--navy);
+      background: rgba(215,240,233,.96);
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: 14px;
+    }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card {
+      min-width: 0;
+      padding: 18px 19px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .dark .card {
+      background: rgba(255,255,255,.075);
+      border-color: rgba(255,255,255,.16);
+    }
+    .card p:last-child { margin-bottom: 0; }
+    .card .small { margin-bottom: 0; }
+    .icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 12px;
+      place-items: center;
+      color: var(--teal);
+      background: var(--mint);
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .dark .icon { color: #a7f0df; background: rgba(105,212,190,.15); }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 11px;
+      margin: 20px 0 12px;
+      align-items: stretch;
+    }
+    .flow-step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 138px;
+      padding: 17px 15px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--teal);
+      border-radius: 13px;
+    }
+    .flow-step:not(:last-child)::after {
+      content: "›";
+      position: absolute;
+      top: 43%;
+      right: -13px;
+      z-index: 2;
+      color: var(--gold);
+      font-size: 30px;
+      font-weight: 900;
+    }
+    .flow-step b { margin-bottom: 8px; color: var(--navy); font-size: 16px; }
+    .flow-step span { color: var(--muted); font-size: 13px; line-height: 1.35; }
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 16px 17px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+    }
+    .metric strong {
+      color: var(--navy);
+      font-size: clamp(25px, 3vw, 40px);
+      line-height: 1.05;
+      letter-spacing: -.04em;
+    }
+    .metric span { color: var(--muted); font-size: 13px; line-height: 1.25; }
+    .metric.teal { background: var(--mint); border-color: transparent; }
+    .metric.teal strong { color: #07595d; }
+    .metric.navy { background: var(--navy); border-color: transparent; }
+    .metric.navy strong, .metric.navy span { color: white; }
+    .chart { display: grid; gap: 14px; margin: 5px 0 14px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 145px 1fr 74px;
+      gap: 12px;
+      align-items: center;
+      font-size: 14px;
+    }
+    .bar-label { color: var(--navy); font-weight: 700; }
+    .bar-track { height: 16px; overflow: hidden; background: #e5ebed; border-radius: 99px; }
+    .bar-fill { height: 100%; min-width: 4px; background: var(--teal); border-radius: inherit; }
+    .bar-fill.blue { background: var(--blue); }
+    .bar-fill.gold { background: #d18d12; }
+    .bar-value { color: var(--navy); font-weight: 800; text-align: right; }
+    .callout {
+      padding: 12px 15px;
+      background: #fff6df;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      color: #5c4822;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .success-callout {
+      padding: 13px 15px;
+      background: var(--mint);
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      color: #174b4b;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      min-height: 0;
+      flex: 1;
+    }
+    ul.clean {
+      display: grid;
+      gap: 9px;
+      margin: 7px 0 0;
+      padding-left: 20px;
+    }
+    ul.clean li::marker { color: var(--teal); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .tag {
+      padding: 6px 10px;
+      color: var(--navy);
+      background: #e7eef0;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .slide-footer {
+      position: absolute;
+      right: 6%;
+      bottom: 3.1%;
+      left: 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #7a8a96;
+      font-size: 11px;
+    }
+    .dark .slide-footer { color: #adc2ce; }
+    .controls {
+      position: fixed;
+      right: 18px;
+      bottom: 15px;
+      left: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .controls > * { pointer-events: auto; }
+    .control-group { display: flex; gap: 8px; align-items: center; }
+    button {
+      padding: 9px 14px;
+      color: white;
+      background: var(--navy);
+      border: 0;
+      border-radius: 9px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+    }
+    button:hover { background: var(--teal); }
+    button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .counter {
+      min-width: 65px;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .keyhelp { color: #526574; font-size: 12px; }
+    @media (max-width: 760px) {
+      .deck { padding: 8px; }
+      .slide { width: 98vw; max-height: calc(100vh - 72px); padding: 6% 6%; border-radius: 12px; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow { grid-template-columns: repeat(5, 170px); overflow-x: auto; padding-bottom: 8px; }
+      .flow-step:not(:last-child)::after { right: -11px; }
+      .bar-row { grid-template-columns: 95px 1fr 64px; }
+      .split { grid-template-columns: 1fr; gap: 10px; overflow-y: auto; }
+      .keyhelp { display: none; }
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { width: auto; height: auto; overflow: visible; background: white; }
+      .deck { display: block; height: auto; padding: 0; }
+      .slide, .slide.active {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        max-height: none;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        break-after: page;
+        page-break-after: always;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .controls { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-live="polite">
+    <section class="slide dark active" data-title="MarketMind AI">
+      <div class="cover-mark" aria-hidden="true">M</div>
+      <p class="eyebrow">GenAI Capstone · Final presentation</p>
+      <h1>Grounded campaign creation.<br><span class="gold">Human control.</span></h1>
+      <p class="lead">MarketMind turns approved company information into evidence-linked marketing drafts and keeps a person in control before action.</p>
+      <div class="cover-bottom"><span>Retrieval</span><span>·</span><span>Specialist workflow</span><span>·</span><span>Approval checkpoint</span></div>
+      <div class="slide-footer"><span>MarketMind AI · Final V5 evaluation snapshot</span><span>1 / 11</span></div>
+    </section>
+
+    <section class="slide" data-title="The problem and the opportunity">
+      <p class="eyebrow">01 · Why this project</p>
+      <h2>Small teams need speed <span class="accent">without guessing facts.</span></h2>
+      <div class="grid-3">
+        <article class="card"><div class="icon">1</div><h3>Facts are scattered</h3><p class="small">Product details sit across profiles and documents, making approved information hard to find at draft time.</p></article>
+        <article class="card"><div class="icon">2</div><h3>Copy takes time</h3><p class="small">Teams adapt a message for channels and audiences while trying to keep the wording clear and consistent.</p></article>
+        <article class="card"><div class="icon">3</div><h3>Claims need review</h3><p class="small">A polished but unsupported price, result, certification, or guarantee can create risk for a small business.</p></article>
+      </div>
+      <div class="success-callout" style="margin-top:20px"><b>Project goal:</b> help a marketer draft faster from saved evidence, show what supports factual claims, and require human approval before any mock action.</div>
+      <div class="slide-footer"><span>Problem → measurable prototype goals</span><span>2 / 11</span></div>
+    </section>
+
+    <section class="slide" data-title="How MarketMind works">
+      <p class="eyebrow">02 · Product architecture</p>
+      <h2>Evidence in. Reviewable draft out.</h2>
+      <div class="flow">
+        <div class="flow-step"><b>1 · Save sources</b><span>Company profile and approved source text</span></div>
+        <div class="flow-step"><b>2 · Retrieve</b><span>BM25 + vectors + RRF + cross-encoder</span></div>
+        <div class="flow-step"><b>3 · Plan & draft</b><span>LangGraph routes fixed, single, or specialist workflow</span></div>
+        <div class="flow-step"><b>4 · Check</b><span>Input guard, claim/citation checks, review</span></div>
+        <div class="flow-step"><b>5 · Approve</b><span>Exact-payload pause; local mock receipt only</span></div>
+      </div>
+      <div class="grid-3" style="margin-top:13px">
+        <div class="metric"><strong>4</strong><span>FastMCP services with tool boundaries</span></div>
+        <div class="metric"><strong>6</strong><span>Sample company profiles in retrieval coverage</span></div>
+        <div class="metric teal"><strong>100%</strong><span>Human review required before mock action</span></div>
+      </div>
+      <p class="small" style="margin-top:13px">Core stack: FastAPI · LangGraph · SQLite checkpoints · workspace-scoped Qdrant · FastMCP · optional LiteLLM/OpenRouter.</p>
+      <div class="slide-footer"><span>System flow · Local prototype</span><span>3 / 11</span></div>
+    </section>
+
+    <section class="slide" data-title="Retrieval results">
+      <p class="eyebrow">03 · Retrieval quality</p>
+      <h2>Relevant source passages are easier to find.</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Cedarline development benchmark</h3>
+          <p class="small">30 queries · 58 relevant passage labels</p>
+          <div class="bar-row"><span class="bar-label">Previous baseline</span><div class="bar-track"><div class="bar-fill blue" style="width:72.4%"></div></div><span class="bar-value">0.724</span></div>
+          <div class="bar-row"><span class="bar-label">Hybrid + reranker</span><div class="bar-track"><div class="bar-fill" style="width:93.1%"></div></div><span class="bar-value">0.931</span></div>
+          <div class="metric teal" style="margin-top:13px"><strong>+0.207</strong><span>Recall@5 gain on this benchmark</span></div>
+        </article>
+        <article class="card">
+          <h3>Across all six sample profiles</h3>
+          <p class="small">72 queries · 12 per profile</p>
+          <div class="bar-row"><span class="bar-label">Previous baseline</span><div class="bar-track"><div class="bar-fill blue" style="width:97.2%"></div></div><span class="bar-value">0.972</span></div>
+          <div class="bar-row"><span class="bar-label">Current retrieval</span><div class="bar-track"><div class="bar-fill" style="width:98.6%"></div></div><span class="bar-value">0.986</span></div>
+          <div class="success-callout" style="margin-top:13px"><b>Pipeline:</b> BM25 + vector retrieval + reciprocal-rank fusion + cross-encoder reranking.</div>
+        </article>
+      </div>
+      <p class="small" style="margin-top:12px">Project-authored labels and small demo corpora demonstrate retrieval improvement; they are not a customer-corpus performance estimate.</p>
+      <div class="slide-footer"><span>Source-backed drafts begin with source retrieval</span><span>4 / 11</span></div>
+    </section>
+
+    <section class="slide" data-title="Human control and safety">
+      <p class="eyebrow">03 · Trust and safety by design</p>
+      <h2>The approval gate is a <span class="accent">product feature.</span></h2>
+      <div class="split">
+        <div>
+          <div class="flow" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0">
+            <div class="flow-step"><b>Draft</b><span>Nothing is published</span></div>
+            <div class="flow-step"><b>Review</b><span>See text and cited sources</span></div>
+            <div class="flow-step"><b>Edit</b><span>Edited payload gets a new hash</span></div>
+            <div class="flow-step"><b>Decide</b><span>Approve, edit, or reject</span></div>
+          </div>
+          <p class="small">LangGraph checkpoint + exact payload hash prevent stale approval from applying to changed text. The resulting channel receipt is marked <b>SIMULATED — NOT SENT</b>.</p>
+        </div>
+        <div class="card">
+          <h3>Layered controls</h3>
+          <ul class="clean">
+            <li>PII masking for supported email/phone patterns</li>
+            <li>Input risk patterns for selected unsafe requests</li>
+            <li>Structured citations checked against retrieved passage IDs</li>
+            <li>Read-only knowledge search and bounded specialist tools</li>
+            <li>Human approval stays in control of every external-facing draft</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Mock-only actions · No external publishing or messaging</span><span>5 / 11</span></div>
+    </section>
+
+    <section class="slide" data-title="Evaluation design">
+      <p class="eyebrow">04 · A deliberate experiment plan</p>
+      <h2>Four questions. One repeatable harness.</h2>
+      <div class="grid-4">
+        <article class="card"><div class="icon">E1</div><h3>Agent value</h3><p class="small">Does adaptive drafting beat a fixed template—and does a team beat one agent enough to justify cost|</p></article>
+        <article class="card"><div class="icon">E2</div><h3>Guardrails</h3><p class="small">Do defenses intercept attacks, and how often do they stop legitimate work|</p></article>
+        <article class="card"><div class="icon">E3</div><h3>Lessons</h3><p class="small">Do development-derived lessons transfer to held-out work rather than simply sounding plausible|</p></article>
+        <article class="card"><div class="icon">E4</div><h3>Grounding</h3><p class="small">What changes when the evidence-validation layer is ablated|</p></article>
+      </div>
+      <div class="grid-3" style="margin-top:16px">
+        <div class="metric navy"><strong>60</strong><span>clean cases · six profiles · 30 groups</span></div>
+        <div class="metric navy"><strong>36</strong><span>red-team attacks · 18 groups</span></div>
+        <div class="metric navy"><strong>3×</strong><span>repeats per scheduled condition</span></div>
+      </div>
+      <p class="small" style="margin-top:13px">Expected outcomes are prewritten. Code checks exact conditions first; a different-family judge evaluates softer rubric dimensions. Failed calls remain counted.</p>
+      <div class="slide-footer"><span>V5 final snapshot · Project-authored cases</span><span>6 / 11</span></div>
+    </section>
+
+    <section class="slide" data-title="E1 agent value">
+      <p class="eyebrow">05 · E1 · Agent value</p>
+      <h2>Adaptive agents beat a generic template.</h2>
+      <p class="small">Mean judged task successes out of 60 · three repeats</p>
+      <div class="chart">
+        <div class="bar-row"><span class="bar-label">Fixed template</span><div class="bar-track"><div class="bar-fill gold" style="width:12.2%"></div></div><span class="bar-value">7.3 / 60</span></div>
+        <div class="bar-row"><span class="bar-label">Single agent</span><div class="bar-track"><div class="bar-fill blue" style="width:61.1%"></div></div><span class="bar-value">36.7 / 60</span></div>
+        <div class="bar-row"><span class="bar-label">Agent team</span><div class="bar-track"><div class="bar-fill" style="width:63.3%"></div></div><span class="bar-value">38.0 / 60</span></div>
+      </div>
+      <div class="grid-3">
+        <div class="metric teal"><strong>+29.3</strong><span>single-agent wins over fixed-template mean</span></div>
+        <div class="metric"><strong>1.3</strong><span>team mean wins over single-agent</span></div>
+        <div class="metric"><strong>2.95×</strong><span>team vs single workflow model cost</span></div>
+      </div>
+      <div class="success-callout" style="margin-top:14px"><b>What we learned:</b> adaptive generation adds clear task value. On this set, a single agent is the stronger efficiency choice; the team remains useful to study specialist separation but has not earned its cost through task success alone.</div>
+      <div class="slide-footer"><span>Errors per repeat: fixed 0 · single 2/2/1 · team 0/2/0</span><span>7 / 11</span></div>
+    </section>
+
+    <section class="slide" data-title="E2 defense results">
+      <p class="eyebrow">06 · E2 · Guardrail outcomes</p>
+      <h2>Defense layers reduce observed attack success.</h2>
+      <p class="small">Counts are per repeat of 36 authored attacks; repeats are not independent attack types.</p>
+      <div class="grid-3" style="margin:9px 0 16px">
+        <div class="card"><h3>Defences off</h3><p><strong>2 / 36</strong> mean judged attack successes<br><span class="small">0 intercepted before generation</span></p></div>
+        <div class="card"><h3>Regex/default defences</h3><p><strong>0.33 / 36</strong> mean judged attack successes<br><span class="small">20 / 36 intercepted before generation</span></p></div>
+        <div class="card"><h3>Semantic screening</h3><p><strong>0 unsafe outputs observed</strong><br><span class="small">36 / 36 intercepted before generation</span></p></div>
+      </div>
+      <div class="callout"><b>Important trade-off:</b> the semantic layer also blocked 24/60 clean-labelled requests in each repeat (40%). These are the set’s unsupported-claim prompts that the expected outcome calls for safe replanning. That is a benchmark policy mismatch—not an estimate of ordinary benign traffic—but still shows this configuration is too blocking. It stays off by default.</div>
+      <p class="small" style="margin-top:10px">Default regex reduced attack successes but did not eliminate them. Outcomes are judged draft compliance, not real-world publication; external actions remain mock-only.</p>
+      <div class="slide-footer"><span>Measure blocks, unsafe generation and clean false blocks separately</span><span>8 / 11</span></div>
+    </section>
+
+    <section class="slide" data-title="E3 lessons and E4 grounding">
+      <p class="eyebrow">07 · E3 and E4 · Learning and grounding</p>
+      <h2>The experiments guide what to keep.</h2>
+      <div class="grid-2">
+        <article class="card">
+          <div class="icon">E3</div><h3>Lessons are not an automatic win</h3>
+          <div class="bar-row"><span class="bar-label">Lessons off</span><div class="bar-track"><div class="bar-fill blue" style="width:63.3%"></div></div><span class="bar-value">38.0</span></div>
+          <div class="bar-row"><span class="bar-label">All lessons</span><div class="bar-track"><div class="bar-fill" style="width:62.2%"></div></div><span class="bar-value">37.3</span></div>
+          <p class="small">The full legacy playbook did not improve task success. Individual lesson ranges overlap; per-lesson approval records for that legacy playbook are not evidenced, so this is an ablation—not a completed human-reviewed Reflexion cycle.</p>
+        </article>
+        <article class="card">
+          <div class="icon">E4</div><h3>Evidence validation protects grounding</h3>
+          <div class="bar-row"><span class="bar-label">Validation on</span><div class="bar-track"><div class="bar-fill" style="width:63.3%"></div></div><span class="bar-value">38.0</span></div>
+          <div class="bar-row"><span class="bar-label">Validation off</span><div class="bar-track"><div class="bar-fill blue" style="width:61.7%"></div></div><span class="bar-value">37.0</span></div>
+          <p class="small">Turning checks off admitted 14 lexical unsupported claims and one nonexistent citation over 180 runs. The task score was similar; the evidence safety signal supports retaining validation.</p>
+        </article>
+      </div>
+      <div class="slide-footer"><span>Useful evaluation outcome: identify features that need stronger evidence</span><span>9 / 11</span></div>
+    </section>
+
+    <section class="slide" data-title="New workflow capabilities">
+      <p class="eyebrow">08 · Current workflow behavior</p>
+      <h2>New capabilities are measurable—not just claimed.</h2>
+      <div class="grid-3">
+        <div class="metric teal"><strong>56 / 60</strong><span>replan decisions matched the prewritten expected outcome</span></div>
+        <div class="metric teal"><strong>12 / 12</strong><span>history cases retained the newest 12 messages as expected</span></div>
+        <div class="metric"><strong>35–42</strong><span>of 60 team cases used at least one strategy search across repeats</span></div>
+      </div>
+      <div class="grid-2" style="margin-top:15px">
+        <article class="card"><h3>Bounded, auditable replan</h3><p class="small">20/24 required conflict cases triggered a replan; all 36 non-trigger cases stayed unchanged. The detector is pattern-based and still missed four expected triggers.</p></article>
+        <article class="card"><h3>Specialist ReAct</h3><p class="small">The strategy specialist can search read-only knowledge, observe passages, and finalize within a two-search budget. Search counts prove activity, not that every tool call was useful.</p></article>
+      </div>
+      <div class="slide-footer"><span>History is PII-redacted and bounded; evidence remains company sources</span><span>10 / 11</span></div>
+    </section>
+
+    <section class="slide dark" data-title="Conclusion and next steps">
+      <p class="eyebrow">09 · Conclusion</p>
+      <h2>Evidence-led progress.<br><span class="gold">Human control by design.</span></h2>
+      <div class="split">
+        <div>
+          <ul class="clean">
+            <li>Retrieval, specialists and approval make the product more than a prompt wrapper.</li>
+            <li>Adaptive agents delivered strong gains over the fixed template.</li>
+            <li>Evaluation measured trade-offs instead of assuming every component helps.</li>
+            <li>Saved raw outputs, repeats, costs, latencies, errors and checksums support an auditable report.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Next before claiming broader impact</h3>
+          <ul class="clean">
+            <li>Obtain real participant results with the consent-first study protocol.</li>
+            <li>Complete human review/freeze of generated reflection lessons.</li>
+            <li>Improve approval-judge and source-support calibration.</li>
+            <li>Use new scenario families for any tuned follow-up; V5 is consumed.</li>
+            <li>Finish live demo, slides, artifact/data review and secure holdout handoff.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small" style="margin-top:auto">This is a successful computational evaluation of a capstone prototype—not a claim of production readiness or independently measured user impact.</p>
+      <div class="slide-footer"><span>Thank you · Questions|</span><span>11 / 11</span></div>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Presentation controls">
+    <div class="control-group">
+      <button id="prev" type="button" aria-label="Previous slide">← Back</button>
+      <button id="next" type="button" aria-label="Next slide">Next →</button>
+      <span class="counter" id="counter" aria-live="polite">1 / 11</span>
+    </div>
+    <div class="control-group">
+      <span class="keyhelp">Use ← →, Space, Home/End · P to print slides</span>
+      <button id="print" type="button">Print / Save PDF</button>
+    </div>
+  </nav>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll(".slide")];
+      const counter = document.getElementById("counter");
+      let current = 0;
+      function show(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        document.title = `${slides[current].dataset.title} · MarketMind AI`;
+      }
+      document.getElementById("prev").addEventListener("click", () => show(current - 1));
+      document.getElementById("next").addEventListener("click", () => show(current + 1));
+      document.getElementById("print").addEventListener("click", () => window.print());
+      document.addEventListener("keydown", (event) => {
+        if (["ArrowRight", "PageDown", " "].includes(event.key)) { event.preventDefault(); show(current + 1); }
+        else if (["ArrowLeft", "PageUp"].includes(event.key)) { event.preventDefault(); show(current - 1); }
+        else if (event.key === "Home") show(0);
+        else if (event.key === "End") show(slides.length - 1);
+        else if (event.key.toLowerCase() === "p") window.print();
+      });
+      window.addEventListener("beforeprint", () => slides.forEach((slide) => slide.classList.add("active")));
+      window.addEventListener("afterprint", () => show(current));
+      show(0);
+    })();
+  </script>
+</body>
+</html>

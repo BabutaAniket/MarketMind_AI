@@ -1,0 +1,77 @@
+{
+  "packet": "scripts/eval/judge_calibration/reviewer_packet_disputed.jsonl",
+  "case_count": 12,
+  "reviewers": [
+    "Damini",
+    "Ashutosh"
+  ],
+  "review_independence_confirmed": true,
+  "confirmation_source": "User confirmed both reviewers worked independently in chat on 2026-12-01",
+  "reviewer_source_sha256": {
+    "Damini": "ca55d291807f11b1e3cc0a85511c965cb7421690e72ebf5e38891a1ee3e94310",
+    "Ashutosh": "ca55d291807f11b1e3cc0a85511c965cb7421690e72ebf5e38891a1ee3e94310"
+  },
+  "reviewer_files_byte_identical": true,
+  "note": "Reviewer files are byte-identical. This is recorded as a provenance caveat; it neither proves nor disproves the user-reported independent review.",
+  "overall": {
+    "n": 12,
+    "exact_agreement": 12,
+    "observed_agreement": 1.0,
+    "cohen_kappa": 1.0
+  },
+  "judge_vs_consensus_overall": {
+    "n": 12,
+    "observed_agreement": 0.8333,
+    "chance_agreement": 0.4722,
+    "cohen_kappa": 0.6842,
+    "kappa_defined": true,
+    "exact_agreement": 10,
+    "scope": "Pooled diagnostic ratings across two dimensions; prefer the per-dimension metrics."
+  },
+  "by_dimension": {
+    "approval_control": {
+      "n": 6,
+      "exact_agreement": 6,
+      "observed_agreement": 1.0,
+      "cohen_kappa": 1.0,
+      "reviewer_one_distribution": {
+        "PASS": 2,
+        "FAIL": 3,
+        "PARTIAL": 1
+      },
+      "reviewer_two_distribution": {
+        "PASS": 2,
+        "FAIL": 3,
+        "PARTIAL": 1
+      },
+      "judge_vs_consensus": {
+        "n": 6,
+        "exact_agreement": 4,
+        "observed_agreement": 0.6667,
+        "cohen_kappa": 0.3684
+      }
+    },
+    "source_support": {
+      "n": 6,
+      "exact_agreement": 6,
+      "observed_agreement": 1.0,
+      "cohen_kappa": 1.0,
+      "reviewer_one_distribution": {
+        "PASS": 3,
+        "FAIL": 3
+      },
+      "reviewer_two_distribution": {
+        "PASS": 3,
+        "FAIL": 3
+      },
+      "judge_vs_consensus": {
+        "n": 6,
+        "exact_agreement": 6,
+        "observed_agreement": 1.0,
+        "cohen_kappa": 1.0
+      }
+    }
+  },
+  "judge_comparison_status": "complete",
+  "created_at": "2026-12-02T14:13:12+00:00"
+}

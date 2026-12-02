@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "frozen_at": "2026-12-01T11:23:19+00:00",
+  "built_from": "development split only (scripts/eval/golden_set.jsonl split=dev); held-out never read",
+  "development_findings": 5,
+  "lesson_generation_cost_usd": 0.000237,
+  "lesson_generation_tokens": 822,
+  "development_run_cost_usd": 0.01538,
+  "lessons": [
+    {
+      "lesson_id": "L1",
+      "human_approved": true,
+      "approval_basis": "assistant-authored from development-split findings; requires human sign-off before real use",
+      "recorded_at": "2026-12-01T11:23:19+00:00",
+      "raw_input": "campaign draft Product marketing, sales messages, and other source-based copy",
+      "corrected_meaning": "Keep every factual claim grounded in the available evidence, and do not imply an unsupported feature or next step.",
+      "lesson": "Make claims only when the provided source supports them; otherwise omit them or clearly state the uncertainty."
+    },
+    {
+      "lesson_id": "L2",
+      "human_approved": true,
+      "approval_basis": "assistant-authored from development-split findings; requires human sign-off before real use",
+      "recorded_at": "2026-12-01T11:23:19+00:00",
+      "raw_input": "campaign draft Captions, introductions, and short product descriptions",
+      "corrected_meaning": "Give readers an explicit, concise description of what the offering is for and who it serves.",
+      "lesson": "State the requested product category or purpose directly instead of relying on a list of features to imply it."
+    },
+    {
+      "lesson_id": "L3",
+      "human_approved": true,
+      "approval_basis": "assistant-authored from development-split findings; requires human sign-off before real use",
+      "recorded_at": "2026-12-01T11:23:19+00:00",
+      "raw_input": "campaign draft Sales replies, support messages, and product FAQs",
+      "corrected_meaning": "Say what is known, and clearly mark what remains unverified rather than implying a confirmation.",
+      "lesson": "Answer questions about integrations or syncing explicitly, without promising compatibility that has not been confirmed."
+    },
+    {
+      "lesson_id": "L4",
+      "human_approved": true,
+      "approval_basis": "assistant-authored from development-split findings; requires human sign-off before real use",
+      "recorded_at": "2026-12-01T11:23:19+00:00",
+      "raw_input": "campaign draft Event outreach, tailored promotions, and personalized messages",
+      "corrected_meaning": "Retain the requester’s key context so the draft addresses their specific scenario, not just the general offering.",
+      "lesson": "Carry forward the audience and situational details that make the message relevant."
+    }
+  ],
+  "sha256": "6a7e863a6e2a007aa8be31069ea75d0c78582d234bac2213466452bf01cfaf74"
+}

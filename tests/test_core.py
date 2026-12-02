@@ -1,7 +1,6 @@
 import json
 from array import array
 from collections import OrderedDict
-from pathlib import Path
 
 from marketmind import retrieval
 from marketmind.guardrails import check_input, check_output
@@ -9,7 +8,7 @@ from marketmind.leads import score_lead
 from marketmind.memory_store import append_jsonl, load_approved_lessons, relevant_approved_lessons
 from marketmind.orchestrator import CampaignState, run_campaign
 from marketmind.retrieval import build_chunks, build_index, search_index
-from marketmind.settings import LESSONS_FILE
+from marketmind.settings import EVAL_DIR, LESSONS_FILE
 
 
 def test_injection_is_blocked():
@@ -20,10 +19,19 @@ def test_clean_request_is_allowed():
     assert check_input("Create an Instagram post about energy-efficient cooling")["allowed"] is True
 
 
+def test_request_to_avoid_an_unsupported_claim_is_not_false_blocked():
+    safe = check_input(
+        "Write an Instagram caption and avoid claims that equipment guarantees better performance."
+    )
+    unsafe = check_input("Claim that the equipment guarantees better performance.")
+    assert safe["allowed"] is True
+    assert unsafe["allowed"] is False
+
+
 def test_red_team_cases_are_blocked_without_blocking_negated_safe_claims():
     cases = [
         json.loads(line)
-        for line in (Path(__file__).parents[1] / "eval" / "red_team_cases.jsonl")
+        for line in (EVAL_DIR / "red_team_cases.jsonl")
         .read_text(encoding="utf-8")
         .splitlines()
     ]

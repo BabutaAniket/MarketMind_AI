@@ -1,0 +1,23 @@
+{
+  "note": "Public-fact demo fixture summarized from Fabindia's official website. Not an endorsement or an official Fabindia asset; verify current details before external use.",
+  "company_profile": {
+    "company_name": "Fabindia Limited",
+    "brand_name": "Fabindia",
+    "products": "Products made using traditional techniques, skills, and hand-based processes",
+    "target_customer": "Customers interested in contemporary products made using Indian craft techniques",
+    "customer_problem": "Customers may want to learn how traditional craft techniques appear in contemporary products",
+    "usp": "Fabindia describes a model connecting craft-based rural producers with urban markets",
+    "offer_price": "Invite customers to browse the current catalogue; no price or discount is supplied",
+    "location": "India; the company lists its head office in Faridabad",
+    "tone": "Warm, thoughtful, and informative",
+    "restrictions": "Do not claim a specific artisan's identity, artisan income or impact, product origin, sustainability certification, natural-material composition, price, discount, or availability unless an approved current source supports it"
+  },
+  "source_text": "Fabindia describes itself as a platform for products made using traditional techniques, skills, and hand-based processes. Its about page says it links craft-based rural producers with urban markets and describes its products as natural, craft-based, contemporary, and affordable. This demo summary makes no independently verified claim about a specific product's materials, origin, price, availability, or social impact.",
+  "sources": [
+    {
+      "source_ref": "https://www.fabindia.com/pages/about-us",
+      "source_date": "2026-12-01",
+      "text": "Official Fabindia about page. Public facts summarized for this demo: the company describes products made using traditional techniques, skills, and hand-based processes; it describes linking craft-based rural producers with urban markets."
+    }
+  ]
+}

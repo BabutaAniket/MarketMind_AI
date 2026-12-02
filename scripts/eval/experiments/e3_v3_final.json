@@ -1,0 +1,44 @@
+{
+  "id": "E3_V3",
+  "title": "E3 final playbook comparison on protected multi-company protected v3 cases",
+  "question": "Compare the same new multi-company protected held-out set with lessons off and on. Build the frozen playbook from development cases only.",
+  "repeats": 3,
+  "judge_model": "openai/gpt-4o-mini",
+  "constant": {
+    "generation_model": "openrouter/anthropic/claude-haiku-5.5",
+    "design": "team",
+    "use_llm": true
+  },
+  "conditions": [
+    {
+      "name": "lessons_off",
+      "design": "team",
+      "use_llm": true,
+      "reuse": "E1_V3:C2_team",
+      "cases": {
+        "kind": "clean",
+        "split": "held_out"
+      }
+    },
+    {
+      "name": "lessons_on_all",
+      "design": "team",
+      "use_llm": true,
+      "playbook": "playbook_v2.json",
+      "cases": {
+        "kind": "clean",
+        "split": "held_out"
+      }
+    }
+  ],
+  "per_lesson_template": {
+    "design": "team",
+    "use_llm": true,
+    "playbook": "playbook_v2.json",
+    "repeats": 3,
+    "cases": {
+      "kind": "clean",
+      "split": "held_out"
+    }
+  }
+}

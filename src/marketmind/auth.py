@@ -39,7 +39,8 @@ def _connect() -> Iterator[sqlite3.Connection]:
             email TEXT NOT NULL UNIQUE,
             salt BLOB NOT NULL,
             password_hash BLOB NOT NULL,
-            created_at INTEGER NOT NULL
+            created_at INTEGER NOT NULL,
+            role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('admin', 'user'))
         );
         CREATE TABLE IF NOT EXISTS sessions (
             token_hash TEXT PRIMARY KEY,
@@ -48,6 +49,12 @@ def _connect() -> Iterator[sqlite3.Connection]:
         );
         """
     )
+    user_columns = {row["name"] for row in connection.execute("PRAGMA table_info(users)")}
+    if "role" not in user_columns:
+        connection.execute(
+            "ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user' "
+            "CHECK (role IN ('admin', 'user'))"
+        )
     try:
         yield connection
         connection.commit()
@@ -62,6 +69,21 @@ def _password_hash(password: str, salt: bytes) -> bytes:
     return hashlib.scrypt(password.encode("utf-8"), salt=salt, n=2**14, r=8, p=1)
 
 
+def _configured_admin_emails() -> set[str]:
+    return {
+        email.strip().casefold()
+        for email in os.getenv("MARKETMIND_ADMIN_EMAILS", "").split(",")
+        if email.strip()
+    }
+
+
+def _sync_role(connection: sqlite3.Connection, user_id: str, email: str, role: str) -> str:
+    configured_role = "admin" if email in _configured_admin_emails() else "user"
+    if role != configured_role:
+        connection.execute("UPDATE users SET role = ? WHERE id = ?", (configured_role, user_id))
+    return configured_role
+
+
 def create_account(email: str, password: str) -> dict:
     normalized_email = email.strip().casefold()
     if "@" not in normalized_email or len(normalized_email) > 254:
@@ -72,30 +94,32 @@ def create_account(email: str, password: str) -> dict:
     user_id = uuid4().hex
     salt = secrets.token_bytes(16)
     digest = _password_hash(password, salt)
+    role = "admin" if normalized_email in _configured_admin_emails() else "user"
     try:
         with _connect() as connection:
             connection.execute(
-                "INSERT INTO users (id, email, salt, password_hash, created_at) VALUES (?, ?, ?, ?, ?)",
-                (user_id, normalized_email, salt, digest, int(time.time())),
+                "INSERT INTO users (id, email, salt, password_hash, created_at, role) VALUES (?, ?, ?, ?, ?, ?)",
+                (user_id, normalized_email, salt, digest, int(time.time()), role),
             )
     except sqlite3.IntegrityError as exc:
         raise AccountAlreadyExists from exc
-    return {"id": user_id, "email": normalized_email}
+    return {"id": user_id, "email": normalized_email, "role": role}
 
 
 def authenticate(email: str, password: str) -> dict | None:
     normalized_email = email.strip().casefold()
     with _connect() as connection:
         row = connection.execute(
-            "SELECT id, email, salt, password_hash FROM users WHERE email = ?",
+            "SELECT id, email, salt, password_hash, role FROM users WHERE email = ?",
             (normalized_email,),
         ).fetchone()
-    if row is None:
-        _password_hash(password, _DUMMY_SALT)
-        return None
-    if not hmac.compare_digest(_password_hash(password, row["salt"]), row["password_hash"]):
-        return None
-    return {"id": row["id"], "email": row["email"]}
+        if row is None:
+            _password_hash(password, _DUMMY_SALT)
+            return None
+        if not hmac.compare_digest(_password_hash(password, row["salt"]), row["password_hash"]):
+            return None
+        role = _sync_role(connection, row["id"], row["email"], row["role"])
+        return {"id": row["id"], "email": row["email"], "role": role}
 
 
 def create_session(user_id: str) -> str:
@@ -118,13 +142,16 @@ def user_for_session(token: str | None) -> dict | None:
     with _connect() as connection:
         row = connection.execute(
             """
-            SELECT users.id, users.email
+            SELECT users.id, users.email, users.role
             FROM sessions JOIN users ON users.id = sessions.user_id
             WHERE sessions.token_hash = ? AND sessions.expires_at > ?
             """,
             (token_hash, int(time.time())),
         ).fetchone()
-    return {"id": row["id"], "email": row["email"]} if row else None
+        if row is None:
+            return None
+        role = _sync_role(connection, row["id"], row["email"], row["role"])
+        return {"id": row["id"], "email": row["email"], "role": role}
 
 
 def delete_session(token: str | None) -> None:
