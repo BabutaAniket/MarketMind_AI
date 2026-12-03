@@ -14,7 +14,7 @@ Tick only what exists and has been checked.
 ## Documents
 
 - [x] Architecture diagram and numbered walkthrough (draft: [ARCHITECTURE.md](ARCHITECTURE.md)); redraw by hand
-- [x] Final presentation: [11-slide PowerPoint](FINAL_CAPSTONE_PRESENTATION.pptx), [PDF](FINAL_CAPSTONE_PRESENTATION.pdf), and interactive [HTML deck](FINAL_CAPSTONE_PRESENTATION.html)
+- [x] Focused editable presentation: [9-slide PowerPoint](FINAL_CAPSTONE_PROBLEM_ARCHITECTURE_DISCOVERIES.pptx), centered on the problem, architecture and evaluation discoveries; original [11-slide PowerPoint](FINAL_CAPSTONE_PRESENTATION.pptx), [PDF](FINAL_CAPSTONE_PRESENTATION.pdf), and interactive [HTML deck](FINAL_CAPSTONE_PRESENTATION.html) are also available
 - [x] Evaluation protocol and blind judge-agreement tooling ([EVALUATION_PROTOCOL.md](EVALUATION_PROTOCOL.md)); broad judge correctness remains limited
 - [x] FastMCP tool catalog ([TOOL_CATALOG.md](TOOL_CATALOG.md))
 - [x] Threat model ([THREAT_MODEL.md](THREAT_MODEL.md))
@@ -23,7 +23,7 @@ Tick only what exists and has been checked.
 - [ ] Team review/sign-off and check the rendered report meets the required page limit
 - [x] Experiment log with real runs ([EXPERIMENT_LOG.md](EXPERIMENT_LOG.md)); historical failures remain separate
 - [ ] Contribution log kept from day one ([CONTRIBUTIONS.md](CONTRIBUTIONS.md))
-- [x] Presentation files prepared; the PowerPoint preserves the approved slide design and includes slide text in speaker notes. Rehearse and confirm rendering on the viva machine
+- [x] Presentation files prepared; the focused deck uses editable PowerPoint shapes/text and includes speaker notes. Rehearse and confirm rendering on the viva machine
 - [ ] Backup demo recording ([DEMO_SCRIPT.md](DEMO_SCRIPT.md))
 
 ## Evidence the reviewers ask for
