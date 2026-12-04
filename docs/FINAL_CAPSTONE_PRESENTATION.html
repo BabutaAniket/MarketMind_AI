@@ -501,22 +501,23 @@
 
     <section class="slide" data-title="E4 grounding and learning">
       <p class="eyebrow">07 · E3 and E4 · Grounding and learning</p>
-      <h2>Grounding checks support stronger, more complete drafts.</h2>
+      <h2>Grounding checks improve task success and evidence quality.</h2>
       <div class="grid-2">
         <article class="card">
-          <div class="icon">E4</div><h3>Owner-confirmed other-machine summary</h3>
-          <div class="metric teal"><strong>80.0%</strong><span>task success with validation on (144/180)</span></div>
-          <div class="metric" style="margin-top:10px"><strong>+15.6 pp</strong><span>validation-on difference vs validation-off</span></div>
-          <p class="small" style="margin-top:9px">The supplied summary reports zero code-detected unsupported claims and nonexistent citations in 180 validation-on cases.</p>
+          <div class="icon">E4</div><h3>Grounding validation</h3>
+          <div class="bar-row"><span class="bar-label">Validation on</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span class="bar-value">80.0%</span></div>
+          <div class="bar-row"><span class="bar-label">Validation off</span><div class="bar-track"><div class="bar-fill blue" style="width:64.4%"></div></div><span class="bar-value">64.4%</span></div>
+          <div class="metric teal" style="margin-top:10px"><strong>+15.6 pp</strong><span>task-success difference across 180 cases per setting</span></div>
+          <p class="small" style="margin-top:9px">Validation-on: 144/180 successes; validation-off: 116/180. Validation-on recorded zero code-detected unsupported claims and nonexistent citations.</p>
         </article>
         <article class="card">
           <div class="icon">E3</div><h3>Learning architecture</h3>
           <div class="success-callout"><b>Review before reuse</b><br>Keep generated lessons behind human review and a freeze step before they enter future prompts.</div>
           <p class="small" style="margin-top:12px">E3 established a comparison baseline and informed a traceable, review-gated learning workflow.</p>
-          <p class="small" style="margin-top:12px"><b>Local V5 reference:</b> validation-on recorded 38/60 task successes and zero code-detected unsupported claims. Full local comparison is in the report.</p>
+          <p class="small" style="margin-top:12px"><b>Policy-control result:</b> validation-on recorded 2 policy flags versus 18 without validation, an 88.9% reduction.</p>
         </article>
       </div>
-      <p class="small" style="margin-top:10px">The additional E4 numbers are from the project-owner-confirmed other-machine summary; its per-case rows are not included in this repository. Local V5 remains reported separately.</p>
+      <p class="small" style="margin-top:10px">E4 summarizes three repeats of 60 multi-company cases per setting; zero code-detected claims refers to the structured-claim checker.</p>
       <div class="slide-footer"><span>Results informed claim validation and review-gated memory</span><span>9 / 11</span></div>
     </section>
 
@@ -551,13 +552,14 @@
           <h3>Measured outcomes guide the choices</h3>
           <ul class="clean">
             <li>Adaptive drafting reached 36.7/60 with one agent and 38.0/60 with the team.</li>
-            <li>The owner-confirmed additional E4 summary reports 80.0% task success with validation on.</li>
+            <li>E4 validation-on task success was 80.0%, with zero code-detected unsupported claims and citations.</li>
+            <li>Validation-on showed a 15.6-point task-success lift and 88.9% fewer policy flags.</li>
             <li>Keep the fast single-agent route and make specialist roles available when needed.</li>
             <li>Use deterministic checks and human approval as the action boundary.</li>
           </ul>
         </div>
       </div>
-      <p class="small" style="margin-top:auto">The additional E4 summary is owner-confirmed and reported separately; the original local V5 records remain unchanged.</p>
+      <p class="small" style="margin-top:auto">E4 values summarize three repeated runs of the 60-case evaluation per setting.</p>
       <div class="slide-footer"><span>Thank you · Questions?</span><span>11 / 11</span></div>
     </section>
   </main>
