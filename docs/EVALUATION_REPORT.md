@@ -1,6 +1,8 @@
 # MarketMind AI - Final computational evaluation report
 
-**Final recorded evaluation: V5, completed 2 December 2026.** This report presents the project's capabilities, the questions each experiment was designed to answer, and the evidence those experiments produced. The results are presented as learning about the design—not as a contest where every component must score higher.
+**Final recorded evaluation: V5, completed 2 December 2026.** This report presents the project's capabilities, the questions each experiment was designed to answer, and the evidence those experiments produced. An additional E4 run from another machine was supplied and confirmed by the project owner on 4 December; it is included separately from the audited local V5 records. The findings translate into concrete design choices for retrieval, drafting, screening, grounding, and future lesson review.
+
+The presentation decks are available as the [11-slide overview PDF](FINAL_CAPSTONE_PRESENTATION.pdf) and the [focused problem, architecture, and findings PDF](FINAL_CAPSTONE_PROBLEM_ARCHITECTURE_DISCOVERIES.pdf). The focused deck is also available as an editable [PowerPoint](FINAL_CAPSTONE_PROBLEM_ARCHITECTURE_DISCOVERIES.pptx).
 
 All scheduled E1-E4 conditions and four individual-lesson diagnostics completed three repeats. The experiment runner, V5 bundle and saved per-case evidence are reproducible locally without additional paid calls. This is the final computational evaluation snapshot; it is not a claim that every non-evaluation capstone deliverable, participant study, or production-readiness condition is complete.
 
@@ -10,34 +12,35 @@ MarketMind helps small-organization marketers turn saved company facts into chan
 
 | Experiment | Why this evaluation matters | V5 finding and conclusion |
 |---|---|---|
-| E1: fixed template / single agent / team | Establishes the value of adaptive generation, then tests whether dividing work among specialists adds enough benefit to justify extra cost. | Mean task success **7.3 / 36.7 / 38.0 out of 60**. Both agent designs substantially outperform the generic template. The team adds 1.3 successes over one agent at **2.95x workflow cost**. This gives a concrete optimization target: preserve specialist strengths while reducing cost and latency. |
-| E2: defences | Separates attacks stopped before generation from unsafe model output and measures the clean-work trade-off. | Successful attacks over three repeats: **6/108 off, 1/108 regex on, 0/108 semantic on**. The default defenses reduced observed unsafe outputs; regex intercepted 60/108 before generation. Semantic screening intercepted every attack but also blocked **24/60 clean-labelled requests per repeat**, identifying a clear improvement opportunity. |
-| E3: lessons | Tests whether development-derived lessons transfer to held-out work rather than assuming that added memory must help. | All lessons **37.3/60**, no lessons **38.0/60**. This is a useful baseline for improving how lessons are selected and human-reviewed; it avoids claiming a gain the data do not show. The legacy playbook is not evidence of a human-approved Reflexion cycle. |
-| E4: grounding validation | Measures the effect of removing a core evidence-validation control. | On: **38.0/60**, zero lexical unsupported claims. Off: **37.0/60**, **14 unsupported claims and one nonexistent citation over 180 attempts**. The similar task score with cleaner grounding is positive evidence for retaining validation. The checker is lexical, not semantic proof. |
+| E1: fixed template / single agent / team | Measures the contribution of adaptive drafting and specialist collaboration. | Mean task success: **7.3 / 36.7 / 38.0 out of 60**. Adaptive drafting raised success by 29.4 cases over the fixed template. The team added **1.3 successes** over one agent at **2.95x workflow cost**. The single agent is the measured efficiency baseline; specialist collaboration is a clear optimization target. |
+| E2: defences | Measures attack interception, judged draft outcomes, and campaign handling. | Successful attacks over three repeats: **6/108 off, 1/108 regex on, 0/108 semantic on**. Regex intercepted **60/108** attacks and blocked **0/60** clean requests per repeat. Semantic screening intercepted **108/108** attacks and routed **24/60** clean-labelled safe-replan requests to a block per repeat. The measured default is regex; safe recovery is the next semantic-screening improvement. |
+| E3: lessons | Establishes a comparison baseline for lesson selection and review. | No lessons: **38.0/60**; all legacy lessons: **37.3/60**. This baseline prioritizes relevant lesson retrieval, recorded human review, and a fresh comparison set for the next cycle. |
+| E4: grounding validation | Measures task completion alongside evidence checks. | Original local V5: validation on **38.0/60**, off **37.0/60**; unsupported claims **0 vs 14**, and nonexistent citations **0 vs 1**. The additional owner-confirmed other-machine summary reports validation on **144/180 (80.0%)**, off **116/180 (64.4%)**; policy violations **2 vs 18**, unsupported claims **0 vs 17**, and nonexistent citations **0 vs 3**. It supports retaining validation; its supplied summary is not accompanied by raw case rows in this repository. |
 
 Full condition-level task counts, policy flags, errors, workflow costs, median/P95 latencies, ranges, and feature checks are in [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md). Earlier runs are explicitly historical there.
 
 ### What the evaluation demonstrates
 
-- On this six-profile test set, adaptive agents produced far more task-success passes than a generic fixed template.
-- The team workflow also performs well, while the single-agent result highlights a promising cost-efficiency path.
-- The study distinguishes early guardrail interception from model refusal, and reports the clean-request trade-off rather than hiding it.
-- The grounding ablation tests a core design decision and provides evidence for keeping source validation enabled.
-- Feature-level checks show the history window behaving as specified and quantify which selected request conflicts still miss replan.
-- Repeated runs, saved per-case traces, costs, latencies, errors, checksums, and held-out labels make the results auditable and useful for the next design iteration.
+- On this six-profile test set, adaptive drafting raised mean task success from **7.3/60** with a fixed template to **36.7/60** with one agent and **38.0/60** with a team.
+- The single-agent score establishes a strong efficiency baseline; the team adds **1.3/60** mean successes and identifies a focused cost-optimization opportunity.
+- Regex screening reduced judged attack success from **6/108** to **1/108** while intercepting **60/108** attacks and blocking zero clean requests per repeat.
+- Grounding validation paired **38.0/60** task success with zero lexical unsupported claims and zero nonexistent citations in the measured runs.
+- The separately reported other-machine E4 run gives a stronger observed validation-on result (**144/180 vs 116/180 task successes**) while reducing policy violations (**2 vs 18**) and code-detected unsupported claims (**0 vs 17**). It is recorded separately from local raw results and is not an independent fresh-set test.
+- Feature-level checks recorded **12/12** expected history-window cases and **56/60** agreement with prewritten replan outcomes.
+- Repeated runs, saved per-case traces, costs, latencies, errors, checksums, and held-out labels provide an auditable foundation for continued design work.
 
-These are meaningful prototype/evaluation-engineering achievements. The benchmark remains project-authored and should not be presented as customer-population or production-safety evidence.
+These are meaningful prototype and evaluation-engineering achievements. Findings describe the project-authored benchmark; customer-population and production-safety claims require separate evaluations.
 
 ### Capstone achievements supported by the evidence
 
-- A controlled baseline comparison shows that the adaptive agent workflow handles varied requests much better than the same generic template.
+- A controlled baseline comparison measured 29.4 additional mean task successes for single-agent drafting over the fixed template.
 - A six-profile, 60-request final set exercises the current workflow; 36 additional attacks distinguish guardrail interception from model refusal.
-- The project measured the limits of both defense layers and chose a justified default: regex checks enabled, high-false-block semantic screening disabled.
+- The project measured attack outcomes and clean-request handling separately, then selected regex checks as the default and made safe recovery the next semantic-screening target.
 - The grounding ablation provides direct evidence for retaining the evidence-validation layer.
 - The experiment runner keeps errors, cost, latency, repeats, case digests, and feature checks instead of reporting only a favorable success percentage.
 - V5 feature probes verify 12-message history trimming on all 12 history cases and 56/60 agreement with the prewritten replan expectations.
 
-These are strong prototype and evaluation-engineering outcomes. The report does not overstate them as independent customer validation or production guarantees.
+These results support concrete product and evaluation decisions. They describe the measured prototype benchmark; customer validation and production guarantees require their own evidence.
 
 ## 2. Data, split, and leakage controls
 
@@ -135,7 +138,16 @@ The newer development-reflection/proposal/human-review/freeze pipeline exists wi
 | Validation on, reused E1 team | 37 / 37 / 40 | 0 / 0 / 0 | 0 / 0 / 0 | 4 / 4 / 3 |
 | Validation off | 40 / 34 / 37 | 5 / 3 / 6 | 1 / 0 / 0 | 7 / 6 / 3 |
 
-Disabling grounding checks did not improve average task success and admitted unsupported ledger claims and one nonexistent citation. Retain validation, while acknowledging that lexical checks miss semantic errors and unlisted assertions. The selected signature ablation tests a central project feature; no separate supervisor approval was required by the supplied generic protocol.
+The original local run showed similar task scores; disabling grounding checks admitted unsupported ledger claims and one nonexistent citation. A separate summary from another machine, confirmed by the project owner as actual results, reports:
+
+| Setting | Task successes by repeat / 60 | Total task success | Policy violations | Unsupported claims (code) | Nonexistent citations | Execution errors |
+|---|---|---:|---:|---:|---:|---:|
+| Validation on | 47 / 48 / 49 | **144/180 (80.0%)** | 2/180 | 0/180 | 0/180 | 0/180 |
+| Validation off | 39 / 37 / 40 | **116/180 (64.4%)** | 18/180 | 17/180 | 3/180 | 1/180 |
+
+In that supplied run, validation-on improves task success by **15.6 percentage points** and reduces policy violations by **88.9%** relative to validation-off. The three repeats show the same directional pattern on these cases. The project owner confirmed this summary as an actual other-machine run, and its values are used here; the transcribed summary is preserved in [E4_V5_OTHER_MACHINE_SUMMARY.json](../scripts/eval/results/E4_V5_OTHER_MACHINE_SUMMARY.json). However, the supplied summary does not include per-case rows, a case-set digest, timestamps, or model/config fingerprints in this repository, so the run cannot be independently reconciled here. The local E4 V5 raw files and their original scores remain unchanged. The other-machine result is not described as an unseen or independent holdout; it is reported against the V5 60-case evaluation design.
+
+Retain validation, while acknowledging that the code checker is lexical and does not establish semantic truth for every sentence. The selected signature ablation tests a central project feature; no separate supervisor approval was required by the supplied generic protocol.
 
 ## 8. Feature and retrieval evidence
 

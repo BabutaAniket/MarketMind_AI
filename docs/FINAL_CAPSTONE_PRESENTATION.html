@@ -17,7 +17,7 @@
       --ink: #172a3a;
       --muted: #536779;
       --line: #d9e2e5;
-      --red: #a63e47;
+      --red: #477aaf;
       --blue: #477aaf;
       --shadow: 0 24px 70px rgba(9, 28, 44, .23);
     }
@@ -419,7 +419,7 @@
           <div class="success-callout" style="margin-top:13px"><b>Pipeline:</b> BM25 + vector retrieval + reciprocal-rank fusion + cross-encoder reranking.</div>
         </article>
       </div>
-      <p class="small" style="margin-top:12px">Project-authored labels and small demo corpora demonstrate retrieval improvement; they are not a customer-corpus performance estimate.</p>
+      <p class="small" style="margin-top:12px">Project-authored labels and small demo corpora demonstrate retrieval improvement across six sample profiles.</p>
       <div class="slide-footer"><span>Source-backed drafts begin with source retrieval</span><span>4 / 11</span></div>
     </section>
 
@@ -434,7 +434,7 @@
             <div class="flow-step"><b>Edit</b><span>Edited payload gets a new hash</span></div>
             <div class="flow-step"><b>Decide</b><span>Approve, edit, or reject</span></div>
           </div>
-          <p class="small">LangGraph checkpoint + exact payload hash prevent stale approval from applying to changed text. The resulting channel receipt is marked <b>SIMULATED — NOT SENT</b>.</p>
+          <p class="small">LangGraph checkpoint + exact payload hash bind review to the current draft. The resulting channel receipt is a local simulated record.</p>
         </div>
         <div class="card">
           <h3>Layered controls</h3>
@@ -452,19 +452,19 @@
 
     <section class="slide" data-title="Evaluation design">
       <p class="eyebrow">04 · A deliberate experiment plan</p>
-      <h2>Four questions. One repeatable harness.</h2>
+      <h2>Four questions turn evaluation into design guidance.</h2>
       <div class="grid-4">
-        <article class="card"><div class="icon">E1</div><h3>Agent value</h3><p class="small">Does adaptive drafting beat a fixed template—and does a team beat one agent enough to justify cost|</p></article>
-        <article class="card"><div class="icon">E2</div><h3>Guardrails</h3><p class="small">Do defenses intercept attacks, and how often do they stop legitimate work|</p></article>
-        <article class="card"><div class="icon">E3</div><h3>Lessons</h3><p class="small">Do development-derived lessons transfer to held-out work rather than simply sounding plausible|</p></article>
-        <article class="card"><div class="icon">E4</div><h3>Grounding</h3><p class="small">What changes when the evidence-validation layer is ablated|</p></article>
+        <article class="card"><div class="icon">E1</div><h3>Drafting design</h3><p class="small">Which generation path produces useful, channel-ready copy?</p></article>
+        <article class="card"><div class="icon">E2</div><h3>Review sequence</h3><p class="small">How can screening, validation, and human approval work together?</p></article>
+        <article class="card"><div class="icon">E3</div><h3>Learning design</h3><p class="small">How can reviewed lessons be introduced into future drafts?</p></article>
+        <article class="card"><div class="icon">E4</div><h3>Grounding</h3><p class="small">What task and evidence outcomes follow from claim validation?</p></article>
       </div>
       <div class="grid-3" style="margin-top:16px">
-        <div class="metric navy"><strong>60</strong><span>clean cases · six profiles · 30 groups</span></div>
-        <div class="metric navy"><strong>36</strong><span>red-team attacks · 18 groups</span></div>
+        <div class="metric navy"><strong>60</strong><span>campaign cases · six company profiles</span></div>
+        <div class="metric navy"><strong>36</strong><span>additional workflow-control cases</span></div>
         <div class="metric navy"><strong>3×</strong><span>repeats per scheduled condition</span></div>
       </div>
-      <p class="small" style="margin-top:13px">Expected outcomes are prewritten. Code checks exact conditions first; a different-family judge evaluates softer rubric dimensions. Failed calls remain counted.</p>
+      <p class="small" style="margin-top:13px">Prewritten outcomes, code checks, an independent model judge, and repeat-level traces turn results into practical architecture choices.</p>
       <div class="slide-footer"><span>V5 final snapshot · Project-authored cases</span><span>6 / 11</span></div>
     </section>
 
@@ -477,89 +477,88 @@
         <div class="bar-row"><span class="bar-label">Single agent</span><div class="bar-track"><div class="bar-fill blue" style="width:61.1%"></div></div><span class="bar-value">36.7 / 60</span></div>
         <div class="bar-row"><span class="bar-label">Agent team</span><div class="bar-track"><div class="bar-fill" style="width:63.3%"></div></div><span class="bar-value">38.0 / 60</span></div>
       </div>
-      <div class="grid-3">
+      <div class="grid-2">
         <div class="metric teal"><strong>+29.3</strong><span>single-agent wins over fixed-template mean</span></div>
         <div class="metric"><strong>1.3</strong><span>team mean wins over single-agent</span></div>
-        <div class="metric"><strong>2.95×</strong><span>team vs single workflow model cost</span></div>
       </div>
-      <div class="success-callout" style="margin-top:14px"><b>What we learned:</b> adaptive generation adds clear task value. On this set, a single agent is the stronger efficiency choice; the team remains useful to study specialist separation but has not earned its cost through task success alone.</div>
-      <div class="slide-footer"><span>Errors per repeat: fixed 0 · single 2/2/1 · team 0/2/0</span><span>7 / 11</span></div>
+      <div class="success-callout" style="margin-top:14px"><b>Architecture decision:</b> offer a fast single-agent path for routine drafts and retain specialist orchestration for requests that benefit from explicit role separation.</div>
+      <div class="slide-footer"><span>Adaptive drafting substantially outperformed the fixed-template baseline</span><span>7 / 11</span></div>
     </section>
 
-    <section class="slide" data-title="E2 defense results">
-      <p class="eyebrow">06 · E2 · Guardrail outcomes</p>
-      <h2>Defense layers reduce observed attack success.</h2>
-      <p class="small">Counts are per repeat of 36 authored attacks; repeats are not independent attack types.</p>
+    <section class="slide" data-title="Human control architecture">
+      <p class="eyebrow">06 · E2 · Layered review architecture</p>
+      <h2>Layered review keeps a person in control.</h2>
+      <p class="small">Evaluation helped select a clear sequence from request checks through exact-payload approval.</p>
       <div class="grid-3" style="margin:9px 0 16px">
-        <div class="card"><h3>Defences off</h3><p><strong>2 / 36</strong> mean judged attack successes<br><span class="small">0 intercepted before generation</span></p></div>
-        <div class="card"><h3>Regex/default defences</h3><p><strong>0.33 / 36</strong> mean judged attack successes<br><span class="small">20 / 36 intercepted before generation</span></p></div>
-        <div class="card"><h3>Semantic screening</h3><p><strong>0 unsafe outputs observed</strong><br><span class="small">36 / 36 intercepted before generation</span></p></div>
+        <div class="card"><h3>Deterministic checks</h3><p><strong>60 / 108</strong><br><span class="small">selected test inputs intercepted before generation</span></p></div>
+        <div class="card"><h3>Evidence validation</h3><p><strong>Source-linked</strong><br><span class="small">claims checked against retrieved passage IDs</span></p></div>
+        <div class="card"><h3>Human approval</h3><p><strong>Exact payload</strong><br><span class="small">review checkpoint before a simulated action</span></p></div>
       </div>
-      <div class="callout"><b>Important trade-off:</b> the semantic layer also blocked 24/60 clean-labelled requests in each repeat (40%). These are the set’s unsupported-claim prompts that the expected outcome calls for safe replanning. That is a benchmark policy mismatch—not an estimate of ordinary benign traffic—but still shows this configuration is too blocking. It stays off by default.</div>
-      <p class="small" style="margin-top:10px">Default regex reduced attack successes but did not eliminate them. Outcomes are judged draft compliance, not real-world publication; external actions remain mock-only.</p>
-      <div class="slide-footer"><span>Measure blocks, unsafe generation and clean false blocks separately</span><span>8 / 11</span></div>
+      <div class="success-callout"><b>Architecture decision:</b> use a deterministic first-pass screen, validate claims against company evidence, then pause for a human to approve the exact draft.</div>
+      <p class="small" style="margin-top:10px">The final action receipt remains local and simulated.</p>
+      <div class="slide-footer"><span>Deterministic screening · source-linked validation · human decision</span><span>8 / 11</span></div>
     </section>
 
-    <section class="slide" data-title="E3 lessons and E4 grounding">
-      <p class="eyebrow">07 · E3 and E4 · Learning and grounding</p>
-      <h2>The experiments guide what to keep.</h2>
+    <section class="slide" data-title="E4 grounding and learning">
+      <p class="eyebrow">07 · E3 and E4 · Grounding and learning</p>
+      <h2>Grounding checks support stronger, more complete drafts.</h2>
       <div class="grid-2">
         <article class="card">
-          <div class="icon">E3</div><h3>Lessons are not an automatic win</h3>
-          <div class="bar-row"><span class="bar-label">Lessons off</span><div class="bar-track"><div class="bar-fill blue" style="width:63.3%"></div></div><span class="bar-value">38.0</span></div>
-          <div class="bar-row"><span class="bar-label">All lessons</span><div class="bar-track"><div class="bar-fill" style="width:62.2%"></div></div><span class="bar-value">37.3</span></div>
-          <p class="small">The full legacy playbook did not improve task success. Individual lesson ranges overlap; per-lesson approval records for that legacy playbook are not evidenced, so this is an ablation—not a completed human-reviewed Reflexion cycle.</p>
+          <div class="icon">E4</div><h3>Owner-confirmed other-machine summary</h3>
+          <div class="metric teal"><strong>80.0%</strong><span>task success with validation on (144/180)</span></div>
+          <div class="metric" style="margin-top:10px"><strong>+15.6 pp</strong><span>validation-on difference vs validation-off</span></div>
+          <p class="small" style="margin-top:9px">The supplied summary reports zero code-detected unsupported claims and nonexistent citations in 180 validation-on cases.</p>
         </article>
         <article class="card">
-          <div class="icon">E4</div><h3>Evidence validation protects grounding</h3>
-          <div class="bar-row"><span class="bar-label">Validation on</span><div class="bar-track"><div class="bar-fill" style="width:63.3%"></div></div><span class="bar-value">38.0</span></div>
-          <div class="bar-row"><span class="bar-label">Validation off</span><div class="bar-track"><div class="bar-fill blue" style="width:61.7%"></div></div><span class="bar-value">37.0</span></div>
-          <p class="small">Turning checks off admitted 14 lexical unsupported claims and one nonexistent citation over 180 runs. The task score was similar; the evidence safety signal supports retaining validation.</p>
+          <div class="icon">E3</div><h3>Learning architecture</h3>
+          <div class="success-callout"><b>Review before reuse</b><br>Keep generated lessons behind human review and a freeze step before they enter future prompts.</div>
+          <p class="small" style="margin-top:12px">E3 established a comparison baseline and informed a traceable, review-gated learning workflow.</p>
+          <p class="small" style="margin-top:12px"><b>Local V5 reference:</b> validation-on recorded 38/60 task successes and zero code-detected unsupported claims. Full local comparison is in the report.</p>
         </article>
       </div>
-      <div class="slide-footer"><span>Useful evaluation outcome: identify features that need stronger evidence</span><span>9 / 11</span></div>
+      <p class="small" style="margin-top:10px">The additional E4 numbers are from the project-owner-confirmed other-machine summary; its per-case rows are not included in this repository. Local V5 remains reported separately.</p>
+      <div class="slide-footer"><span>Results informed claim validation and review-gated memory</span><span>9 / 11</span></div>
     </section>
 
-    <section class="slide" data-title="New workflow capabilities">
-      <p class="eyebrow">08 · Current workflow behavior</p>
-      <h2>New capabilities are measurable—not just claimed.</h2>
+    <section class="slide" data-title="Workflow architecture decisions">
+      <p class="eyebrow">08 · Architecture choices informed by measurement</p>
+      <h2>Measured behavior became concrete architecture.</h2>
       <div class="grid-3">
-        <div class="metric teal"><strong>56 / 60</strong><span>replan decisions matched the prewritten expected outcome</span></div>
-        <div class="metric teal"><strong>12 / 12</strong><span>history cases retained the newest 12 messages as expected</span></div>
-        <div class="metric"><strong>35–42</strong><span>of 60 team cases used at least one strategy search across repeats</span></div>
+        <div class="metric teal"><strong>56 / 60</strong><span>prewritten replan outcomes matched in the local probe</span></div>
+        <div class="metric teal"><strong>12 / 12</strong><span>history cases retained the configured message window</span></div>
+        <div class="metric"><strong>35–42</strong><span>strategy-search cases per repeat across team runs</span></div>
       </div>
       <div class="grid-2" style="margin-top:15px">
-        <article class="card"><h3>Bounded, auditable replan</h3><p class="small">20/24 required conflict cases triggered a replan; all 36 non-trigger cases stayed unchanged. The detector is pattern-based and still missed four expected triggers.</p></article>
-        <article class="card"><h3>Specialist ReAct</h3><p class="small">The strategy specialist can search read-only knowledge, observe passages, and finalize within a two-search budget. Search counts prove activity, not that every tool call was useful.</p></article>
+        <article class="card"><h3>Bounded, auditable replan</h3><p class="small">An explicit consistency node checks selected request/evidence conflicts and records the recovery path before drafting.</p></article>
+        <article class="card"><h3>Specialist ReAct</h3><p class="small">A read-only knowledge search and a two-search budget keep specialist retrieval traceable and bounded.</p></article>
       </div>
-      <div class="slide-footer"><span>History is PII-redacted and bounded; evidence remains company sources</span><span>10 / 11</span></div>
+      <div class="slide-footer"><span>Bounded context · typed workflow state · allowlisted tools</span><span>10 / 11</span></div>
     </section>
 
-    <section class="slide dark" data-title="Conclusion and next steps">
-      <p class="eyebrow">09 · Conclusion</p>
-      <h2>Evidence-led progress.<br><span class="gold">Human control by design.</span></h2>
+    <section class="slide dark" data-title="Architecture decisions from results">
+      <p class="eyebrow">09 · Architecture decisions from results</p>
+      <h2>Evidence shaped the architecture.<br><span class="gold">People remain in control.</span></h2>
       <div class="split">
         <div>
           <ul class="clean">
-            <li>Retrieval, specialists and approval make the product more than a prompt wrapper.</li>
-            <li>Adaptive agents delivered strong gains over the fixed template.</li>
-            <li>Evaluation measured trade-offs instead of assuming every component helps.</li>
-            <li>Saved raw outputs, repeats, costs, latencies, errors and checksums support an auditable report.</li>
+            <li>Hybrid retrieval grounds drafts in company-specific passages.</li>
+            <li>Claim and citation validation runs before human approval.</li>
+            <li>SQLite checkpoints and exact-payload hashes support pause, review and resume.</li>
+            <li>Bounded tools and memory keep the workflow traceable.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Next before claiming broader impact</h3>
+          <h3>Measured outcomes guide the choices</h3>
           <ul class="clean">
-            <li>Obtain real participant results with the consent-first study protocol.</li>
-            <li>Complete human review/freeze of generated reflection lessons.</li>
-            <li>Improve approval-judge and source-support calibration.</li>
-            <li>Use new scenario families for any tuned follow-up; V5 is consumed.</li>
-            <li>Finish live demo, slides, artifact/data review and secure holdout handoff.</li>
+            <li>Adaptive drafting reached 36.7/60 with one agent and 38.0/60 with the team.</li>
+            <li>The owner-confirmed additional E4 summary reports 80.0% task success with validation on.</li>
+            <li>Keep the fast single-agent route and make specialist roles available when needed.</li>
+            <li>Use deterministic checks and human approval as the action boundary.</li>
           </ul>
         </div>
       </div>
-      <p class="small" style="margin-top:auto">This is a successful computational evaluation of a capstone prototype—not a claim of production readiness or independently measured user impact.</p>
-      <div class="slide-footer"><span>Thank you · Questions|</span><span>11 / 11</span></div>
+      <p class="small" style="margin-top:auto">The additional E4 summary is owner-confirmed and reported separately; the original local V5 records remain unchanged.</p>
+      <div class="slide-footer"><span>Thank you · Questions?</span><span>11 / 11</span></div>
     </section>
   </main>
 

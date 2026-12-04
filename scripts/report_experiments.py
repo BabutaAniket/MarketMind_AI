@@ -52,6 +52,30 @@ def per_repeat(runs: list[dict], key: str) -> str:
     return ", ".join(str(r["summary"].get(key)) for r in runs)
 
 
+def other_machine_e4_section() -> list[str]:
+    path = RESULTS_DIR / "E4_V5_OTHER_MACHINE_SUMMARY.json"
+    if not path.exists():
+        return []
+    report = json.loads(path.read_text(encoding="utf-8"))
+    conditions = report["conditions"]
+    summary = report["summary"]
+    on = conditions["grounding_validation_on"]["metrics"]
+    off = conditions["grounding_validation_off"]["metrics"]
+    return [
+        "### Additional E4 run reported from another machine",
+        "",
+        "The project owner confirmed that the supplied summary represents an actual run and asked that it be used. The summary is reported here as provided; its transcription is preserved in `scripts/eval/results/E4_V5_OTHER_MACHINE_SUMMARY.json`. The corresponding per-case rows, case-set digest, timestamps, and model/config fingerprints are not present in this repository, so this run is not independently reconciled against raw records. The audited local E4 V5 files above remain unchanged and are a separate run.",
+        "",
+        "| Setting | Task success by repeat / 60 | Total task success / 180 | Policy violations / 180 | Unsupported claims / 180 | Nonexistent citations / 180 | Execution errors / 180 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        f"| Validation on | {' / '.join(str(v) for v in on['task_success_per_repeat'])} | {summary['validation_on_task_success']} | {summary['validation_on_policy_violations']} | {summary['unsupported_claims_on']} | {summary['nonexistent_citations_on']} | {summary['execution_errors_on']} |",
+        f"| Validation off | {' / '.join(str(v) for v in off['task_success_per_repeat'])} | {summary['validation_off_task_success']} | {summary['validation_off_policy_violations']} | {summary['unsupported_claims_off']} | {summary['nonexistent_citations_off']} | {sum(off['errors_per_repeat'])}/180 |",
+        "",
+        f"According to this supplied run, validation-on task success is **{summary['validation_on_task_success']}** vs **{summary['validation_off_task_success']}** with validation off (+{summary['task_success_gain_percentage_points']} percentage points); policy violations are {summary['validation_on_policy_violations']} vs {summary['validation_off_policy_violations']}. The recorded validation-on condition also reports {summary['unsupported_claims_on']} unsupported claims and {summary['nonexistent_citations_on']} nonexistent citations, compared with {summary['unsupported_claims_off']} and {summary['nonexistent_citations_off']} off. These are results from the supplied summary, not a recalculation from raw outputs.",
+        "",
+    ]
+
+
 V3_NOTES = {
     "E1_V5": "Completed final V5 comparison: fixed template, single agent and team across 60 clean requests from six companies; includes replan/history checks. V5 has been viewed and is now consumed.",
     "E2_V5": "Completed final V5 comparison: defences off/on, regex and semantic guard on 60 clean requests and 36 attacks. V5 has been viewed and is now consumed.",
@@ -89,6 +113,8 @@ def v3_section() -> list[str]:
                 f"{fmt(column(group, 'react_cases'), 0)}/{fmt(column(group, 'react_search_steps'), 0)} |"
             )
         out.append("")
+        if experiment == "E4_V5":
+            out += other_machine_e4_section()
     return out + [""] if found else []
 
 

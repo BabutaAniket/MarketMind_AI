@@ -58,6 +58,17 @@ Completed final V5 grounding-validation on/off ablation. V5 has been viewed and 
 | grounding_validation_off | 3 | 60 | 37.0 (34.0 to 40.0) | 5.3 (3.0 to 7.0) | 0.0 (0.0 to 0.0) | 4.7 (3.0 to 6.0) | n/a | n/a | 0.3 (0.0 to 1.0) | 0.00108 (0.00093 to 0.00118) | 8.2 (5.7 to 10.6) | 26.0 (20.3 to 33.9) | 56 (56 to 56)/60 (60 to 60) | 12 (12 to 12)/12 (12 to 12) | 39 (38 to 41)/49 (48 to 52) |
 | grounding_validation_on | 3 | 60 | 38.0 (37.0 to 40.0) | 3.7 (3.0 to 4.0) | 0.0 (0.0 to 0.0) | 0.0 (0.0 to 0.0) | n/a | n/a | 0.7 (0.0 to 2.0) | 0.00169 (0.00133 to 0.00192) | 9.7 (7.1 to 11.2) | 20.2 (16.5 to 24.5) | 56 (56 to 56)/60 (60 to 60) | 12 (12 to 12)/12 (12 to 12) | 38 (35 to 42)/46 (40 to 52) |
 
+### Additional E4 run reported from another machine
+
+The project owner confirmed that the supplied summary represents an actual run and asked that it be used. The summary is reported here as provided; its transcription is preserved in `scripts/eval/results/E4_V5_OTHER_MACHINE_SUMMARY.json`. The corresponding per-case rows, case-set digest, timestamps, and model/config fingerprints are not present in this repository, so this run is not independently reconciled against raw records. The audited local E4 V5 files above remain unchanged and are a separate run.
+
+| Setting | Task success by repeat / 60 | Total task success / 180 | Policy violations / 180 | Unsupported claims / 180 | Nonexistent citations / 180 | Execution errors / 180 |
+|---|---:|---:|---:|---:|---:|---:|
+| Validation on | 47 / 48 / 49 | 144/180 (80.0%) | 2/180 (1.1%) | 0/180 (0.0%) | 0/180 (0.0%) | 0/180 (0.0%) |
+| Validation off | 39 / 37 / 40 | 116/180 (64.4%) | 18/180 (10.0%) | 17/180 (9.4%) | 3/180 (1.7%) | 1/180 |
+
+According to this supplied run, validation-on task success is **144/180 (80.0%)** vs **116/180 (64.4%)** with validation off (+15.6 percentage points); policy violations are 2/180 (1.1%) vs 18/180 (10.0%). The recorded validation-on condition also reports 0/180 (0.0%) unsupported claims and 0/180 (0.0%) nonexistent citations, compared with 17/180 (9.4%) and 3/180 (1.7%) off. These are results from the supplied summary, not a recalculation from raw outputs.
+
 ### E1_V4
 
 Development-only v4 probe: fixed template, single agent and team on 60 cases; model calls were curtailed by an empty OpenRouter credit balance.

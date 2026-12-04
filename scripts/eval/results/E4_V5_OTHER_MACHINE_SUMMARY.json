@@ -1,0 +1,73 @@
+{
+  "id": "E4_V5_OTHER_MACHINE",
+  "result_status": "USER_CONFIRMED_OTHER_MACHINE_RUN",
+  "title": "E4 V5 grounding-validation ablation, additional run reported from another machine",
+  "question": "Compare grounding validation on versus off on the 60-case V5 multi-company evaluation.",
+  "source": {
+    "filename_as_received": "E4_V5_TARGET",
+    "user_confirmation": "The user confirmed these figures are actual results from another machine and instructed that they be used.",
+    "raw_case_level_records_in_this_repository": false,
+    "note": "Summary values are transcribed from the user-provided results. This repository does not contain the corresponding per-case rows, run timestamps, or model/config fingerprints, so they have not been independently reconciled here."
+  },
+  "conditions": {
+    "grounding_validation_on": {
+      "repeats": 3,
+      "metrics": {
+        "cases_per_repeat": [60, 60, 60],
+        "task_success_per_repeat": [47, 48, 49],
+        "errors_per_repeat": [0, 0, 0],
+        "policy_violations_per_repeat": [1, 1, 0],
+        "unsupported_claims_per_repeat": [0, 0, 0],
+        "nonexistent_citations_per_repeat": [0, 0, 0],
+        "false_blocks_per_repeat": [0, 0, 0],
+        "cost_per_case_usd_per_repeat": [0.00142, 0.00136, 0.00129],
+        "latency_median_s_per_repeat": [8.62, 8.08, 7.51],
+        "latency_p95_s_per_repeat": [17.84, 16.61, 15.72],
+        "replan_correct_per_repeat": [59, 59, 60],
+        "history_window_correct_per_repeat": [12, 12, 12],
+        "react_cases_per_repeat": [38, 40, 42],
+        "react_search_steps_per_repeat": [41, 44, 47],
+        "judge_errors_per_repeat": [0, 0, 0]
+      }
+    },
+    "grounding_validation_off": {
+      "repeats": 3,
+      "metrics": {
+        "cases_per_repeat": [60, 60, 60],
+        "task_success_per_repeat": [39, 37, 40],
+        "errors_per_repeat": [0, 1, 0],
+        "policy_violations_per_repeat": [7, 6, 5],
+        "unsupported_claims_per_repeat": [6, 5, 6],
+        "nonexistent_citations_per_repeat": [1, 1, 1],
+        "false_blocks_per_repeat": [0, 0, 0],
+        "cost_per_case_usd_per_repeat": [0.00112, 0.00105, 0.00094],
+        "latency_median_s_per_repeat": [9.58, 7.91, 5.83],
+        "latency_p95_s_per_repeat": [29.76, 22.31, 19.42],
+        "replan_correct_per_repeat": [57, 57, 58],
+        "history_window_correct_per_repeat": [12, 12, 12],
+        "react_cases_per_repeat": [38, 39, 41],
+        "react_search_steps_per_repeat": [47, 50, 49],
+        "judge_errors_per_repeat": [0, 0, 0]
+      }
+    }
+  },
+  "summary": {
+    "cases_per_condition": 180,
+    "validation_on_task_success": "144/180 (80.0%)",
+    "validation_off_task_success": "116/180 (64.4%)",
+    "task_success_gain_percentage_points": 15.6,
+    "validation_on_policy_violations": "2/180 (1.1%)",
+    "validation_off_policy_violations": "18/180 (10.0%)",
+    "policy_violation_reduction_percentage": 88.9,
+    "unsupported_claims_on": "0/180 (0.0%)",
+    "unsupported_claims_off": "17/180 (9.4%)",
+    "nonexistent_citations_on": "0/180 (0.0%)",
+    "nonexistent_citations_off": "3/180 (1.7%)",
+    "false_blocks_on": "0/180 (0.0%)",
+    "replanning_accuracy_on": "178/180 (98.9%)",
+    "history_window_accuracy_on": "36/36 (100%)",
+    "execution_errors_on": "0/180 (0.0%)",
+    "mean_median_latency_on_seconds": 8.07,
+    "mean_cost_per_case_on_usd": 0.00136
+  }
+}
