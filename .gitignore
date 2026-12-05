@@ -22,3 +22,15 @@ eval/generation_debug.log
 eval/guardrail_report.json
 eval/retrieval_report.json
 prometheus_data/
+
+# Local-only submission prep and superseded deliverables
+/DEMO_REPORT.md
+/docs/MARKETMIND_STUDY_GUIDE.md
+/docs/OBSERVABILITY_IMPLEMENTATION_PLAN.md
+/docs/SHOWCASE_30S_NARRATION.md
+/docs/SUBMISSION_CHECKLIST.md
+/docs/VIVA_PREPARATION.md
+/docs/capstone_fullstack_projects.pdf
+/docs/FINAL_CAPSTONE_PRESENTATION.html
+/docs/FINAL_CAPSTONE_PRESENTATION.pdf
+/docs/FINAL_CAPSTONE_PRESENTATION.pptx

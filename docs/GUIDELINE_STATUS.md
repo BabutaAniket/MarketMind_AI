@@ -1,6 +1,6 @@
 ﻿# Guideline status
 
-Checked against `capstone_fullstack_projects.pdf` (the minimum bar on page 3 and the evaluation protocol on pages 5-6). Status is based on what runs in this folder.
+Checked against the supplied capstone brief (the minimum bar on page 3 and the evaluation protocol on pages 5-6). Status is based on what runs in this folder.
 
 **Verified** means exercised on the build machine (tests, live server, browser), or explicitly identified as team-verified on a separate clean machine. **Written, unverified** means the files exist but could not be run in the current environment.
 
